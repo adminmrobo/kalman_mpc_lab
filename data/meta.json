@@ -1,0 +1,41 @@
+{
+ "title": "주판봇의 초파리 추적 대작전 ③ — 지금은 어디, 다음은 어디로",
+ "number": "03",
+ "series": "주판봇의 초파리 추적 대작전",
+ "about": [
+  "lab:concept/kalman-filter",
+  "lab:concept/mpc",
+  "lab:concept/kalman-gain",
+  "lab:concept/receding-horizon",
+  "lab:concept/separation-principle"
+ ],
+ "basedOn": [
+  "eeanimation-kf-mpc",
+  "kalman1960new",
+  "rawlings2017mpc"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-17",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/kalman_mpc_lab/",
+ "registry": "KG_00_registry 0.3",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "https://adminmrobo.github.io/covariant_chase_lab/",
+ "suggestedCitation": "안상선 (2026). 주판봇의 초파리 추적 대작전 ③ — 지금은 어디, 다음은 어디로. 주판봇의 초파리 추적 대작전 03, v1.0."
+}

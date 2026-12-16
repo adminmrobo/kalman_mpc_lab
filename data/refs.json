@@ -1,0 +1,170 @@
+[
+ {
+  "id": "eeanimation-kf-mpc",
+  "type": "graphic",
+  "title": "Kalman Filter vs. Model Predictive Control (MPC)",
+  "author": [
+   {
+    "literal": "@eeanimation"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/eeanimation-kf-mpc",
+   "role": "primary",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "사용자가 준 인포그래픽 이미지에서 옮김 (연도는 받은 해)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "kalman1960new",
+  "type": "article-journal",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "author": [
+   {
+    "family": "Kalman",
+    "given": "Rudolph E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1960
+    ]
+   ]
+  },
+  "container-title": "Journal of Basic Engineering",
+  "volume": "82",
+  "issue": "1",
+  "page": "35-45",
+  "DOI": "10.1115/1.3662552",
+  "lab": {
+   "work": "lab:work/kalman1960new",
+   "role": "background",
+   "supports": [
+    "lab:claim/kf-dual-regulator",
+    "lab:claim/kf-min-variance"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": true,
+    "doi": true
+   },
+   "checkedBy": "웹 검색으로 서지(BibSonomy·CiNii Crossref)와 대조 (2026-12-17)",
+   "checkedSource": "web"
+  }
+ },
+ {
+  "id": "rawlings2017mpc",
+  "type": "book",
+  "title": "Model Predictive Control: Theory, Computation, and Design",
+  "edition": "2",
+  "author": [
+   {
+    "family": "Rawlings",
+    "given": "James B."
+   },
+   {
+    "family": "Mayne",
+    "given": "David Q."
+   },
+   {
+    "family": "Diehl",
+    "given": "Moritz M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "publisher": "Nob Hill Publishing",
+  "ISBN": "9780975937730",
+  "lab": {
+   "work": "lab:work/rawlings2017mpc",
+   "role": "background",
+   "supports": [],
+   "locs": [
+    "1~2장"
+   ],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "웹 검색으로 출판사 PDF 판권면·도서관 목록과 대조 (2026-12-17)",
+   "checkedSource": "web"
+  }
+ },
+ {
+  "id": "rao2003mhe",
+  "type": "article-journal",
+  "title": "Constrained state estimation for nonlinear discrete-time systems: Stability and moving horizon approximations",
+  "author": [
+   {
+    "family": "Rao",
+    "given": "Christopher V."
+   },
+   {
+    "family": "Rawlings",
+    "given": "James B."
+   },
+   {
+    "family": "Mayne",
+    "given": "David Q."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2003
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Automatic Control",
+  "volume": "48",
+  "issue": "2",
+  "page": "246-258",
+  "lab": {
+   "work": "lab:work/rao2003mhe",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": true,
+    "doi": false
+   },
+   "checkedBy": "웹 검색으로 위스콘신대 저장소·BibBase 서지와 대조 (2026-12-17)",
+   "checkedSource": "web"
+  }
+ }
+]

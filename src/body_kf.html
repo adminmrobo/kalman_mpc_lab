@@ -1,0 +1,189 @@
+
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>흔들리는 레이더 — 평균만 내면 왜 늦을까</h2></div>
+<p><span class="lvtag k">칼만 팀</span><span class="lvtag g">방법: 측정 잡음 보기 · 이동 평균</span><span class="lvtag">일상: 체중계를 세 번 재기</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">박사</b><p class="situ">공장 온도계가 1초마다 24.8, 25.3, 24.6, 25.9도를 보여 줍니다. 진짜 온도는 몇 도일까요? 그리고 온도가 갑자기 오르기 시작하면요?</p></div></div>
+<div class="duo">
+<div class="why"><h4>왜 이 방법(측정 잡음 보기)부터 하나</h4><ol>
+<li><b>문제 상황</b>: 레이더 숫자는 진짜 위치 주변에서 위아래로 흔들립니다. 이 흔들림을 <span class="jt" data-t="측정 잡음">측정 잡음</span>이라고 부릅니다.</li>
+<li><b>먼저 떠오르는 방법</b>: 최근 숫자 몇 개의 평균을 내면 흔들림이 줄어듭니다. 이것이 <span class="jt" data-t="이동 평균">이동 평균</span>입니다.</li>
+<li><b>남는 문제</b>: 초파리가 방향을 바꾸면 평균은 옛 숫자를 끌고 오느라 늦습니다. 많이 모을수록 더 늦습니다.</li></ol>
+<p class="easy"><b>숫자로 말하면</b>: 1, 2, 3, 4, 5로 한 걸음씩 가는 초파리를 최근 5개 평균으로 보면 3이 나옵니다. 진짜는 5인데 2만큼 뒤처집니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> z = x + v … 레이더 숫자가 두 개를 더한 거라고요?</p></div>
+<span class="school">학교 수학으로 보면: 평균과 분산(통계), 정규분포</span>
+<table class="parts"><tr><td>x</td><td>초파리의 진짜 위치. 우리는 모릅니다</td></tr>
+<tr><td>v</td><td>레이더 잡음. 매번 다르게 +, −로 튑니다. 평균은 0</td></tr>
+<tr><td>z</td><td>레이더가 알려 준 숫자 = 진짜 + 잡음</td></tr>
+<tr><td>R</td><td>잡음 v의 분산. 잡음이 퍼진 정도</td></tr></table>
+<div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>진짜 위치 x = 5에 잡음 +0.8, −1.1, +0.4가 붙으면 레이더는 5.8, 3.9, 5.4를 보여 줍니다.</p><p>세 숫자의 평균 = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03.</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 가만히 있으면 평균이 최고, 움직이면 평균이 늦는군요!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">일상으로 치면</span><p>체중계를 세 번 재서 평균을 내면 믿을 만합니다. 하지만 한 달 동안 잰 몸무게를 모두 평균 내면, 최근에 빠진 2 kg이 잘 안 보입니다.</p><p class="lim">이 예의 한계: 몸무게는 천천히 변하지만, 초파리는 1초 만에 방향을 바꿉니다.</p></div>
+<div><span class="tag nn">추정 이론에서는</span><p>측정값 z를 그대로 믿지 않고, 진짜 상태 x를 "숨은 값"으로 봅니다. 숨은 값을 흔들리는 측정으로 맞히는 일을 <span class="jt" data-t="상태 추정">상태 추정</span>이라고 합니다.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">인턴 시아<span class="team">칼만 팀 · 레이더 판독</span></b><p>레이더 숫자를 순서대로 읽어 드릴게요. 회색 점이 레이더, 빨간 점이 진짜 초파리입니다.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">주판봇<span class="team">채점</span></b><p>평균을 많이 낼수록 좋지! 15개 평균으로 가자. 숫자가 클수록 믿음직하다.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">초파리 연구원<span class="team">채점</span></b><p>정말? 내가 방향 바꿀 때 그 평균선이 어디 있는지 봐. 아래 손잡이 돌려 봐.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">장면 그림 준비 중 · sc_01</span></div><figcaption>레이더 화면 앞의 칼만 팀 — 시아가 숫자를 읽고, 하루가 받아 적고, X1이 잡음 손잡이를 만지작거립니다.</figcaption></figure>
+<div class="panel"><h3>실험 ① 흔들리는 레이더 — 평균은 몇 개가 좋을까</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="레일 위 초파리의 진짜 위치, 레이더 점, 이동 평균 선이 시간에 따라 그려지는 그래프"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="레이더 오차의 막대 분포"></canvas><span>레이더 오차 분포 (막대) · 진짜와의 차이</span></div><div class="mfig"><canvas id="cv1b" aria-label="레이더와 이동 평균의 평균 오차 막대 비교"></canvas><span>평균 오차 비교 (작을수록 좋음)</span></div></div>
+<p class="hint">빨간 선 = 진짜 위치, 회색 점 = 레이더, 초록 선 = 이동 평균. 화면은 40초 분량을 계속 흘려 보여 줍니다.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1">레이더 잡음 크기 (표준편차)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">평균 낼 개수</label><span class="val" id="nw1o">5개</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">멈춤</button><button class="bt" id="tw1" aria-pressed="false">초파리 급회전 켜기</button></div>
+<div class="read">
+<div class="row3"><span>레이더 평균 오차</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>이동 평균 오차</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>방향 바꿀 때 늦음</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>미션</strong> ① 평균 오차가 가장 작아지는 개수를 찾으세요. ② 급회전을 켠 뒤 15개 평균의 늦음을 확인하세요.<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">미공개 X1<span class="team">칼만 팀</span></b><p>(삑… 삑삑)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">인턴 시아<span class="team">X1의 말 옮기기</span></b><p>X1이 "개수를 늘리면 흔들림은 줄지만, 급회전 때 늦음이 커진다"고 적어 왔어요. 확인했습니다.</p></div></div>
+<div class="aicheck"><h4>AI 판단 코너 — 이 보고를 믿어도 될까?</h4>
+<p>위치 분석 AI 보고: "최근 15개 평균으로 바꾸니 <b>흔들림이 60% 줄었습니다</b>. 앞으로 늘 15개 평균을 쓰세요."</p>
+<div class="opts"><button class="bt" data-a="0">믿는다 — 흔들림이 크게 줄었으니까</button><button class="bt" data-a="1">확인한다 — 방향을 바꿀 때도 재 본다</button></div>
+<p class="ans" aria-live="polite">확인하는 쪽이 맞습니다. 흔들림(분산)은 줄었지만, 실험 ①에서 급회전을 켜면 15개 평균은 진짜 위치보다 크게 뒤처집니다. "흔들림 감소"와 "늦음"을 함께 보고하지 않은 숫자는 절반만 말한 것입니다.</p></div>
+<div class="explain"><h4>풀이 — 흔들림과 늦음은 서로 맞바꾼다</h4><ol>
+<li>개수를 늘리면 잡음끼리 상쇄돼 흔들림이 줄어듭니다.</li>
+<li>하지만 옛 숫자도 똑같은 무게로 섞이니, 초파리가 움직이면 평균은 뒤처집니다.</li>
+<li>이동 평균은 "얼마나 흔들리는 레이더인지", "초파리가 얼마나 빨리 움직이는지"를 쓰지 않습니다. 그냥 개수만 정합니다.</li></ol>
+<p class="lim">이 단계의 한계: 레이더가 얼마나 믿을 만한지, 초파리가 어떻게 움직일지라는 정보를 버리고 있습니다. → ② 믿을 만큼만 섞기</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">박사</b><p>업무에서 "평균을 냈더니 안정됐다"는 보고를 받으면, 변화가 생길 때 몇 초 늦는지도 같이 물어보세요. 처음엔 다들 흔들림만 봅니다. 괜찮아요.</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>두 숫자 섞기 — 믿을 만한 쪽으로 더 옮겨 가기</h2></div>
+<p><span class="lvtag k">칼만 팀</span><span class="lvtag g">방법: 분산으로 무게 정하기</span><span class="lvtag">일상: 시계 두 개가 다른 시각을 가리킬 때</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">박사</b><p class="situ">내비게이션은 "지금 20 m 지점"이라고 계산했는데, GPS는 "22 m"라고 합니다. 어느 쪽을 믿어야 할까요? 둘 다 조금씩 믿는다면, 얼마씩요?</p></div></div>
+<div class="duo">
+<div class="why"><h4>왜 이 방법(분산으로 무게 정하기)을 쓰나</h4><ol>
+<li><b>문제 상황</b>: 손에 숫자가 둘 있습니다. 계산으로 얻은 숫자(예측)와 레이더 숫자(측정)입니다.</li>
+<li><b>앞 방법의 한계</b>: 이동 평균은 모든 숫자에 같은 무게를 줬습니다. 어느 쪽이 더 믿을 만한지는 쓰지 않았습니다.</li>
+<li><b>해법</b>: 불확실성(분산)이 작은 쪽에 더 큰 무게를 줍니다. 두 분산이 같으면 정확히 가운데입니다.</li></ol>
+<p class="easy"><b>숫자로 말하면</b>: 계산 20(분산 4)과 레이더 22(분산 4)는 21로, 레이더가 분산 1로 더 정확하면 21.6으로 섞습니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 섞은 값 = 예측 + 비율 × (레이더 − 예측) … 비율은 어떻게 정해요?</p></div>
+<span class="school">학교 수학으로 보면: 내분점, 분수의 비</span>
+<table class="parts"><tr><td>x̂⁻</td><td>예측값 (계산으로 얻은 위치). 여기서 20</td></tr>
+<tr><td>P⁻</td><td>예측의 분산 (계산이 얼마나 불확실한지). 여기서 4</td></tr>
+<tr><td>z, R</td><td>레이더 숫자 22와 그 분산 4</td></tr>
+<tr><td>비율</td><td>P⁻ ÷ (P⁻ + R) — 내 불확실성이 전체에서 차지하는 몫</td></tr></table>
+<div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>비율 = 4 ÷ (4 + 4) = 0.5</p><p>섞은 값 = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>섞은 뒤 분산 = (1 − 0.5) × 4 = <b>2</b> → 처음 4의 절반</p><p>레이더 분산이 1이면: 비율 = 4 ÷ 5 = 0.8, 섞은 값 = 20 + 0.8 × 2 = <b>21.6</b>, 분산 = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 레이더가 정확할수록 비율이 1에 가까워지고, 섞은 뒤 분산은 어느 한쪽보다도 작아지네요!</p></div>
+<p class="namebox">이 비율에 붙은 이름이 <b><span class="jt" data-t="칼만 이득">칼만 이득</span> K</b>입니다. 이름은 마지막에 붙였을 뿐, 하는 일은 위의 나눗셈 하나입니다.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">일상으로 치면</span><p>벽시계는 3시 10분, 휴대폰은 3시 12분입니다. 휴대폰은 통신으로 맞춰지니 더 믿을 만하죠. 그러면 "3시 11분"보다 휴대폰 쪽인 "3시 12분 가까이"로 정합니다.</p><p class="lim">이 예의 한계: 시계는 얼마나 믿을 만한지를 숫자로 적어 두지 않지만, 칼만 필터는 분산이라는 숫자로 적어 둡니다.</p></div>
+<div><span class="tag nn">통계에서는</span><p>두 정규분포를 곱하면 다시 정규분포가 되고, 그 가운데가 위의 섞은 값, 그 분산이 섞은 뒤 분산입니다. 베이즈 통계의 "사전 × 증거 → 사후"를 정규분포로 한 것입니다.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">조수 하루<span class="team">칼만 팀 팀장</span></b><p>아래에서 두 분산 손잡이를 움직여 보세요. 섞은 값이 어느 쪽으로 끌려가는지 종 모양 그래프로 보입니다.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">주판봇<span class="team">채점</span></b><p>레이더가 숫자를 주는데 왜 섞나? 레이더를 100% 믿으면 끝이지!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">초파리 연구원<span class="team">채점</span></b><p>그럼 레이더 분산을 크게 해 봐. 100% 믿는 게 여전히 좋은지.</p></div></div>
+</div>
+<div class="panel"><h3>실험 ② 두 숫자 섞기 — 종 모양으로 보는 칼만 이득</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="예측, 레이더, 섞은 값의 세 종 모양 분포 그래프"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="칼만 이득을 나타내는 반원 게이지"></canvas><span>칼만 이득 K 게이지 (0 = 예측만, 1 = 레이더만)</span></div><div class="mfig"><canvas id="cv2b" aria-label="예측, 레이더, 섞은 값의 분산 막대"></canvas><span>분산 비교 (작을수록 확실)</span></div></div>
+<p class="hint">파란 종 = 예측 20, 회색 종 = 레이더, 초록 종 = 섞은 값. 종이 좁을수록 확실합니다.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">예측의 분산 P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">레이더의 분산 R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">레이더 숫자 z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>칼만 이득 K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>섞은 값 x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>섞은 뒤 분산 P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>미션</strong> ① 섞은 값이 정확히 21.6이 되게 하세요(z = 22). ② K가 0.2 아래가 되게 해 보세요 — 어떤 레이더일 때인가요?<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">조수 하루</b><p>레이더 분산이 커지면 K가 0 쪽으로, 예측 분산이 커지면 1 쪽으로 갑니다. 그리고 섞은 뒤 분산은 언제나 둘 중 작은 쪽보다도 작아요.</p></div></div>
+<div class="explain"><h4>풀이 — 믿을 만한 만큼만 옮겨 간다</h4><ol>
+<li>비율 K = P⁻ ÷ (P⁻ + R). 예측이 불확실할수록(P⁻ 큼) 레이더 쪽으로 많이 옮깁니다.</li>
+<li>섞은 값 = 예측 + K × (레이더 − 예측). 괄호 안은 "레이더가 예측보다 얼마나 다른가"입니다.</li>
+<li>섞은 뒤 분산 = (1 − K) × P⁻. 정보가 하나 더 들어왔으니 늘 줄어듭니다.</li></ol>
+<p class="lim">이 단계의 한계: 한 번만 섞었습니다. 초파리는 계속 움직이고 레이더도 1초마다 새 숫자를 줍니다. 다음 예측은 어떻게 만들까요? → ③ 예측과 갱신의 반복</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">박사</b><p>K = 0.8이라는 숫자는 "이번엔 레이더를 80% 믿었다"는 뜻입니다. 숫자 하나로 판단 근거가 남는다는 게 이 방법의 힘이에요.</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>칼만 필터 완성 — 예측하고, 섞고, 다시 예측하고</h2></div>
+<p><span class="lvtag k">칼만 팀 발표</span><span class="lvtag g">방법: 예측–갱신 반복 (재귀 추정)</span><span class="lvtag">일상: 깜깜한 방에서 걸음 세며 걷기</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">박사</b><p class="situ">터널에 들어간 차의 내비게이션은 GPS가 끊겨도 위치를 움직여 보여 줍니다. 무엇으로 계산할까요? 그리고 터널을 나오면 무엇을 할까요?</p></div></div>
+<div class="duo">
+<div class="why"><h4>왜 이 방법(예측–갱신 반복)을 쓰나</h4><ol>
+<li><b>문제 상황</b>: 1초마다 새 레이더 숫자가 옵니다. 그때마다 "섞을 예측값"이 필요합니다.</li>
+<li><b>앞 방법의 한계</b>: ②는 예측 20을 주어진 숫자로 받았습니다. 그 예측을 어디서 얻는지는 정하지 않았습니다.</li>
+<li><b>해법</b>: 지난번 섞은 값에서 "초파리는 1초에 약 1 m 간다"는 모델로 다음 위치를 계산(예측)하고, 레이더가 오면 섞습니다(갱신). 이것을 계속 반복합니다.</li></ol>
+<p class="easy"><b>숫자로 말하면</b>: 지난 위치 1.5 → 예측 2.5 → 레이더 3.2와 섞어 2.8 → 예측 3.8 → … 처럼 두 동작을 번갈아 합니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 식이 다섯 줄이에요! P⁻ = P + Q는 왜 더하는 거예요?</p></div>
+<span class="school">학교 수학으로 보면: 점화식(수열), 일차함수</span>
+<table class="parts"><tr><td>예측 ①</td><td>x̂⁻ = x̂ + 1 — 지난 위치에 1초 동안 간 거리 1 m를 더함</td></tr>
+<tr><td>예측 ②</td><td>P⁻ = P + Q — 계산은 바람 탓에 틀릴 수 있으니 불확실성이 Q만큼 늘어남</td></tr>
+<tr><td>갱신 ①</td><td>K = P⁻ ÷ (P⁻ + R) — ②의 비율</td></tr>
+<tr><td>갱신 ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — 섞은 값</td></tr>
+<tr><td>갱신 ③</td><td>P = (1 − K) × P⁻ — 섞은 뒤 분산</td></tr></table>
+<div class="calc"><p><b>숫자로 한 번 해 보기</b> (처음 x̂ = 0, P = 3, Q = 1, R = 4)</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>초</th><th>예측 x̂⁻</th><th>P⁻</th><th>K</th><th>레이더 z</th><th>섞은 값 x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P가 4 → 3 → 2.71로 줄고, K도 0.50 → 0.43 → 0.40으로 점점 자리를 잡습니다. 계속 돌리면 K는 약 0.39에 머뭅니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 다섯 줄이 사실 "더하기 두 번, ②의 섞기 세 줄"이었네요!</p></div>
+<p class="namebox">이 반복 전체에 붙은 이름이 <b><span class="jt" data-t="칼만 필터">칼만 필터</span></b>입니다. 그림 원본의 식 x̂⁻ = Ax̂ + Bu에서 여기서는 A = 1, Bu = 1 m, H = 1로 단순하게 봤어요.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">일상으로 치면</span><p>불 꺼진 방에서 "한 걸음에 약 70 cm"로 세며 걷다가(예측), 손에 벽이 닿으면 위치를 바로잡습니다(갱신). 걸음 수가 늘수록 자신이 없어지는 것이 P⁻ = P + Q입니다.</p><p class="lim">이 예의 한계: 사람은 감으로 고치지만, 칼만 필터는 얼마나 고칠지를 K로 계산합니다.</p></div>
+<div><span class="tag nn">제어공학에서는</span><p>그림 원본의 다섯 식 그대로입니다. 상태가 여럿(위치·속도)이면 숫자 대신 <span class="jt" data-t="행렬">행렬</span>로 같은 계산을 합니다. 잡음이 정규분포이고 모델이 선형이면 이 방법이 오차의 분산을 가장 작게 만듭니다.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">조수 하루<span class="team">칼만 팀 발표</span></b><p>칼만 팀 결과물입니다! 아래 고리 그림에서 지금 어느 줄을 계산 중인지 불이 켜집니다. 시아가 표에 한 줄씩 적어요.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">주판봇<span class="team">채점</span></b><p>Q도 R도 0으로 하면 제일 확실하지 않나? 불확실성은 0이 좋다!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">초파리 연구원<span class="team">채점</span></b><p>그 손잡이는 "모르는 걸 모른다고 적는 자리"야. 진짜보다 작게 적으면 어떻게 되는지 봐.</p></div></div>
+</div>
+<div class="panel"><h3>실험 ③ 칼만 팀 결과물 — 예측–갱신 고리를 한 걸음씩</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="진짜 위치, 레이더, 칼만 추정과 불확실성 띠가 그려지는 시계열 그래프"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="예측과 갱신 단계가 차례로 빛나는 고리 그림"></canvas><span>지금 계산 중인 줄 (예측 → 갱신 고리)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="칼만 이득 K와 분산 P가 시간에 따라 자리 잡는 선 그래프"></canvas><span>K(분홍)와 P(주황)가 자리 잡는 모습</span></div></div>
+<p class="hint">빨간 선 = 진짜, 회색 점 = 레이더, 파란 선 = 칼만 추정, 파란 띠 = 추정 ± 2√P (95% 안팎).</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3">Q — 모델이 틀릴 수 있는 정도</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3">R — 레이더 흔들림 (팀이 적은 값)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">멈춤</button><button class="bt" id="st3">한 걸음</button><button class="bt" id="rs3">처음부터</button></div>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>초</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>레이더 오차</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>칼만 추정 오차</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>띠 안에 든 비율</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>미션</strong> ① 칼만 추정 오차를 레이더 오차의 70% 아래로. ② Q를 0으로 — 추정이 어떻게 되나요? ③ 띠 안 비율이 90~98%가 되게 맞추기.<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">미공개 X1<span class="team">칼만 팀</span></b><p>(삑! 삑삑… 반짝)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">인턴 시아<span class="team">X1의 말 옮기기</span></b><p>X1 보고를 순서대로 말씀드릴게요. Q를 0으로 하면 추정이 모델만 믿고 고집을 부려 진짜에서 멀어지고, 띠는 좁은데 진짜가 띠 밖에 있대요. "자신만만하게 틀린다"고 적혀 있어요.</p></div></div>
+<div class="aicheck"><h4>AI 판단 코너 — 이 그래프를 믿어도 될까?</h4>
+<p>추정 AI 보고: "불확실성 띠가 ±0.1 m로 아주 좁습니다. <b>위치 정확도 ±0.1 m를 보장</b>합니다."</p>
+<div class="opts"><button class="bt" data-a="0">믿는다 — 띠가 좁으니 정확하다</button><button class="bt" data-a="1">확인한다 — 진짜가 띠 안에 드는 비율부터 본다</button></div>
+<p class="ans" aria-live="polite">확인하는 쪽이 맞습니다. P는 팀이 적어 넣은 Q·R로 계산한 "스스로 매긴 자신감"입니다. 실험 ③에서 Q를 0으로 하면 띠는 좁아지지만 진짜가 띠 밖으로 나갑니다. 띠 안에 든 비율이 95% 안팎인지 실제 기록으로 확인해야 합니다.</p></div>
+<div class="explain"><h4>풀이 — 칼만 필터는 "자신감까지 함께 계산하는 반복"</h4><ol>
+<li>예측: 모델로 다음 위치를 계산하고, 모르는 몫 Q만큼 자신감을 낮춥니다.</li>
+<li>갱신: 레이더가 오면 K만큼 옮겨 가고 자신감을 높입니다.</li>
+<li>Q·R을 진짜보다 작게 적으면 띠가 좁아지지만 틀립니다. 크게 적으면 띠가 넓고 둔해집니다. 실제 기록으로 맞추는 일을 튜닝이라고 합니다.</li></ol>
+<p class="lim">칼만 팀의 한계: 위치는 잘 맞혔지만 수레를 움직이는 일은 하지 않았습니다. 그리고 수레의 페달에는 한계가 있습니다. → MPC 팀 ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">박사</b><p>칼만 팀 발표 끝! 정리하면, 칼만 필터는 숫자 하나가 아니라 "숫자와 그 숫자를 얼마나 믿는지"를 함께 넘겨줍니다. 여기까지 오셨으면 절반 넘었어요. 잠깐 쉬어도 괜찮아요.</p></div></div>
+<details class="codebox"><summary>칼만 팀의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+<pre><code>x, P = 0.0, 3.0            # 처음 추정과 불확실성
+for z in radar:             # 레이더 숫자가 올 때마다
+    x, P = x + 1.0, P + Q   # 예측: 1 m 간다, 불확실성은 Q만큼 늘어남
+    K = P / (P + R)         # 비율 = 칼만 이득
+    x = x + K * (z - x)     # 갱신: 레이더 쪽으로 K만큼
+    P = (1 - K) * P         # 섞은 뒤 불확실성</code></pre>
+<p class="hint">한 줄씩: 처음 값 정하기 → 숫자가 올 때마다 → 예측 두 줄 → 갱신 세 줄. 위 손계산 표와 같은 순서입니다.</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

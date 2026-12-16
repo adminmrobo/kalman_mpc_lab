@@ -1,0 +1,126 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="#top">추적 대작전 ③</a><div class="links">
+<a href="#start">처음 오신 분께</a><a href="#cast">두 팀</a><a href="#task">과제·채점표</a><a href="#map">큰 그림</a><a href="#lv1">① 흔들리는 레이더</a><a href="#lv2">② 두 숫자 섞기</a><a href="#lv3">③ 칼만 필터 완성</a><a href="#lv4">④ 미리 계산</a><a href="#lv5">⑤ 다시 계산</a><a href="#lv6">⑥ 합체</a><a href="#score">채점</a><a href="#sum">정리</a><a href="#kg">지식 색인</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01">
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">주판봇의 초파리 추적 대작전 · ③편 · 팀 프로젝트</span><span class="cover-badge">표지 그림 준비 중</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">③편 · 칼만 필터와 모델 예측 제어(MPC) · 제어공학 + 인공지능</span>
+<h1>주판봇의 초파리 추적 대작전 ③ — 지금은 어디, 다음은 어디로</h1>
+<p class="q">핵심 질문: 흔들리는 레이더로 초파리가 <b>지금 어디 있는지</b> 어떻게 알고, 속도 한계가 있는 추적 수레를 <b>다음에 어떻게 움직일지</b> 어떻게 정할까?</p>
+<p class="lead">이번 편은 대결이 아니라 <b>팀 프로젝트 발표회</b>입니다. 하루·시아·X1의 칼만 팀은 "지금 어디?"를 맡고, 모아·X2·X3의 MPC 팀은 "다음은 어디로?"를 맡습니다. 두 팀이 만든 것을 직접 돌려 보며 따라오세요. 채점은 주판봇과 초파리, 진행은 박사입니다.</p>
+<div class="kpis">
+<div class="kpi g"><b>시뮬레이터 6개</b><span>레이더·섞기·추정·계획·다시 계산·합체</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>두 숫자를 섞는 첫 손계산 (예)</span></div>
+<div class="kpi a"><b>4.83</b><span>울타리 안 최적 계획의 비용 (예)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>합체 뒤 레이더 대비 위치 오차 감소 (모형)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>칼만 팀 · MPC 팀 · 채점 · 진행</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">박사<span class="team">진행</span></b><p>오늘은 발표회입니다! 1편에서 미사일이 빗나간 이유는 눈금, 2편은 자세였죠. 이번에는 두 질문을 두 팀에 나눠 맡겼어요. "지금 어디?"와 "다음은 어디로?"입니다.</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">조수 하루<span class="team">칼만 팀 팀장</span></b><p>칼만 팀은 흔들리는 레이더 숫자와 계산값을 섞어 진짜 위치를 맞혀 볼게요.</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">인턴 모아<span class="team">MPC 팀 팀장</span></b><p>MPC 팀은 몇 수 앞까지 계산해서 수레를 부드럽게 보내 볼게요. 다들 힘내요!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">주판봇<span class="team">채점 · 숫자 점수</span></b><p>채점은 숫자로 한다. 오차가 얼마 줄었는지, 그것만 본다!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">초파리 연구원<span class="team">채점 · 검사 점수</span></b><p>난 숫자 말고 약점을 볼 거야. 잡음이 커져도, 모델이 틀려도 버티는지.</p></div></div>
+</div>
+<p class="byline">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · 2026-12-17 · v1.0</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<ul>
+<li><b>무엇을</b>: 흔들리는 측정값으로 "지금 상태"를 맞히는 칼만 필터와, 한계를 지키며 "다음 행동"을 고르는 모델 예측 제어(MPC)를 직접 만들어 봅니다.</li>
+<li><b>왜 중요한가</b>: 센서는 늘 흔들리고, 기계는 늘 한계(속도·힘)가 있습니다. 둘을 함께 다루지 못하면 로봇·차·드론이 덜덜 떨거나 엉뚱하게 움직입니다.</li>
+<li><b>업무에서는</b>: 자율주행 위치 추정, 드론 제자리 비행, 공장 가마 온도 조절, 전기차 모터 제어에서 이 두 방법을 짝지어 씁니다.</li>
+</ul>
+<p>코드·수식을 몰라도 됩니다. 수식은 하루가 대신 묻고, 숫자로 한 번씩 풀어 봅니다. 모든 그래프는 직접 손잡이를 돌려 볼 수 있습니다.</p>
+<details><summary>원어·기호 풀이 (펼치기)</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>칼만 필터 — 계산값과 측정값을 믿을 만한 만큼 섞어 지금 상태를 맞히는 방법</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>모델 예측 제어 — 몇 수 앞까지 미리 계산해 가장 좋은 첫 행동을 고르는 방법</dd>
+<dt>x̂ (엑스 햇)</dt><dd>추정값 — 진짜 x를 모르니 "맞혀 본 x"에 모자를 씌워 씁니다</dd>
+<dt>P</dt><dd>추정의 불확실한 정도(분산). 클수록 자신이 없다는 뜻</dd>
+<dt>Q · R</dt><dd>Q = 계산(모델)이 틀릴 수 있는 정도, R = 레이더(측정)가 흔들리는 정도</dd>
+<dt>K</dt><dd>칼만 이득 — 레이더 쪽으로 얼마나 옮겨 갈지 정하는 0~1 사이 비율</dd>
+<dt>u</dt><dd>제어 입력 — 이번에 밟는 페달(가속) 크기</dd>
+<dt>N</dt><dd>MPC가 미리 계산하는 걸음 수(내다보는 길이)</dd>
+<dt>LQR · MHE</dt><dd>LQR = 제약 없는 최적 제어, MHE = 이동 구간 추정. 정리에서 짝 맞추기로 나옵니다</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>등장인물 — 두 팀, 두 채점자, 한 진행자</h2>
+<p class="muted">이번 편은 승패 대결이 아닙니다. 두 팀이 각자 만든 부품을 마지막에 이어 붙이고, 채점자 둘이 서로 다른 눈으로 점수를 매깁니다.</p>
+<div class="teams">
+<div class="team-card k"><h3>칼만 팀 — "지금 어디?"</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>조수 하루 (팀장)</b>섞는 비율 계산 담당. 수식이 어려운 독자 대신 묻고 숫자를 정직하게 발표</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>인턴 시아</b>레이더 판독과 기록. 순서를 차근차근 정리합니다. 가끔 졸아요</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="미공개 X1"><span><b>미공개 X1</b>잡음 손잡이(R·Q) 실험 담당. 소리로만 말하고 시아가 옮겨 줍니다</span></div>
+</div>
+<div class="team-card p"><h3>MPC 팀 — "다음은 어디로?"</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>인턴 모아 (팀장)</b>계획표 기록과 비용 계산. 응원 목소리도 제일 커요</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="미공개 X2"><span><b>미공개 X2</b>비용 무게(λ) 담당. 빨리 갈지, 살살 밟을지 정합니다</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="미공개 X3"><span><b>미공개 X3</b>울타리(제약) 담당. 페달 한계를 넘지 못하게 지킵니다</span></div>
+</div>
+<div class="team-card r"><h3>채점석</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>주판봇 — 숫자 점수</b>오차가 몇 % 줄었나, 평균 거리, 흔들림. 큰 숫자를 좋아하지만 정해 둔 기준대로만 매깁니다</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>초파리 연구원 — 검사 점수</b>잡음을 키우고, 모델을 틀리게 하고, 울타리를 좁혀 약점을 찾습니다</span></div>
+</div>
+<div class="team-card f"><h3>진행</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>박사</b>단계마다 현장 질문으로 열고, 해석 한 줄로 닫습니다. 마지막에 두 팀 부품을 이어 붙입니다</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1·X2·X3는 아직 정체를 밝히지 않은 식구라 실루엣으로만 나옵니다. "(삑)", "(반짝)" 같은 소리로 말하면 같은 팀 인턴이 뜻을 옮깁니다.</p>
+</div>
+</div>
+<p class="calm">밑줄 친 낱말을 누르면 뜻이 나옵니다. 오른쪽 아래 도우미에서 밑줄을 끄고 켤 수 있습니다.</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>과제와 채점표 — 발표 전에 미리 공개</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">박사</b><p class="situ">초파리가 긴 레일 위를 이리저리 날아다녀요. 레이더는 초파리 위치를 1초마다 알려 주지만 숫자가 흔들립니다. 레일 위의 추적 수레를 초파리 바로 아래에 붙여 두려면 무엇이 필요할까요?</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">칼만 팀 과제</span><b>흔들리는 레이더 숫자로 초파리의 진짜 위치를 맞혀라</b><p>입력: 레이더 숫자(1초마다) · 출력: 위치 추정값 x̂과 그 불확실성 P</p></div>
+<div class="task p"><span class="tag">MPC 팀 과제</span><b>추정 위치를 받아 수레를 초파리 아래로 보내라</b><p>입력: 목표 위치 · 출력: 이번 페달 u · 조건: 페달은 −1~+1 (울타리)</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>채점자</th><th>무엇을 보나</th><th>기준 (미리 정함)</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> 주판봇 · 숫자</td><td>① 레이더 대비 위치 오차가 몇 % 줄었나 ② 수레와 초파리의 평균 거리 ③ 페달 흔들림</td><td>오차 감소 40% 이상이면 만점(★5), 10%p마다 ★1씩 내림</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> 초파리 · 검사</td><td>① 잡음이 2배여도 레이더보다 나은가 ② 울타리를 절반으로 좁혀도 따라가나 ③ 모델이 틀려도 버티나</td><td>검사 하나 통과마다 ★1, 고친 뒤 통과하면 ★½</td></tr>
+</tbody></table></div>
+<p class="hint">기준을 먼저 공개한 까닭: 결과를 보고 기준을 바꾸면 채점이 아니라 맞춰 주기가 됩니다.</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>큰 그림 — 앞 단계의 한계가 다음 단계의 이유</h2>
+<div class="route">
+<a href="#lv1"><b>① 흔들리는 레이더</b>칼만 팀 · 평균만 내면 늦다</a>
+<a href="#lv2"><b>② 두 숫자 섞기</b>칼만 팀 · 믿을 만큼만 섞는다</a>
+<a href="#lv3"><b>③ 칼만 필터 완성</b>칼만 팀 · 예측과 갱신을 반복</a>
+<a href="#lv4"><b>④ 몇 수 앞 계산</b>MPC 팀 · 울타리 안 최적 계획</a>
+<a href="#lv5"><b>⑤ 한 수만 두고 다시</b>MPC 팀 · 바람이 불어도 버틴다</a>
+<a href="#lv6" class="next"><b>⑥ 합체</b>추정 → 조종, 한 고리로</a>
+<a href="#score" class="last"><b>채점 발표</b>주판봇 숫자 점수 · 초파리 검사 점수</a>
+</div>
+<div class="loopfig" aria-label="센서, 칼만 필터, MPC, 수레가 한 고리로 이어진 그림">
+<div class="lf s">레이더<small>흔들리는 숫자 z</small></div><span class="la">→</span>
+<div class="lf k">칼만 필터<small>지금 어디? x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>다음은? u</small></div><span class="la">→</span>
+<div class="lf c">수레<small>움직인다</small></div><span class="la back">↺ 다시 레이더로</span>
+</div>
+<div class="review"><h4>30초 복습 — 이것만 알고 시작해요</h4><ul>
+<li><b>평균</b>: 여러 숫자를 더해 개수로 나눈 값. 22와 20의 평균은 21입니다.</li>
+<li><b>분산</b>: 숫자들이 평균에서 얼마나 퍼져 있는지. 클수록 들쭉날쭉합니다. 이 페이지의 P·Q·R이 모두 분산입니다.</li>
+<li><b>제곱</b>: 빗나간 거리를 제곱하면 왼쪽(−)·오른쪽(+) 빗나감이 모두 양수가 되고, 크게 빗나갈수록 훨씬 커집니다. (−2)² = 4, 3² = 9.</li>
+</ul></div>
+</div></section>

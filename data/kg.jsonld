@@ -1,0 +1,1895 @@
+{
+ "@context": {
+  "@vocab": "urn:lab:",
+  "lab": "urn:lab:",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "schema": "https://schema.org/",
+  "dct": "http://purl.org/dc/terms/",
+  "prov": "http://www.w3.org/ns/prov#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+ },
+ "@graph": [
+  {
+   "@id": "urn:lab:page/03",
+   "@type": [
+    "schema:LearningResource",
+    "schema:WebPage"
+   ],
+   "schema:name": "주판봇의 초파리 추적 대작전 ③ — 지금은 어디, 다음은 어디로",
+   "schema:inLanguage": [
+    "ko"
+   ],
+   "schema:dateCreated": "2026-12-17",
+   "schema:version": "1.0",
+   "dct:isPartOf": "주판봇의 초파리 추적 대작전",
+   "schema:about": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    },
+    {
+     "@id": "lab:concept/mpc"
+    },
+    {
+     "@id": "lab:concept/kalman-gain"
+    },
+    {
+     "@id": "lab:concept/receding-horizon"
+    },
+    {
+     "@id": "lab:concept/separation-principle"
+    }
+   ],
+   "schema:educationalLevel": "입문",
+   "schema:learningResourceType": "interactive explainer",
+   "dct:source": [
+    {
+     "@id": "lab:work/eeanimation-kf-mpc"
+    },
+    {
+     "@id": "lab:work/kalman1960new"
+    },
+    {
+     "@id": "lab:work/rawlings2017mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:topic/state-estimation",
+   "@type": [
+    "lab:Topic",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "상태 추정",
+     "@language": "ko"
+    },
+    {
+     "@value": "State estimation",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:anchor": "#kg"
+  },
+  {
+   "@id": "lab:topic/optimal-control",
+   "@type": [
+    "lab:Topic",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "최적 제어",
+     "@language": "ko"
+    },
+    {
+     "@value": "Optimal control",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:anchor": "#kg"
+  },
+  {
+   "@id": "lab:concept/measurement-noise",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "측정 잡음",
+     "@language": "ko"
+    },
+    {
+     "@value": "Measurement noise",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "측정값이 진짜 값 주변에서 매번 다르게 튀는 몫. z = x + v, v의 분산 R.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 1,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/moving-average"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-radar"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/moving-average",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이동 평균",
+     "@language": "ko"
+    },
+    {
+     "@value": "Moving average",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "최근 숫자 몇 개의 평균. 흔들림은 줄지만 변화를 늦게 따라간다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 1,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:hasLimitation": [
+    {
+     "@id": "lab:limitation/ma-lag"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/state-estimation",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "상태 추정",
+     "@language": "ko"
+    },
+    {
+     "@value": "State estimation",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "직접 못 보는 진짜 상태를 흔들리는 측정으로 맞히는 일.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/variance",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "분산",
+     "@language": "ko"
+    },
+    {
+     "@value": "Variance",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "숫자들이 평균에서 퍼진 정도. P·Q·R이 모두 분산.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 1,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "statistics",
+   "lab:anchor": "#map",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/probability-statistics"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/kalman-gain",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "칼만 이득",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman gain",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "레이더 쪽으로 옮겨 갈 비율. K = P⁻ ÷ (P⁻ + R).",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv2",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-fuse"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/gaussian-fusion",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "정규분포 섞기",
+     "@language": "ko"
+    },
+    {
+     "@value": "Fusion of Gaussian estimates",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "두 정규분포를 곱하면 다시 정규분포. 가운데 = 분산의 역수로 가중한 평균, 분산은 둘 중 작은 쪽보다 작아짐.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "statistics",
+   "lab:anchor": "#lv2",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:analogyOf": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/kalman-filter",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "칼만 필터",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman filter",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "예측(모델)과 갱신(측정을 K만큼 섞기)을 반복하며 추정값과 불확실성 P를 함께 계산하는 재귀 추정.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/estimator-controller"
+    }
+   ],
+   "lab:contrastsWith": [
+    {
+     "@id": "lab:concept/mpc"
+    },
+    {
+     "@id": "lab:concept/lqr"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-kf"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/predict-update",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "예측–갱신 반복",
+     "@language": "ko"
+    },
+    {
+     "@value": "Predict–update recursion",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "x̂⁻ = Ax̂ + Bu, P⁻ = APAᵀ + Q 다음 K·x̂·P 갱신 세 줄.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/process-noise",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "공정 잡음 Q",
+     "@language": "ko"
+    },
+    {
+     "@value": "Process noise covariance Q",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "모델이 틀릴 수 있는 정도. 0으로 적으면 자신만만하게 틀린다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:partOf": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ],
+   "lab:hasLimitation": [
+    {
+     "@id": "lab:limitation/q-zero-overconfident"
+    }
+   ],
+   "lab:raises": [
+    {
+     "@id": "lab:question/tune-q-online"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/error-covariance",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "오차 공분산 P",
+     "@language": "ko"
+    },
+    {
+     "@value": "Error covariance P",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "추정이 스스로 매긴 불확실성. 띠 안에 진짜가 드는 비율로 확인한다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:partOf": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/mpc",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "모델 예측 제어",
+     "@language": "ko"
+    },
+    {
+     "@value": "Model predictive control",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "모델로 N걸음 앞까지 계산해 제약 안 최소 비용 계획을 고르고 첫 수만 실행한 뒤 다시 계산하는 제어.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv4",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/receding-horizon"
+    },
+    {
+     "@id": "lab:concept/estimator-controller"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/constraint",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "제약 (울타리)",
+     "@language": "ko"
+    },
+    {
+     "@value": "Constraint",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "넘으면 안 되는 한계. 페달 −1~+1처럼 계산 안에 직접 넣는다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv4",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-costmap"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/finite-horizon-cost",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "유한 구간 비용",
+     "@language": "ko"
+    },
+    {
+     "@value": "Finite-horizon cost",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "N걸음 동안 (빗나간 거리² + λ × 페달²)을 더한 값.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv4",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:prerequisiteOf": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ],
+   "lab:hasLimitation": [
+    {
+     "@id": "lab:limitation/open-loop-drift"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/quadratic-programming",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이차 계획법",
+     "@language": "ko"
+    },
+    {
+     "@value": "Quadratic programming",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "비용이 이차식, 제약이 일차식인 최적화.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv4",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    },
+    {
+     "@id": "lab:topic/calculus-optimization-math"
+    }
+   ],
+   "lab:partOf": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/receding-horizon",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이동 구간",
+     "@language": "ko"
+    },
+    {
+     "@value": "Receding horizon",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "내다보는 구간이 시간과 함께 밀려간다. 매 초 첫 수만 쓰고 다시 계산.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv5",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/feedback",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "되먹임",
+     "@language": "ko"
+    },
+    {
+     "@value": "Feedback",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv5",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/estimator-controller",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "추정기 + 제어기 연결",
+     "@language": "ko"
+    },
+    {
+     "@value": "Estimator–controller loop",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "센서 → 칼만 필터 → MPC → 대상 → 센서로 도는 고리.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:demonstratedBy": [
+    {
+     "@id": "lab:sim/p03-combo"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/constant-velocity-model",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "위치·속도 두 상태 모델",
+     "@language": "ko"
+    },
+    {
+     "@value": "Constant-velocity model",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "상태 [위치, 속도], A = [[1,1],[0,1]]. 칼만 필터를 2×2 행렬로 계산.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:partOf": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/separation-principle",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "분리 원리",
+     "@language": "ko"
+    },
+    {
+     "@value": "Separation principle",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "선형·정규분포 잡음·제약 없음이면 추정과 제어를 따로 최적으로 설계해 붙여도 전체가 최적(LQG).",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ],
+   "lab:hasLimitation": [
+    {
+     "@id": "lab:limitation/no-optimality-with-constraints"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/lqr",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "LQR",
+     "@language": "ko"
+    },
+    {
+     "@value": "Linear-quadratic regulator",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "제약 없는 선형 시스템의 이차 비용 최적 제어. 칼만 필터와 수식 구조가 쌍대.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "optimization",
+   "lab:anchor": "#sum",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/optimal-control"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/mhe",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이동 구간 추정",
+     "@language": "ko"
+    },
+    {
+     "@value": "Moving horizon estimation",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "최근 구간의 측정으로 최적화를 풀어 상태를 추정. 제약을 다룰 수 있는 추정판 MPC.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 4,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "control",
+   "lab:anchor": "#sum",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:contrastsWith": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:concept/data-assimilation",
+   "@type": [
+    "lab:Concept",
+    "skos:Concept"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "자료 동화",
+     "@language": "ko"
+    },
+    {
+     "@value": "Data assimilation",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "관측을 예보 계산에 섞는 일. 앙상블 칼만 필터를 쓴다.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 4,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "control",
+   "lab:anchor": "#sum",
+   "lab:broader": [
+    {
+     "@id": "lab:topic/state-estimation"
+    }
+   ],
+   "lab:relatedTo": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ]
+  },
+  {
+   "@id": "lab:method/projected-coordinate-descent",
+   "@type": [
+    "lab:Method"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "사영 좌표 하강",
+     "@language": "ko"
+    },
+    {
+     "@value": "Projected coordinate descent",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "한 변수씩 비용을 줄이고 울타리 밖이면 테두리로 되돌리는 계산. 이 페이지 MPC 계산기.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "optimization",
+   "lab:anchor": "#lv5",
+   "lab:partOf": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:method/reinforcement-learning",
+   "@type": [
+    "lab:Method"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "강화학습",
+     "@language": "ko"
+    },
+    {
+     "@value": "Reinforcement learning",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 3,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "mentioned",
+   "lab:family": "ml",
+   "lab:anchor": "#sum",
+   "lab:contrastsWith": [
+    {
+     "@id": "lab:concept/mpc"
+    }
+   ]
+  },
+  {
+   "@id": "lab:limitation/ma-lag",
+   "@type": [
+    "lab:Limitation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이동 평균은 변화에 늦는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "Moving average lags",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:addressedBy": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:limitation/q-zero-overconfident",
+   "@type": [
+    "lab:Limitation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Q를 작게 적으면 자신만만하게 틀린다",
+     "@language": "ko"
+    },
+    {
+     "@value": "Underestimated Q gives overconfident errors",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3"
+  },
+  {
+   "@id": "lab:limitation/open-loop-drift",
+   "@type": [
+    "lab:Limitation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "한 번 계획은 방해에 밀린다",
+     "@language": "ko"
+    },
+    {
+     "@value": "Open-loop plan drifts under disturbance",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv5",
+   "lab:addressedBy": [
+    {
+     "@id": "lab:concept/receding-horizon"
+    }
+   ]
+  },
+  {
+   "@id": "lab:limitation/no-optimality-with-constraints",
+   "@type": [
+    "lab:Limitation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "제약이 있으면 분리 최적 보장 없음",
+     "@language": "ko"
+    },
+    {
+     "@value": "No separation guarantee with constraints",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6"
+  },
+  {
+   "@id": "lab:claim/fuse-20-22",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "예측 20(분산 4)과 측정 22(분산 4)를 섞으면 21, 분산 2",
+     "@language": "ko"
+    },
+    {
+     "@value": "Fusion example 20 and 22 gives 21",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "K = 0.5. 측정 분산 1이면 21.6, 분산 0.8.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv2",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:claim/steady-gain",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Q = 1, R = 4이면 칼만 이득이 약 0.39에 머문다",
+     "@language": "ko"
+    },
+    {
+     "@value": "Steady-state gain about 0.39",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ]
+  },
+  {
+   "@id": "lab:claim/box-optimum-483",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "두 번 밟기 울타리 안 최적 (1, 0.67), 비용 4.83",
+     "@language": "ko"
+    },
+    {
+     "@value": "Constrained optimum cost 4.83",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "울타리 없으면 (1.76, −0.35), 3.18.",
+     "@language": "ko"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv4",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/constraint"
+    }
+   ]
+  },
+  {
+   "@id": "lab:claim/kf-dual-regulator",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "필터링 문제는 잡음 없는 조절 문제의 쌍대",
+     "@language": "ko"
+    },
+    {
+     "@value": "Filtering is dual to the noise-free regulator",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#sum",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/lqr"
+    }
+   ],
+   "lab:assertedIn": [
+    {
+     "@id": "lab:work/kalman1960new"
+    }
+   ]
+  },
+  {
+   "@id": "lab:claim/kf-min-variance",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "선형·정규분포에서 칼만 필터는 최소 분산 추정",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman filter is minimum-variance for linear-Gaussian",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/kalman-filter"
+    }
+   ],
+   "lab:assertedIn": [
+    {
+     "@id": "lab:work/kalman1960new"
+    }
+   ]
+  },
+  {
+   "@id": "lab:claim/combo-cuts-jitter",
+   "@type": [
+    "lab:Claim"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "칼만 추정을 넣으면 페달 흔들림이 크게 준다 (모형)",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman input reduces actuator jitter (toy model)",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "medium",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:supports": [
+    {
+     "@id": "lab:concept/estimator-controller"
+    }
+   ]
+  },
+  {
+   "@id": "lab:sim/p03-radar",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ① 흔들리는 레이더",
+     "@language": "ko"
+    },
+    {
+     "@value": "Noisy radar and moving average",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1"
+  },
+  {
+   "@id": "lab:sim/p03-fuse",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ② 두 숫자 섞기",
+     "@language": "ko"
+    },
+    {
+     "@value": "Gaussian fusion",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv2"
+  },
+  {
+   "@id": "lab:sim/p03-kf",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ③ 칼만 팀 결과물",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman filter loop",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3"
+  },
+  {
+   "@id": "lab:sim/p03-costmap",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ④ 두 번 밟기 비용 지도",
+     "@language": "ko"
+    },
+    {
+     "@value": "Two-step cost map",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv4"
+  },
+  {
+   "@id": "lab:sim/p03-mpc",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ⑤ MPC 팀 결과물",
+     "@language": "ko"
+    },
+    {
+     "@value": "Receding-horizon MPC",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv5"
+  },
+  {
+   "@id": "lab:sim/p03-combo",
+   "@type": [
+    "lab:Simulation"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "실험 ⑥ 합체 시뮬레이터",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman + MPC loop",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6"
+  },
+  {
+   "@id": "lab:question/tune-q-online",
+   "@type": [
+    "lab:Question"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Q·R을 현장에서 스스로 맞추게 할 수 있을까",
+     "@language": "ko"
+    },
+    {
+     "@value": "Can Q and R be tuned online",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 4,
+   "lab:status": "known",
+   "lab:confidence": "medium",
+   "lab:coverage": "mentioned",
+   "lab:family": "control",
+   "lab:anchor": "#lv6"
+  },
+  {
+   "@id": "lab:quiz/p03-lv1-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "이동 평균 손계산",
+     "@language": "ko"
+    },
+    {
+     "@value": "이동 평균 손계산",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/moving-average"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv1-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "평균의 늦음",
+     "@language": "ko"
+    },
+    {
+     "@value": "평균의 늦음",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv1",
+   "lab:assesses": [
+    {
+     "@id": "lab:limitation/ma-lag"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv2-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "칼만 이득으로 섞기",
+     "@language": "ko"
+    },
+    {
+     "@value": "칼만 이득으로 섞기",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv2",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv2-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "K가 작아지는 조건",
+     "@language": "ko"
+    },
+    {
+     "@value": "K가 작아지는 조건",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv2",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/kalman-gain"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv3-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "예측–갱신 첫 줄",
+     "@language": "ko"
+    },
+    {
+     "@value": "예측–갱신 첫 줄",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/predict-update"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv3-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Q = 0의 결과",
+     "@language": "ko"
+    },
+    {
+     "@value": "Q = 0의 결과",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv3",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/process-noise"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv4-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "두 번 밟기 비용",
+     "@language": "ko"
+    },
+    {
+     "@value": "두 번 밟기 비용",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv4",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/finite-horizon-cost"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv4-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "울타리 테두리 최적",
+     "@language": "ko"
+    },
+    {
+     "@value": "울타리 테두리 최적",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv4",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/constraint"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv5-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "첫 수만 쓰기",
+     "@language": "ko"
+    },
+    {
+     "@value": "첫 수만 쓰기",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv5",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/receding-horizon"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv5-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "한 번 계획의 약점",
+     "@language": "ko"
+    },
+    {
+     "@value": "한 번 계획의 약점",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv5",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/feedback"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv6-1",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "흔들리는 목표와 페달",
+     "@language": "ko"
+    },
+    {
+     "@value": "흔들리는 목표와 페달",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/estimator-controller"
+    }
+   ]
+  },
+  {
+   "@id": "lab:quiz/p03-lv6-2",
+   "@type": [
+    "lab:QuizItem"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "분리 원리 조건",
+     "@language": "ko"
+    },
+    {
+     "@value": "분리 원리 조건",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:family": "control",
+   "lab:anchor": "#lv6",
+   "lab:assesses": [
+    {
+     "@id": "lab:concept/separation-principle"
+    }
+   ]
+  },
+  {
+   "@id": "lab:work/eeanimation-kf-mpc",
+   "@type": [
+    "lab:Work"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Kalman Filter vs. Model Predictive Control (MPC)",
+     "@language": "ko"
+    },
+    {
+     "@value": "Kalman Filter vs. Model Predictive Control (MPC)",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:anchor": "#export"
+  },
+  {
+   "@id": "lab:work/kalman1960new",
+   "@type": [
+    "lab:Work"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "A New Approach to Linear Filtering and Prediction Problems",
+     "@language": "ko"
+    },
+    {
+     "@value": "A New Approach to Linear Filtering and Prediction Problems",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:anchor": "#export"
+  },
+  {
+   "@id": "lab:work/rawlings2017mpc",
+   "@type": [
+    "lab:Work"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Model Predictive Control: Theory, Computation, and Design",
+     "@language": "ko"
+    },
+    {
+     "@value": "Model Predictive Control: Theory, Computation, and Design",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:anchor": "#export"
+  },
+  {
+   "@id": "lab:work/rao2003mhe",
+   "@type": [
+    "lab:Work"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "Constrained state estimation for nonlinear discrete-time sys",
+     "@language": "ko"
+    },
+    {
+     "@value": "Constrained state estimation for nonlinear discrete-time systems: Stability and moving horizon approximations",
+     "@language": "en"
+    }
+   ],
+   "lab:level": 2,
+   "lab:status": "known",
+   "lab:confidence": "high",
+   "lab:coverage": "explained",
+   "lab:anchor": "#export"
+  }
+ ]
+}
