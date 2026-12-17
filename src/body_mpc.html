@@ -42,8 +42,8 @@
 <div class="ctrl">
 <div><div class="glabel"><label for="u41">첫 페달 u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
 <div><div class="glabel"><label for="u42">둘째 페달 u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
-<div><div class="glabel"><label for="lm4">X2의 무게 λ (페달을 아끼는 정도)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
-<div><div class="glabel"><label for="fn4">X3의 울타리 (페달 한계)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2의 무게 λ (페달을 아끼는 정도)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3의 울타리 (페달 한계)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
 <div class="bts"><button class="bt" id="best4">울타리 안 최적으로</button><button class="bt" id="free4">울타리 없을 때 최적으로</button></div>
 <div class="read">
 <div class="row3"><span>내 계획 비용</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
@@ -79,7 +79,8 @@
 <table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>지금 세운 8걸음 페달 계획</td></tr>
 <tr><td>실제로 밟는 것</td><td>u₀ 하나</td></tr>
 <tr><td>1초 뒤</td><td>새 위치를 재고 u₀ … u₇을 처음부터 다시 계산</td></tr>
-<tr><td>N</td><td>내다보는 걸음 수 (X2가 정함). 길수록 멀리 보지만 계산이 늘어남</td></tr></table>
+<tr><td>N</td><td>내다보는 걸음 수 (X2가 정함). 길수록 멀리 보지만 계산이 늘어남</td></tr>
+<tr><td>0.3 × 속도²</td><td>④의 비용에 하나 더함: 속도도 조금 아낀다(무게 0.3). 목표에서 출렁이지 않게 합니다</td></tr></table>
 <div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>수레가 2.0 m에 있고 계획의 첫 페달이 +0.6이라 밟았습니다. 그런데 바람이 −0.3만큼 밀었습니다.</p><p>처음 계획대로라면 다음 위치를 2.6쯤으로 기대하지만, 실제 측정은 2.3입니다.</p><p>다시 계산하면 2.3에서 출발한 새 계획이 나옵니다. 처음 계획을 고집하면 0.3의 차이가 계속 쌓입니다.</p></div>
 <div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">하루</b> 나머지 계획은 버리는 게 아니라 "지금 한 수가 좋은지 확인하는 데" 쓰이는 거군요!</p></div>
 </div></div>
@@ -93,19 +94,21 @@
 <div class="panel"><h3>실험 ⑤ MPC 팀 결과물 — 매 초 다시 세우는 계획</h3>
 <div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="레일 위 수레와 목표, 보라 점선 계획이 매 초 다시 그려지는 애니메이션"></canvas></div>
 <div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="수레 위치와 목표의 시간 그래프"></canvas><span>위치 (보라) · 목표 (빨강)</span></div><div class="mfig"><canvas id="cv5u" aria-label="페달 크기와 울타리 띠 그래프"></canvas><span>페달 u · 회색 띠 = 울타리</span></div><div class="mfig"><canvas id="cv5c" aria-label="두 방식의 누적 빗나감 막대"></canvas><span>누적 빗나감 비교</span></div></div>
-<p class="hint">수레(보라 상자)가 목표(빨간 깃발)를 따라갑니다. 초록 화살표 = 바람. 목표는 12초마다 바뀝니다.</p></div>
+<p class="hint">수레(보라 상자)가 목표(빨간 깃발)를 따라갑니다. 초록 화살표 = 바람. 목표는 12초마다 바뀌고, 레일은 −9~+9 m라 끝에 닿으면 멈춥니다. <b>한 번 계획 고집</b> = 목표가 바뀌는 순간에만 12걸음 계획을 세우고, 그 사이에는 새로 잰 위치를 쓰지 않는 방식입니다.</p></div>
 <div class="ctrl">
 <div class="bts" role="group" aria-label="계획 방식"><button class="bt" id="m5r" aria-pressed="true">매 초 다시 계산 (MPC)</button><button class="bt" id="m5o" aria-pressed="false">한 번 계획 고집</button></div>
-<div><div class="glabel"><label for="n5">X2의 내다보기 N</label><span class="val" id="n5o">8걸음</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2의 내다보기 N</label><span class="val" id="n5o">8걸음</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
 <div><div class="glabel"><label for="w5">바람 세기</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
-<div><div class="glabel"><label for="f5">X3의 울타리</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3의 울타리</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1의 바람 추정 켜기</button></div>
 <div class="bts"><button class="bt" id="pl5" aria-pressed="true">멈춤</button><button class="bt" id="rs5">처음부터</button></div>
 <div class="read">
 <div class="row3"><span>지금 빗나간 거리</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
 <div class="row3"><span>평균 빗나간 거리</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
 <div class="row3"><span>울타리 넘은 횟수</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>한쪽으로 비켜 섬</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
 </div>
-<div class="mission"><strong>미션</strong> ① 바람 0.3 이상에서 두 방식의 평균 빗나감을 비교하세요. ② N = 1과 N = 10의 차이를 보세요 — 목표가 바뀔 때 어느 쪽이 덜 지나치나요? ③ 울타리를 ±0.4로 좁혀도 넘은 횟수가 0인지 확인하세요.<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+<div class="mission"><strong>미션</strong> ① 바람 0.3 이상에서 두 방식의 평균 빗나감을 비교하세요. ② N = 1과 N = 10의 차이를 보세요 — 목표가 바뀔 때 어느 쪽이 덜 지나치나요? ③ 울타리를 ±0.4로 좁혀도 넘은 횟수가 0인지 확인하세요. 덤: 바람 0.3에서 "X1의 바람 추정"을 켜고 "한쪽으로 비켜 섬"을 보세요.<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
 </div></div></div>
 <div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">미공개 X2<span class="team">MPC 팀</span></b><p>(반짝… 반짝반짝)</p></div></div>
 <div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">인턴 모아<span class="team">X2의 말 옮기기</span></b><p>X2 기록이에요. N이 1이면 목표 앞에서 멈추는 걸 늦게 알아 지나쳤다가 돌아오고, N이 크면 미리 브레이크를 밟는대요. 대신 계산은 N에 따라 늘어난대요.</p></div></div>
@@ -115,9 +118,11 @@
 <p class="ans" aria-live="polite">확인하는 쪽이 맞습니다. 바람(방해)이 없으면 두 방식은 비슷하지만, 실험 ⑤에서 바람을 키우면 "한 번 계획"은 밀린 만큼 그대로 빗나갑니다. 계산이 줄어드는 대신 무엇을 잃는지 함께 보고해야 합니다.</p></div>
 <div class="explain"><h4>풀이 — 다시 계산하는 순간 되먹임이 생긴다</h4><ol>
 <li>"한 번 계획"은 처음 순간의 정보만 씁니다. 바람으로 밀린 것을 알 길이 없습니다.</li>
-<li>MPC는 매 초 새 위치에서 다시 계산하므로 밀린 만큼 바로 고칩니다.</li>
-<li>울타리는 매번의 계산 안에 들어 있어서, 아무리 다시 계산해도 페달이 한계를 넘지 않습니다.</li></ol>
-<p class="lim">MPC 팀의 한계: 이번 실험에서는 수레 위치를 정확히 안다고 가정했습니다. 실제로는 흔들리는 레이더로만 압니다. → ⑥ 칼만 팀과 합체</p></div>
+<li>MPC는 매 초 새 위치에서 다시 계산하므로, 밀린 만큼을 다음 계획에 바로 반영합니다.</li>
+<li>울타리는 매번의 계산 안에 들어 있어서, 아무리 다시 계산해도 페달이 한계를 넘지 않습니다.</li>
+<li>그런데 바람이 <b>한쪽으로 계속</b> 불면, 목표 앞에서 조금 비켜 선 채로 멈춥니다(바람 0.3에서 약 0.33 m). MPC의 모델에 바람이 없어서, 매번 "바람이 없다면 이 페달이면 된다"고 계산하기 때문입니다.</li>
+<li>해결: 칼만 팀의 X1이 "예측한 속도와 실제 속도의 차이"로 바람을 추정해 MPC 모델에 넣어 줍니다. 그러면 치우침이 약 0.04 m로 줄어듭니다. 현장에서 쓰는 <span class="jt" data-t="오프셋 없는 MPC">오프셋 없는 MPC</span>의 핵심이고, 추정과 제어가 한 번 더 만나는 곳입니다.</li></ol>
+<p class="lim">MPC 팀의 한계: 모델에 없는 방해(한쪽 바람)는 추정해 넣어 줘야 남은 오차가 사라집니다. 또 이번 실험에서는 수레 위치를 정확히 안다고 가정했습니다. 실제로는 흔들리는 레이더로만 압니다. → ⑥ 칼만 팀과 합체</p></div>
 <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">박사</b><p>MPC 팀 발표 끝! "길게 계획하고, 한 걸음만 두고, 다시 본다." 공정 제어실에서 수십 년 써 온 방식이 바로 이것입니다.</p></div></div>
 <details class="codebox"><summary>MPC 팀의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
 <pre><code>for t in range(steps):                 # 매 초마다
@@ -173,6 +178,7 @@
 <div class="row3"><span>추정 오차 (진짜와)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
 <div class="row3"><span>수레–초파리 거리</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
 <div class="row3"><span>페달 흔들림</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>울타리에 닿은 시간</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
 </div>
 <div class="mission"><strong>미션</strong> ① 두 방식의 페달 흔들림을 비교하세요. ② 잡음을 3 m로 키워도 칼만 쪽 거리가 더 짧은지 보세요. ③ 초파리를 빠르게 — 어느 쪽 거리가 늘어나나요?<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
 </div></div></div>
@@ -182,6 +188,11 @@
 <li>칼만 추정은 튀는 숫자를 걸러 넘기므로 목표가 매끄럽고, 페달 흔들림이 줄어듭니다.</li>
 <li>대신 칼만 팀은 "초파리는 갑자기 방향을 많이 바꾸지 않는다"(Q가 작음)고 적어 두었습니다. 초파리가 빨라지면 이 가정이 틀려 추정이 늦습니다. 이때는 Q를 키워 다시 맞춥니다(채점의 검사 ③).</li></ol>
 <p class="lim">합체의 한계: Q·R을 미리 정해 두었으므로 초파리가 달라지면 다시 맞춰야 합니다. 또한 울타리가 있으면 "따로 최적 = 함께 최적"이라는 보장은 없습니다. 잘 돌아가는지는 이렇게 시뮬레이션으로 재 봐야 합니다.</p></div>
+<details class="codebox"><summary>칼만 팀 업그레이드를 숫자로 보면 — 위치와 속도 두 개 (몰라도 됩니다)</summary>
+<p>지금 추정: 위치 3 m, 속도 1 m/초. 1초 뒤 예측: 위치 = 3 + 1 = <b>4</b>, 속도 = <b>1</b> (그대로).</p>
+<p>레이더가 4.6을 보여 줬습니다. 예측보다 0.6 앞서 있습니다.</p>
+<p>이때 계산된 비율이 위치 0.5, 속도 0.2였다면: 위치 = 4 + 0.5 × 0.6 = <b>4.3</b>, 속도 = 1 + 0.2 × 0.6 = <b>1.12</b>.</p>
+<p>레이더가 앞서 있으니 "초파리가 생각보다 빠르다"고 보고 속도도 조금 올린 것입니다. ③의 다섯 줄과 같은 순서이고, 숫자 하나 대신 위치·속도 두 개를 한꺼번에 다루려고 2×2 행렬(A = [[1, 1], [0, 1]])로 계산할 뿐입니다. 비율 0.5·0.2는 설명용 예시값입니다.</p></details>
 <div class="quiz" data-quiz="lv6"></div>
 </div></section>
 
@@ -247,6 +258,23 @@
 </div>
 <div class="bridge gen"><h4>AI로 치면 — 강화학습과 무엇이 다른가</h4><p>강화학습은 모델 없이 시행착오로 "상태 → 행동" 규칙을 배웁니다. MPC는 모델로 매번 계산합니다. 모델이 좋으면 MPC가 빠르고 안전하고, 모델을 만들기 어려우면 강화학습이 유리합니다. 요즘은 학습한 모델을 MPC에 넣는 방식도 연구됩니다.</p><p class="lim">여기서는 단순하게 봤어요: 실제로는 둘을 섞은 방법이 많습니다.</p></div>
 <div class="bridge field"><h4>현장에 옮기면</h4><p>① 시멘트 가마: 직접 못 재는 가마 안 온도를 소프트센서·칼만 필터로 추정하고, 연료·바람 한계 안에서 MPC로 조절합니다. ② 드론: 흔들리는 IMU를 칼만 필터로 거르고, 모터 한계 안에서 자세를 잡습니다. ③ 태풍 예보: 관측을 계산에 섞는 자료 동화에 앙상블 칼만 필터를 씁니다.</p><p class="lim">이 연결의 한계: 실제 시스템은 상태가 수십~수백 개이고, 비선형이라 EKF·UKF·비선형 MPC를 씁니다.</p></div>
+<details class="codebox teach" id="teach"><summary>강의자 메모 — 수업에 쓰실 때 (펼치기)</summary>
+<h4>2차시 구성 (50분 × 2)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>차시</th><th>범위</th><th>시간 배분</th><th>핵심 발문</th></tr></thead><tbody>
+<tr><td>1차시</td><td>처음 오신 분께 · 과제 · ①~③ (칼만 팀)</td><td>도입 5분, ① 10분, ② 15분, ③ 15분, 퀴즈 5분</td><td>"평균을 많이 내면 왜 늦을까?" "레이더를 100% 믿으면 안 되는 때는?"</td></tr>
+<tr><td>2차시</td><td>④~⑥ (MPC 팀) · 채점 · 정리</td><td>④ 12분, ⑤ 12분, ⑥ 12분, 채점·정리 10분, 퀴즈 4분</td><td>"울타리가 없으면 더 싼 답이 있는데 왜 못 고를까?" "바람이 한쪽으로만 불면?"</td></tr>
+</tbody></table></div>
+<h4>미션 정답 조작 (시연용)</h4>
+<ul>
+<li>① 잡음 1.0 m에서 평균 개수 3개 → 가장 작은 오차. 급회전 켜기 + 15개 → 늦음 약 3.5 m.</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30, R 2.25 → 오차 66%, 띠 안 91%. Q 0 → 띠 밖 92%. "손계산 조건으로" → K 0.50, 0.43, 0.40.</li>
+<li>④ "울타리 안 최적으로" 버튼 → (1, 0.67), 4.83. λ 0 → 울타리 없을 때 (3, −3). 울타리 ±0.5 → ★가 테두리에.</li>
+<li>⑤ 바람 0.3 → 다시 계산 1.34 m vs 한 번 계획 5.45 m. N 1 → 3 m 지나침, N 10 → 0.7 m. 바람 추정 켜기 → 치우침 0.33 → 0.04 m.</li>
+<li>⑥ "레이더 그대로" → 흔들림 1.00 vs 칼만 0.41, 울타리에 닿은 시간 43% vs 1%. 초파리 빠르게 → 칼만이 더 멂(작은 Q 탓).</li>
+</ul>
+<p class="hint">숫자는 시드를 고정한 시뮬레이션 값이라 매번 같습니다. 학생에게는 숫자 대신 "왜 그렇게 되는지"를 먼저 묻고, AI 판단 코너 세 곳을 토론 시작점으로 쓰세요.</p>
+</details>
 <div class="links3">
 <a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>앞 편</span><b>추적 대작전 ①·②</b>공변미분 · 추적 드론과 짐벌락 →</a>
 <a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>함께 보기</span><b>베이지안 통계학</b>②의 섞기 = 사전 × 증거 → 사후 →</a>

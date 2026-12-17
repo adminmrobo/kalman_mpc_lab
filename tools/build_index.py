@@ -121,3 +121,12 @@ out = (head + body + kgbody + foot +
        "<!-- lab-kg:script -->\n<script>" + rd(S("vendor", "kg_module.js")) + "</script>\n<!-- /lab-kg:script -->\n</body></html>\n")
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
 print("index.html", f"{len(out.encode('utf-8'))/1024:.0f} KB")
+
+# ── 실전 연습장 ──
+phead = head.replace(f"<title>{TITLE}</title>", "<title>실전 연습장 — 추적 대작전 ③ 칼만 필터와 MPC</title>")
+phead = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="칼만 필터와 MPC를 시멘트 가마, 드론 제자리 비행, 태풍 관측 섞기에서 직접 운영해 보는 실전 연습장.">', phead)
+phead = phead.replace(f'content="{URL}"', f'content="{URL}practice/"').replace(f'content="{TITLE}"', 'content="실전 연습장 — 추적 대작전 ③"')
+pout = (phead + rd(S("practice_body.html")) + "<script>\n" + rd(S("sprites.js")) + "</script>\n<script>\n" + rd(S("sim.js")) + "</script>\n<script>\n" + rd(S("practice_sim.js")) + "</script>\n<script>\n" + rd(S("practice.js")) + "</script>\n</body></html>\n")
+os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
+open(os.path.join(ROOT, "practice", "index.html"), "w", encoding="utf-8").write(pout)
+print("practice/index.html", f"{len(pout.encode('utf-8'))/1024:.0f} KB")

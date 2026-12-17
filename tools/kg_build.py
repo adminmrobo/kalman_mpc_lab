@@ -32,6 +32,8 @@ N = [
  node("lab:concept/quadratic-programming", "Concept", "이차 계획법", "Quadratic programming", "#lv4", 3, cov="mentioned", fam="optimization", d="비용이 이차식, 제약이 일차식인 최적화."),
  node("lab:concept/receding-horizon", "Concept", "이동 구간", "Receding horizon", "#lv5", 3, fam="optimization", d="내다보는 구간이 시간과 함께 밀려간다. 매 초 첫 수만 쓰고 다시 계산."),
  node("lab:concept/feedback", "Concept", "되먹임", "Feedback", "#lv5", 2, d="새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."),
+ node("lab:concept/offset-free-mpc", "Concept", "오프셋 없는 MPC", "Offset-free MPC", "#lv5", 3, fam="optimization", d="모델에 없는 일정한 방해를 추정기로 추정해 모델에 넣어, 목표에서 비켜 선 채 멈추는 남은 오차를 없애는 방법."),
+ node("lab:concept/soft-sensor", "Concept", "소프트센서", "Soft sensor", "#export", 3, cov="mentioned", d="직접 못 재는 값(가마 안 온도 등)을 다른 측정값으로 계산해 주는 추정 장치."),
  node("lab:concept/estimator-controller", "Concept", "추정기 + 제어기 연결", "Estimator–controller loop", "#lv6", 3, d="센서 → 칼만 필터 → MPC → 대상 → 센서로 도는 고리."),
  node("lab:concept/constant-velocity-model", "Concept", "위치·속도 두 상태 모델", "Constant-velocity model", "#lv6", 3, d="상태 [위치, 속도], A = [[1,1],[0,1]]. 칼만 필터를 2×2 행렬로 계산."),
  node("lab:concept/separation-principle", "Concept", "분리 원리", "Separation principle", "#lv6", 3, d="선형·정규분포 잡음·제약 없음이면 추정과 제어를 따로 최적으로 설계해 붙여도 전체가 최적(LQG)."),
@@ -45,6 +47,7 @@ N = [
  node("lab:limitation/ma-lag", "Limitation", "이동 평균은 변화에 늦는다", "Moving average lags", "#lv1"),
  node("lab:limitation/q-zero-overconfident", "Limitation", "Q를 작게 적으면 자신만만하게 틀린다", "Underestimated Q gives overconfident errors", "#lv3"),
  node("lab:limitation/open-loop-drift", "Limitation", "한 번 계획은 방해에 밀린다", "Open-loop plan drifts under disturbance", "#lv5"),
+ node("lab:limitation/steady-offset", "Limitation", "한쪽 방해에는 MPC도 비켜 선다", "Steady-state offset under biased disturbance", "#lv5"),
  node("lab:limitation/no-optimality-with-constraints", "Limitation", "제약이 있으면 분리 최적 보장 없음", "No separation guarantee with constraints", "#lv6"),
  # 주장
  node("lab:claim/fuse-20-22", "Claim", "예측 20(분산 4)과 측정 22(분산 4)를 섞으면 21, 분산 2", "Fusion example 20 and 22 gives 21", "#lv2", d="K = 0.5. 측정 분산 1이면 21.6, 분산 0.8."),
@@ -60,6 +63,9 @@ N = [
  node("lab:sim/p03-costmap", "Simulation", "실험 ④ 두 번 밟기 비용 지도", "Two-step cost map", "#lv4"),
  node("lab:sim/p03-mpc", "Simulation", "실험 ⑤ MPC 팀 결과물", "Receding-horizon MPC", "#lv5"),
  node("lab:sim/p03-combo", "Simulation", "실험 ⑥ 합체 시뮬레이터", "Kalman + MPC loop", "#lv6"),
+ {"id": "lab:sim/p03-practice-kiln", "type": "Simulation", "label": {"ko": "실전 연습장 · 시멘트 가마", "en": "Practice: cement kiln"}, "page": "03_kalman_mpc/practice", "anchor": "practice/#가마", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["math", "stats"]},
+ {"id": "lab:sim/p03-practice-drone", "type": "Simulation", "label": {"ko": "실전 연습장 · 드론 제자리 비행", "en": "Practice: drone hover"}, "page": "03_kalman_mpc/practice", "anchor": "practice/#드론", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["math", "stats"]},
+ {"id": "lab:sim/p03-practice-typhoon", "type": "Simulation", "label": {"ko": "실전 연습장 · 태풍 관측 섞기", "en": "Practice: typhoon data assimilation"}, "page": "03_kalman_mpc/practice", "anchor": "practice/#태풍", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["math", "stats"]},
  # 질문
  node("lab:question/tune-q-online", "Question", "Q·R을 현장에서 스스로 맞추게 할 수 있을까", "Can Q and R be tuned online", "#lv6", 4, cov="mentioned", conf="medium"),
 ]
@@ -108,6 +114,15 @@ e("lab:claim/kf-min-variance", "assertedIn", "lab:work/kalman1960new", "#export"
 for c, s, a in [("measurement-noise", "radar", "#lv1"), ("kalman-gain", "fuse", "#lv2"), ("kalman-filter", "kf", "#lv3"), ("constraint", "costmap", "#lv4"), ("receding-horizon", "mpc", "#lv5"), ("estimator-controller", "combo", "#lv6")]:
     e("lab:concept/" + c, "demonstratedBy", "lab:sim/p03-" + s, a)
 e("lab:concept/process-noise", "raises", "lab:question/tune-q-online", "#lv6")
+e("lab:concept/mpc", "hasLimitation", "lab:limitation/steady-offset", "#lv5")
+e("lab:limitation/steady-offset", "addressedBy", "lab:concept/offset-free-mpc", "#lv5")
+e("lab:concept/offset-free-mpc", "partOf", "lab:concept/mpc", "#lv5")
+e("lab:concept/offset-free-mpc", "relatedTo", "lab:concept/kalman-filter", "#lv5")
+e("lab:concept/offset-free-mpc", "broader", "lab:topic/optimal-control", "#lv5")
+e("lab:concept/soft-sensor", "relatedTo", "lab:concept/state-estimation", "#sum")
+e("lab:concept/soft-sensor", "demonstratedBy", "lab:sim/p03-practice-kiln", "#sum")
+e("lab:concept/receding-horizon", "demonstratedBy", "lab:sim/p03-practice-drone", "#sum")
+e("lab:concept/data-assimilation", "demonstratedBy", "lab:sim/p03-practice-typhoon", "#sum")
 
 REFS = [
  {"id": "eeanimation-kf-mpc", "type": "graphic", "title": "Kalman Filter vs. Model Predictive Control (MPC)", "author": [{"literal": "@eeanimation"}], "issued": {"date-parts": [[2026]]},
@@ -126,14 +141,14 @@ for r in REFS:
     lab = r["lab"]
     N.append({"id": lab["work"], "type": "Work", "label": {"ko": r["title"][:60], "en": r["title"]}, "page": "03", "anchor": "#export", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": []})
 
-KG = {"version": "1.0", "page": PAGE, "nodes": N, "edges": E,
+KG = {"version": "1.1", "page": PAGE, "nodes": N, "edges": E,
       "topicLabels": {"lab:topic/state-estimation": "상태 추정", "lab:topic/optimal-control": "최적 제어", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:area/math": "수학 기초"}}
 TITLE = "주판봇의 초파리 추적 대작전 ③ — 지금은 어디, 다음은 어디로"
-META = {"title": TITLE, "number": "03", "series": "주판봇의 초파리 추적 대작전",
+META = {"title": TITLE, "number": "03", "hasPart": ["practice/index.html"], "series": "주판봇의 초파리 추적 대작전",
         "about": ["lab:concept/kalman-filter", "lab:concept/mpc", "lab:concept/kalman-gain", "lab:concept/receding-horizon", "lab:concept/separation-principle"],
         "basedOn": ["eeanimation-kf-mpc", "kalman1960new", "rawlings2017mpc"], "educationalLevel": "입문",
         "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}],
-        "date": DATE, "version": "1.0", "language": ["ko"], "license": "", "url": "https://adminmrobo.github.io/kalman_mpc_lab/",
+        "date": DATE, "version": "1.1", "language": ["ko"], "license": "", "url": "https://adminmrobo.github.io/kalman_mpc_lab/",
         "registry": "KG_00_registry 0.3", "learningResourceType": "interactive explainer", "seeAlso": "https://adminmrobo.github.io/covariant_chase_lab/",
         "suggestedCitation": f"안상선 (2026). {TITLE}. 주판봇의 초파리 추적 대작전 03, v1.0."}
 

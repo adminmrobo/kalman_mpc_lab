@@ -33,7 +33,7 @@
 <div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="레이더 오차의 막대 분포"></canvas><span>레이더 오차 분포 (막대) · 진짜와의 차이</span></div><div class="mfig"><canvas id="cv1b" aria-label="레이더와 이동 평균의 평균 오차 막대 비교"></canvas><span>평균 오차 비교 (작을수록 좋음)</span></div></div>
 <p class="hint">빨간 선 = 진짜 위치, 회색 점 = 레이더, 초록 선 = 이동 평균. 화면은 40초 분량을 계속 흘려 보여 줍니다.</p></div>
 <div class="ctrl">
-<div><div class="glabel"><label for="sg1">레이더 잡음 크기 (표준편차)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">레이더 잡음 크기 (표준편차)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
 <div><div class="glabel"><label for="nw1">평균 낼 개수</label><span class="val" id="nw1o">5개</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
 <div class="bts"><button class="bt" id="pl1" aria-pressed="true">멈춤</button><button class="bt" id="tw1" aria-pressed="false">초파리 급회전 켜기</button></div>
 <div class="read">
@@ -154,9 +154,10 @@
 <div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="예측과 갱신 단계가 차례로 빛나는 고리 그림"></canvas><span>지금 계산 중인 줄 (예측 → 갱신 고리)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="칼만 이득 K와 분산 P가 시간에 따라 자리 잡는 선 그래프"></canvas><span>K(분홍)와 P(주황)가 자리 잡는 모습</span></div></div>
 <p class="hint">빨간 선 = 진짜, 회색 점 = 레이더, 파란 선 = 칼만 추정, 파란 띠 = 추정 ± 2√P (95% 안팎).</p></div>
 <div class="ctrl">
-<div><div class="glabel"><label for="q3">Q — 모델이 틀릴 수 있는 정도</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
-<div><div class="glabel"><label for="r3">R — 레이더 흔들림 (팀이 적은 값)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
-<div class="bts"><button class="bt" id="pl3" aria-pressed="true">멈춤</button><button class="bt" id="st3">한 걸음</button><button class="bt" id="rs3">처음부터</button></div>
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1의 손잡이 Q — 모델이 틀릴 수 있는 정도</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1의 손잡이 R — 레이더 흔들림 (팀이 적은 값)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">멈춤</button><button class="bt" id="st3">한 걸음</button><button class="bt" id="rs3">처음부터</button><button class="bt" id="hand3">손계산 조건으로 (Q 1, R 4)</button></div>
+<p class="note">기본값(Q 0.15, R 2.25)은 위 손계산 표(Q 1, R 4)와 다릅니다. "손계산 조건으로"를 누르면 표의 K 열이 0.58 → 0.50, 0.43, 0.40으로 손계산과 같아집니다. 레이더 숫자는 시뮬레이션 값이라 x̂ 열은 다릅니다.</p>
 <div class="tw"><table class="tb live" id="tb3"><thead><tr><th>초</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
 <div class="read">
 <div class="row3"><span>레이더 오차</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>

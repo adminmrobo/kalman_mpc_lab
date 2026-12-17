@@ -4,6 +4,7 @@ var $=function(id){return document.getElementById(id)};
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var C={red:'#c9302c',gray:'#8a96a3',blue:'#1e55c8',green:'#13733a',purple:'#7a3fd6',pink:'#c42a6e',amber:'#a35c00',teal:'#0b7a86',ink:'#16212b',rule:'#d5dbe2',soft:'#eef2f6'};
 var FONT='"IBM Plex Sans KR",system-ui,sans-serif';
+var FS=function(n){return Math.round(n*(window.innerWidth<600?1.2:1))};
 
 /* ── 캐릭터 ── */
 var ALIAS=(typeof SPRITE_ALIAS!=='undefined')?SPRITE_ALIAS:{};
@@ -18,8 +19,8 @@ function drawChar(c,who,mood,cx,cy,s,flip){var im=cimg(who,mood);if(!im||!im.com
 
 /* ── 공용 그리기 ── */
 function fit(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,r.width,r.height);return{c:c,W:r.width,H:r.height}}
-function label(c,t,x,y,col,size,align,base){c.font='700 '+(size||12)+'px '+FONT;c.textAlign=align||'left';c.textBaseline=base||'middle';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(t,x,y);c.fillStyle=col||C.ink;c.fillText(t,x,y)}
-function stamp(c,W,txt){c.save();c.font='700 10px '+FONT;var tw=c.measureText(txt).width+14,x=W-tw-6,y=6;c.fillStyle='rgba(253,243,225,.95)';c.strokeStyle='rgba(163,92,0,.6)';c.beginPath();if(c.roundRect)c.roundRect(x,y,tw,18,9);else c.rect(x,y,tw,18);c.fill();c.stroke();c.fillStyle=C.amber;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,x+7,y+9);c.restore()}
+function label(c,t,x,y,col,size,align,base){c.font='700 '+FS(size||12)+'px '+FONT;c.textAlign=align||'left';c.textBaseline=base||'middle';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(t,x,y);c.fillStyle=col||C.ink;c.fillText(t,x,y)}
+function stamp(c,W,txt,yy){c.save();c.font='700 10px '+FONT;var tw=c.measureText(txt).width+14,x=W-tw-6,y=yy==null?6:yy;c.fillStyle='rgba(253,243,225,.95)';c.strokeStyle='rgba(163,92,0,.6)';c.beginPath();if(c.roundRect)c.roundRect(x,y,tw,18,9);else c.rect(x,y,tw,18);c.fill();c.stroke();c.fillStyle=C.amber;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,x+7,y+9);c.restore()}
 var ST='설명용 모형 · 실제 데이터 아님';
 function arrow(c,x1,y1,x2,y2,col,w){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2.5;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();var a=Math.atan2(y2-y1,x2-x1),L=Math.min(9,Math.hypot(x2-x1,y2-y1)*.7);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.45),y2-L*Math.sin(a-.45));c.lineTo(x2-L*Math.cos(a+.45),y2-L*Math.sin(a+.45));c.closePath();c.fill();c.restore()}
 function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
@@ -33,7 +34,7 @@ function pct(v){return Math.round(v*100)+'%'}
 /* 좌표 상자: 축·눈금 */
 function frame(c,W,H,o){var L=o.l==null?34:o.l,R=o.r==null?10:o.r,T=o.t==null?10:o.t,B=o.b==null?20:o.b,x0=L,y0=T,w=W-L-R,h=H-T-B;
  var X=function(v){return x0+(v-o.xmin)/(o.xmax-o.xmin)*w},Y=function(v){return y0+h-(v-o.ymin)/(o.ymax-o.ymin)*h};
- c.save();c.strokeStyle=C.rule;c.lineWidth=1;c.font='500 10px '+FONT;c.fillStyle='#5b6874';c.textBaseline='middle';c.textAlign='right';
+ c.save();c.strokeStyle=C.rule;c.lineWidth=1;c.font='500 '+FS(10)+'px '+FONT;c.fillStyle='#5b6874';c.textBaseline='middle';c.textAlign='right';
  var yt=o.yt||niceTicks(o.ymin,o.ymax,4);yt.forEach(function(v){var y=Y(v);c.globalAlpha=.6;c.beginPath();c.moveTo(x0,y);c.lineTo(x0+w,y);c.stroke();c.globalAlpha=1;c.fillText(o.yf?o.yf(v):String(v),x0-4,y)});
  c.globalAlpha=1;c.strokeStyle='#aab4bf';c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+h);c.lineTo(x0+w,y0+h);c.stroke();
  if(o.xlab){c.textAlign='right';c.textBaseline='bottom';c.fillText(o.xlab,x0+w,H-1)}
@@ -43,9 +44,9 @@ function niceTicks(a,b,n){var span=b-a,step=Math.pow(10,Math.floor(Math.log10(sp
 function line(c,pts,col,w,dash,alpha){if(pts.length<2)return;c.save();c.globalAlpha=alpha==null?1:alpha;c.strokeStyle=col;c.lineWidth=w||2;c.lineJoin='round';if(dash)c.setLineDash(dash);c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])});c.stroke();c.restore()}
 function dots(c,pts,col,r,alpha){c.save();c.globalAlpha=alpha==null?1:alpha;c.fillStyle=col;pts.forEach(function(p){c.beginPath();c.arc(p[0],p[1],r||2.5,0,7);c.fill()});c.restore()}
 /* 가로 막대 */
-function hbars(c,W,H,items,max,fmt){var n=items.length,lw=Math.min(118,W*.42),bh=Math.min(20,(H-8)/n-8),gap=(H-n*bh)/(n+1);c.font='500 11px '+FONT;
+function hbars(c,W,H,items,max,fmt){var n=items.length,lw=Math.min(FS(118),W*.44),bh=Math.min(20,(H-8)/n-8),gap=(H-n*bh)/(n+1);c.font='500 '+FS(11)+'px '+FONT;
  items.forEach(function(it,i){var y=gap+i*(bh+gap),w=Math.max(0,(W-lw-48))*Math.min(1,it.v/max);c.fillStyle='#5b6874';c.textAlign='right';c.textBaseline='middle';c.fillText(it.l,lw-6,y+bh/2);
-  c.fillStyle=C.soft;rr(c,lw,y,W-lw-48,bh,5);c.fill();c.fillStyle=it.c;rr(c,lw,y,Math.max(2,w),bh,5);c.fill();c.fillStyle=C.ink;c.textAlign='left';c.font='700 11px '+FONT;c.fillText(fmt?fmt(it.v):f2(it.v),lw+w+5,y+bh/2);c.font='500 11px '+FONT})}
+  c.fillStyle=C.soft;rr(c,lw,y,W-lw-48,bh,5);c.fill();c.fillStyle=it.c;rr(c,lw,y,Math.max(2,w),bh,5);c.fill();c.fillStyle=C.ink;c.textAlign='left';c.font='700 '+FS(11)+'px '+FONT;c.fillText(fmt?fmt(it.v):f2(it.v),lw+w+5,y+bh/2);c.font='500 '+FS(11)+'px '+FONT})}
 
 /* ── 그리기 루프 ── */
 var mods=[],vis=new Set();
@@ -87,7 +88,7 @@ function frame1(dt){if(S1.play)S1.t+=dt*4;var o=fit($('cv1')),c=o.c,W=o.W,H=o.H,
  for(var x=0;x<=120;x++){var tt=t0+x*span/120;tr.push([F.X(tt),F.Y(SIM.fly1(tt,S1.turn))])}
  dots(c,rd.map(function(p){return[p[0],Math.max(F.y0,Math.min(F.y0+F.h,p[1]))]}),C.gray,2.6,.85);line(c,tr,C.red,2.5);line(c,ma,C.green,2.5);
  var yf=F.Y(SIM.fly1(t,S1.turn));drawChar(c,'fly','point',W-20,Math.max(22,Math.min(H-40,yf)),34,true);
- label(c,'진짜',F.x0+4,F.y0+10,C.red,11);label(c,'레이더',F.x0+40,F.y0+10,'#6b7784',11);label(c,'이동 평균',F.x0+90,F.y0+10,C.green,11);stamp(c,W-36,ST)}
+ label(c,'진짜',F.x0+4,F.y0+10,C.red,11);label(c,'레이더',F.x0+FS(40),F.y0+10,'#6b7784',11);label(c,'이동 평균',F.x0+FS(92),F.y0+10,C.green,11);stamp(c,W-36,ST,F.y0+F.h-24)}
 $('sg1').addEventListener('input',stats1);$('nw1').addEventListener('input',stats1);
 $('pl1').addEventListener('click',function(){S1.play=!S1.play;this.textContent=S1.play?'멈춤':'재생';this.setAttribute('aria-pressed',S1.play?'true':'false')});
 $('tw1').addEventListener('click',function(){S1.turn=!S1.turn;this.textContent=S1.turn?'초파리 급회전 끄기':'초파리 급회전 켜기';this.setAttribute('aria-pressed',S1.turn?'true':'false');stats1()});
@@ -170,6 +171,7 @@ function frame3(dt){if(S3.play){S3.ph+=dt*2.2;if(S3.ph>=1){S3.ph-=1;S3.i++;if(S3
 $('pl3').addEventListener('click',function(){S3.play=!S3.play;this.textContent=S3.play?'멈춤':'재생';this.setAttribute('aria-pressed',S3.play?'true':'false')});
 $('st3').addEventListener('click',function(){S3.play=false;$('pl3').textContent='재생';$('pl3').setAttribute('aria-pressed','false');S3.ph=0;S3.i++;if(S3.i>S3.rows.length)S3.i=1});
 $('rs3').addEventListener('click',function(){S3.i=1;S3.ph=0});
+$('hand3').addEventListener('click',function(){$('q3').value=40;$('r3').value=20;T3.q3=true;run3();S3.i=4;S3.ph=0;S3.play=false;$('pl3').textContent='재생';$('pl3').setAttribute('aria-pressed','false');lastRow3=4;table3()});
 if(!S3.play){$('pl3').textContent='재생';$('pl3').setAttribute('aria-pressed','false')}
 
 /* ═════════ ④ 비용 지도 ═════════ */
@@ -224,20 +226,22 @@ $('cv4').addEventListener('click',function(e){var r=this.getBoundingClientRect()
 
 /* ═════════ ⑤ 다시 계산 ═════════ */
 var S5={mode:'mpc',play:!reduce,acc:0,visN:{}},T5={};var M5=Mission('ms5',['바람 0.3 이상 비교','N = 1과 N ≥ 10 비교','울타리 ±0.4에서 0회']);
-touch(['n5','w5','f5','m5o','m5r'],T5);
+touch(['n5','w5','f5','m5o','m5r','we5'],T5);S5.west=false;
 function p5(){return{N:+$('n5').value,w:+$('w5').value/100,f:+$('f5').value/100}}
-function reset5(){S5.k=0;S5.p=0;S5.v=0;S5.warm=null;S5.plan=null;S5.oplan=null;S5.pi=0;S5.hist=[];S5.viol=0;S5.sumE=0;S5.acc=0;S5.prevP=0;step5plan()}
-function step5plan(){var q=p5(),r=SIM.target5(S5.k);if(S5.mode==='mpc'){S5.plan=SIM.mpcPlan(S5.p,S5.v,r,q.N,0.5,0.3,q.f,S5.warm);S5.warm=S5.plan.u;S5.cu=S5.plan.u[0];S5.cp=S5.plan.p}
+function reset5(){S5.dh=0;S5.k=0;S5.p=0;S5.v=0;S5.warm=null;S5.plan=null;S5.oplan=null;S5.pi=0;S5.hist=[];S5.viol=0;S5.sumE=0;S5.acc=0;S5.prevP=0;step5plan()}
+function step5plan(){var q=p5(),r=SIM.target5(S5.k);if(S5.mode==='mpc'){S5.plan=SIM.mpcPlan(S5.p,S5.v,r,q.N,0.5,0.3,q.f,S5.warm,S5.west?S5.dh:0);S5.warm=S5.plan.u;S5.cu=S5.plan.u[0];S5.cp=S5.plan.p}
  else{if(S5.k%12===0||!S5.oplan){S5.oplan=SIM.mpcPlan(S5.p,S5.v,r,Math.max(q.N,12),0.5,0.3,q.f,null);S5.pi=0}S5.cu=S5.oplan.u[S5.pi]||0;S5.cp=S5.oplan.p.slice(S5.pi);S5.pi++}}
-function adv5(){var q=p5(),r=SIM.target5(S5.k),wd=SIM.wind5(S5.k,q.w);if(Math.abs(S5.cu)>q.f+1e-9)S5.viol++;S5.prevP=S5.p;S5.v+=S5.cu+wd;S5.p+=S5.v;S5.hist.push({k:S5.k,r:r,p:S5.p,u:S5.cu,wd:wd});if(S5.hist.length>200)S5.hist.shift();S5.sumE+=Math.abs(S5.p-r);S5.k++;S5.wd=wd;
+function adv5(){var q=p5(),r=SIM.target5(S5.k),wd=SIM.wind5(S5.k,q.w);if(Math.abs(S5.cu)>q.f+1e-9)S5.viol++;S5.prevP=S5.p;var vp=S5.v+S5.cu+S5.dh;S5.v+=S5.cu+wd;S5.p+=S5.v;var pv=SIM.railStep(S5.p,S5.v);S5.p=pv[0];S5.v=pv[1];if(S5.west&&S5.mode==='mpc')S5.dh+=0.3*(S5.v-vp);S5.hist.push({k:S5.k,r:r,p:S5.p,u:S5.cu,wd:wd});if(S5.hist.length>200)S5.hist.shift();S5.sumE+=Math.abs(S5.p-r);S5.k++;S5.wd=wd;
  if(S5.k>=96)reset5();else step5plan();upd5()}
 function upd5(){var q=p5(),h=S5.hist,last=h[h.length-1];$('n5o').textContent=q.N+'걸음';$('w5o').textContent=f2(q.w);$('f5o').textContent='±'+f2(q.f);
  var cur=last?Math.abs(last.p-last.r):0,mean=h.length?S5.sumE/S5.k:0;$('n5a').textContent=f2(cur)+' m';$('n5b').textContent=f2(mean)+' m';$('n5c').textContent=S5.viol+'회';setBar('b5a',cur/8);setBar('b5b',mean/8);setBar('b5c',S5.viol/10)}
-function cmp5(){var q=p5(),a=SIM.lv5('mpc',q.N,q.w,q.f),b=SIM.lv5('open',q.N,q.w,q.f);S5.cmp={a:a,b:b};
+function cmp5(){var q=p5(),a=SIM.lv5('mpc',q.N,q.w,q.f,96,0.5,0.3,S5.west),b=SIM.lv5('open',q.N,q.w,q.f),a0=S5.west?SIM.lv5('mpc',q.N,q.w,q.f):a;S5.cmp={a:a,b:b};
+ $('n5d').textContent=f2(a.offset)+' m';setBar('b5d',Math.abs(a.offset)/1);
  if(T5.w5&&q.w>=0.3)M5.set(0,true);S5.visN[q.N]=SIM.lv5('mpc',q.N,0.1,1).over;if(S5.visN[1]!=null&&Object.keys(S5.visN).some(function(k){return +k>=10}))M5.set(1,true);
  if(T5.f5&&q.f<=0.4+1e-9&&a.viol===0)M5.set(2,true);
- if(q.N===1)msg('msg5','N = 1: 한 걸음 앞만 봅니다. 목표 앞에서 멈춰야 한다는 걸 늦게 알아 최대 '+f2(S5.visN[1])+' m 지나칩니다. N을 10으로 올려 비교해 보세요.',false);
- else if(q.w>=0.3)msg('msg5','바람 '+f2(q.w)+': 매 초 다시 계산은 평균 '+f2(a.mean)+' m, 한 번 계획 고집은 '+f2(b.mean)+' m 빗나갑니다. 밀린 만큼 바로 고치느냐의 차이예요.',true);
+ if(S5.west&&q.w>=0.1)msg('msg5','X1의 바람 추정 켬: 정착 뒤 한쪽 치우침 '+f2(a0.offset)+' m → '+f2(a.offset)+' m. 모델에 없던 바람을 추정해 넣으니 남은 오차가 줄었습니다(오프셋 없는 MPC).',true);
+ else if(q.N===1)msg('msg5','N = 1: 한 걸음 앞만 봅니다. 목표 앞에서 멈춰야 한다는 걸 늦게 알아 최대 '+f2(S5.visN[1])+' m 지나칩니다. N을 10으로 올려 비교해 보세요.',false);
+ else if(q.w>=0.3)msg('msg5','바람 '+f2(q.w)+': 매 초 다시 계산은 평균 '+f2(a.mean)+' m, 한 번 계획 고집은 '+f2(b.mean)+' m 빗나갑니다. 다만 다시 계산해도 한쪽으로 '+f2(a.offset)+' m 비켜 서 있어요. "X1의 바람 추정"을 켜 보세요.',true);
  else if(q.f<=0.4)msg('msg5','울타리 ±'+f2(q.f)+': 넘은 횟수 '+a.viol+'회. 계산 안에 울타리가 들어 있어 넘지 않습니다. 대신 평균 빗나감은 '+f2(a.mean)+' m로 늘었어요.',a.viol===0);
  else msg('msg5','지금 설정: 다시 계산 '+f2(a.mean)+' m, 한 번 계획 '+f2(b.mean)+' m. 바람을 키워 보세요.');
  var o=fit($('cv5c'));hbars(o.c,o.W,o.H,[{l:'매 초 다시 계산',v:a.mean,c:C.purple},{l:'한 번 계획 고집',v:b.mean,c:C.gray}],Math.max(2,a.mean,b.mean)*1.15,function(v){return f2(v)+' m'})}
@@ -249,7 +253,7 @@ function frame5(dt){var stepT=reduce?0.9:0.34;if(S5.play){S5.acc+=dt;if(S5.acc>=
  c.fillStyle=C.purple;rr(c,X(pd)-15,ry-14,30,18,5);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(X(pd)-8,ry+5,4,0,7);c.arc(X(pd)+8,ry+5,4,0,7);c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
  if(S5.wd)arrow(c,X(pd),ry+30,X(pd)+S5.wd*60,ry+30,C.green,3);label(c,'바람',X(pd),ry+42,C.green,10,'center');
  if(S5.cu!=null){arrow(c,X(pd),ry-24,X(pd)+S5.cu*40,ry-24,C.pink,2.5)}
- drawChar(c,'moa','report',22,22,36);label(c,S5.mode==='mpc'?'매 초 다시 계산 · N='+q.N:'한 번 계획 고집',44,18,C.purple,12);label(c,'초 '+S5.k+' / 96',44,36,'#5b6874',11);
+ drawChar(c,'moa','report',22,22,36);label(c,S5.mode==='mpc'?'매 초 다시 계산 · N='+q.N:'한 번 계획 고집',44,18,C.purple,12);if(S5.west&&S5.mode==='mpc'){drawChar(c,'x1','hint',22,62,28);label(c,'X1 추정 바람 '+f2(S5.dh),44,62,C.green,11)}label(c,'초 '+S5.k+' / 96',44,36,'#5b6874',11);
  drawChar(c,'x3','hint',W-24,52,30);label(c,'X3 울타리 ±'+f2(q.f),W-44,52,C.amber,11,'right');stamp(c,W,ST);
  var h=S5.hist.slice(-48),tp=fit($('cv5p')),tc=tp.c,k0=h.length?h[0].k:0,F=frame(tc,tp.W,tp.H,{xmin:k0,xmax:k0+60,ymin:-9,ymax:9,l:22,yt:[-6,0,6],xlab:'초'});
  line(tc,h.map(function(o){return[F.X(o.k),F.Y(o.r)]}),C.red,2,[4,3]);line(tc,h.map(function(o){return[F.X(o.k),F.Y(o.p)]}),C.purple,2.4);
@@ -262,6 +266,7 @@ $('m5o').addEventListener('click',function(){S5.mode='open';press(this,$('m5r'))
 ['n5','w5','f5'].forEach(function(id){$(id).addEventListener('input',function(){cmp5();upd5()});$(id).addEventListener('change',function(){reset5()})});
 $('pl5').addEventListener('click',function(){S5.play=!S5.play;this.textContent=S5.play?'멈춤':'재생';this.setAttribute('aria-pressed',S5.play?'true':'false')});
 $('rs5').addEventListener('click',function(){reset5();upd5()});
+$('we5').addEventListener('click',function(){S5.west=!S5.west;this.setAttribute('aria-pressed',S5.west?'true':'false');this.lastChild.textContent=S5.west?'X1의 바람 추정 끄기':'X1의 바람 추정 켜기';reset5();cmp5();upd5()});
 if(!S5.play){$('pl5').textContent='재생';$('pl5').setAttribute('aria-pressed','false')}
 
 /* ═════════ ⑥ 합체 ═════════ */
@@ -275,9 +280,9 @@ function run6(){var q=p6();S6.A=SIM.lv6(true,q.sig,q.spd);S6.B=SIM.lv6(false,q.s
  if(T6.s6&&q.sig>=3&&A.dist<B.dist)M6.set(1,true);if(T6.v6&&q.spd===3)M6.set(2,true);
  if(q.spd===3)msg('msg6','빠른 초파리: 칼만 쪽 거리 '+f2(A.dist)+' m, 레이더 그대로 '+f2(B.dist)+' m. 칼만 팀이 "초파리는 방향을 천천히 바꾼다"(작은 Q)고 적어 둔 탓에 늦습니다. 채점의 검사 ③에서 다시 봅니다.',false);
  else if(q.sig>=3)msg('msg6','잡음 '+f1(q.sig)+' m: 칼만 쪽 거리 '+f2(A.dist)+' m, 레이더 그대로 '+f2(B.dist)+' m. 흔들림이 클수록 거르는 효과가 커집니다.',A.dist<B.dist);
- else msg('msg6','페달 흔들림: 칼만 '+f2(A.jit)+' vs 레이더 그대로 '+f2(B.jit)+' ('+pct(1-A.jit/B.jit)+' 줄어듦). 거리: '+f2(A.dist)+' m vs '+f2(B.dist)+' m.',A.jit<B.jit);
+ else msg('msg6','페달 흔들림: 칼만 '+f2(A.jit)+' vs 레이더 그대로 '+f2(B.jit)+' ('+pct(1-A.jit/B.jit)+' 줄어듦). 거리: '+f2(A.dist)+' m vs '+f2(B.dist)+' m. 울타리에 닿은 시간: 칼만 '+pct(A.hit)+', 레이더 그대로 '+pct(B.hit)+' — 튀는 목표를 쫓느라 페달을 끝까지 밟는 일이 잦습니다.',A.jit<B.jit);
  var o=fit($('cv6s'));hbars(o.c,o.W,o.H,[{l:'추정 오차 · 칼만',v:A.est,c:C.blue},{l:'추정 오차 · 레이더',v:B.est,c:C.gray},{l:'거리 · 칼만',v:A.dist,c:C.purple},{l:'거리 · 레이더',v:B.dist,c:'#b9a6dd'},{l:'흔들림 · 칼만',v:A.jit,c:C.pink},{l:'흔들림 · 레이더',v:B.jit,c:'#e7a9c2'}],Math.max(A.est,B.est,A.dist,B.dist,A.jit,B.jit)*1.12,f2);
- $('n6a').textContent=f2((S6.kf?A:B).est)+' m';$('n6b').textContent=f2((S6.kf?A:B).dist)+' m';$('n6c').textContent=f2((S6.kf?A:B).jit);setBar('b6a',(S6.kf?A:B).est/4);setBar('b6b',(S6.kf?A:B).dist/4);setBar('b6c',(S6.kf?A:B).jit/1.2)}
+ $('n6a').textContent=f2((S6.kf?A:B).est)+' m';$('n6b').textContent=f2((S6.kf?A:B).dist)+' m';$('n6c').textContent=f2((S6.kf?A:B).jit);setBar('b6a',(S6.kf?A:B).est/4);setBar('b6b',(S6.kf?A:B).dist/4);setBar('b6c',(S6.kf?A:B).jit/1.2);$('n6d').textContent=pct((S6.kf?A:B).hit);setBar('b6d',(S6.kf?A:B).hit)}
 function frame6(dt){var stepT=reduce?0.9:0.3;if(S6.play){S6.acc+=dt;if(S6.acc>=stepT){S6.acc=0;S6.i=(S6.i+1)%S6.A.rows.length}}var fr=S6.play?Math.min(1,S6.acc/stepT):1;
  var run=S6.kf?S6.A:S6.B,oth=S6.kf?S6.B:S6.A,rows=run.rows,i=S6.i,r=rows[i],rp=rows[Math.max(0,i-1)],o=fit($('cv6')),c=o.c,W=o.W,H=o.H,X=function(v){return 30+(v+9)/18*(W-60)},ry=H*.7,q=p6();
  var lerp=function(a,b){return a+(b-a)*fr};
@@ -325,12 +330,12 @@ function drawScore(){var S=SC,a=fit($('cvS1'));hbars(a.c,a.W,a.H,[{l:'레이더 
  label(c,'파랑 = 칼만 + MPC',8,12,C.blue,11);label(c,'회색 = 레이더 그대로 + MPC',8,28,'#6b7784',11);label(c,'바깥일수록 좋음 (두 방식 중 나은 쪽 = 끝)',8,44,'#5b6874',10)}
 $('reveal').addEventListener('click',function(){var S=SC,box=$('scorebox');box.classList.add('open');
  $('sk').innerHTML='<p class="stars">'+starStr(S.starK)+'</p><p>위치 오차: 레이더 '+f2(S.base.raw)+' m → 칼만 '+f2(S.base.est)+' m, <b>'+pct(S.cutKF)+' 감소</b></p>';
- $('sp').innerHTML='<p class="stars">'+starStr(S.starM)+'</p><p>페달 흔들림: '+f2(S.raw.jit)+' → '+f2(S.base.jit)+', <b>'+pct(S.cutJ)+' 감소</b>. 평균 거리 '+f2(S.raw.dist)+' → '+f2(S.base.dist)+' m</p>';
+ $('sp').innerHTML='<p class="stars">'+starStr(S.starM)+'</p><p>페달 흔들림: '+f2(S.raw.jit)+' → '+f2(S.base.jit)+', <b>'+pct(S.cutJ)+' 감소</b>. 평균 거리 '+f2(S.raw.dist)+' → '+f2(S.base.dist)+' m. 울타리에 닿은 시간 '+pct(S.raw.hit)+' → '+pct(S.base.hit)+'</p>';
  var ch=S.checks,pass=ch.filter(function(x){return x.ok}).length,fixed=ch.filter(function(x){return !x.ok&&x.fix}).length,fs=pass+0.5*fixed;
  $('checks').innerHTML='<h4>초파리의 검사 목록</h4><ol>'+
   '<li class="'+(ch[0].ok?'ok':'no')+'">'+(ch[0].ok?'✓':'✗')+' 잡음 2배(3 m): 칼만 '+f2(ch[0].a)+' m &lt; 레이더 '+f2(ch[0].b)+' m</li>'+
   '<li class="'+(ch[1].ok?'ok':'no')+'">'+(ch[1].ok?'✓':'✗')+' 울타리 절반(±0.5): 거리 '+f2(ch[1].a)+' m (기준 '+f2(ch[1].b)+' m의 1.5배 = '+f2(1.5*ch[1].b)+' 이하)</li>'+
-  '<li class="'+(ch[2].ok?'ok':'fix')+'">'+(ch[2].ok?'✓':'✗ → 고침')+' 빠른 초파리(모델이 틀림): 처음 칼만 '+f2(ch[2].a)+' m &gt; 레이더 '+f2(ch[2].b)+' m. 칼만 팀이 Q를 키우자 '+f2(ch[2].fa)+' m로 '+(ch[2].fix?'통과':'여전히 실패')+'</li></ol><p class="cscore">검사 점수 ★'+fs+' / 3</p>';
+  '<li class="'+(ch[2].ok?'ok':'fix')+'">'+(ch[2].ok?'✓':'✗ → 고침')+' 빠른 초파리(모델이 틀림): 처음 칼만 '+f2(ch[2].a)+' m &gt; 레이더 '+f2(ch[2].b)+' m. 칼만 팀이 Q를 키우자 '+f2(ch[2].fa)+' m로 '+(ch[2].fix?'통과':'여전히 실패')+'. 고친 Q로 다른 초파리도 다시 재면: 보통 '+f2(ch[2].na)+' m, 느림 '+f2(ch[2].sa)+' m (레이더 '+f2(ch[2].nb)+' m). 모두 레이더보다 낫지만, 보통 속도에서는 처음 Q('+f2(S.base.est)+' m)보다 조금 나빠집니다 — 맞바꿈이 있습니다.</li></ol><p class="cscore">검사 점수 ★'+fs+' / 3</p>';
  $('sayA').textContent='칼만 팀 위치 오차 '+pct(S.cutKF)+' 감소, MPC 팀 페달 흔들림 '+pct(S.cutJ)+' 감소예요. 지는 숫자도 그대로 읽으면, 빠른 초파리에서는 처음에 레이더 그대로가 '+f2(ch[2].b)+' m로 칼만('+f2(ch[2].a)+' m)보다 나았어요.';
  $('sayF').textContent='검사 셋 중 '+pass+'개 통과, 하나는 고친 뒤 통과. 모델이 틀리면 띠도, 추정도 늦는다는 걸 칼만 팀이 직접 봤지.';
  $('sayR').textContent='기준표대로 칼만 팀 ★'+S.starK+', MPC 팀 ★'+S.starM+'. 숫자가 줄었으니 별은 정직하게!';
@@ -353,6 +358,7 @@ var GL={'측정 잡음':['측정 잡음 v','기초','측정값이 진짜 값 주
 '제약':['제약 (울타리)','핵심 개념','넘으면 안 되는 한계. 페달 −1~+1, 온도 상한처럼 계산 안에 직접 넣는다.'],
 '모델 예측 제어':['모델 예측 제어 (MPC)','핵심 개념','모델로 N걸음 앞까지 계산해 울타리 안에서 비용이 가장 작은 계획을 고르고, 첫 수만 실행한 뒤 다시 계산하는 제어 방법.'],
 '이차 계획법':['이차 계획법 (QP)','최적화','비용이 이차식, 제약이 일차식인 최적화 문제. MPC가 매 초 푸는 문제.'],
+'오프셋 없는 MPC':['오프셋 없는 MPC (offset-free MPC)','현장 기법','모델에 없는 일정한 방해(바람·부하)를 추정기로 추정해 모델에 넣어, 목표에서 비켜 선 채 멈추는 남은 오차를 없애는 방법.'],
 '이동 구간':['이동 구간 (receding horizon)','핵심 개념','내다보는 N걸음 구간이 시간과 함께 앞으로 밀려가는 방식. 매 초 첫 수만 쓰고 다시 계산.']};
 var tip=$('tip'),glossOn=true;
 document.querySelectorAll('.jt').forEach(function(s){s.tabIndex=0;s.setAttribute('role','button')});

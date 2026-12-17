@@ -10,6 +10,11 @@
     "path": "index.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "practice/index.html",
+    "kg": false,
+    "export": false
    }
   ],
   "files": [
@@ -24,7 +29,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 1
+   "ko": 2
   },
   "readme_langs": [
    "ko"

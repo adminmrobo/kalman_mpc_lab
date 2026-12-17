@@ -1,0 +1,28 @@
+<body>
+<nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../">추적 대작전 ③</a><div class="links"><a href="../#lv1">① 레이더</a><a href="../#lv3">③ 칼만 필터</a><a href="../#lv5">⑤ 다시 계산</a><a href="../#lv6">⑥ 합체</a><a href="../#sum">정리</a><a href="#top">실전 연습장</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">마지막 장 · 실전 연습장 · 칼만 필터와 MPC를 현장에서</span>
+<h1>실전 연습장 — 가마, 드론, 태풍에서 직접 운영해 보기</h1>
+<p class="lead">본문에서 칼만 팀과 MPC 팀이 만든 두 부품을 세 현장에 옮겨 붙였습니다. 초록 손잡이는 바꿀 수 없는 현장 조건, 파란 손잡이는 여러분의 결정입니다. 성적표와 두 그래프를 보며 결정하고, 미션 셋을 통과해 보세요.</p>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">박사<span class="team">진행</span></b><p>오늘은 여러분이 운영자입니다. 숫자는 모두 설명용 모형이라 실제 현장 값과는 다릅니다. 대신 "무엇을 맞바꾸는지"는 현장과 같아요.</p></div></div>
+</div>
+<p class="prevlinks">본문으로: <a href="../">추적 대작전 ③ 지금은 어디, 다음은 어디로</a></p>
+</div></header>
+<section class="blk"><div class="wrap">
+<div class="ptabs" role="tablist" aria-label="현장 고르기">
+<button class="bt" role="tab" id="tab_kiln" aria-controls="pane_kiln">🏭 시멘트 가마</button>
+<button class="bt" role="tab" id="tab_drone" aria-controls="pane_drone">🚁 드론 제자리 비행</button>
+<button class="bt" role="tab" id="tab_typhoon" aria-controls="pane_typhoon">🌀 태풍 관측 섞기</button>
+</div>
+<div class="pane" id="pane_kiln" role="tabpanel" aria-labelledby="tab_kiln"></div>
+<div class="pane" id="pane_drone" role="tabpanel" aria-labelledby="tab_drone"></div>
+<div class="pane" id="pane_typhoon" role="tabpanel" aria-labelledby="tab_typhoon"></div>
+<div class="explain wrapup"><h4>마무리 — 세 현장이 함께 묻는 것</h4>
+<p>가마에서는 "센서를 얼마나 믿을지", 드론에서는 "얼마나 멀리 내다볼지", 태풍에서는 "모델을 얼마나 의심할지"를 정했습니다. 셋 다 답이 양 끝에 있지 않고 가운데 어딘가에 있었습니다. 너무 믿거나 너무 의심하면, 너무 짧게 보거나 너무 길게 보면 비용이 올라갑니다. 칼만 필터의 Q·R과 MPC의 N·λ는 결국 "현장을 얼마나 아는가"를 숫자로 적는 자리입니다.</p>
+<p class="lim">모형의 한계: 세 현장 모두 상태가 한두 개인 아주 단순한 모형입니다. 실제 가마·드론·태풍 예보는 상태가 수십~수백만 개이고 비선형이라 EKF·UKF·앙상블 칼만 필터, 비선형 MPC를 씁니다. 숫자는 교육용 예시이며 공정 운전·투자·안전 판단의 근거가 아닙니다.</p></div>
+</div></section>
+<footer id="foot"><div class="wrap">
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
+<p>캐릭터 그림: adminmrobo/fruitfly-lab-expressions @ 86d04ac. 캐릭터 설정·그림은 저작권자 허락 없이 사용할 수 없습니다.</p>
+</div></footer>
