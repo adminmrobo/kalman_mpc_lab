@@ -1,0 +1,165 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="Jump to section"><div class="row"><a class="logo" href="#top">Stalking ③</a><div class="links">
+<a href="#start">Start here</a><a href="#cast">Two teams</a><a href="#task">Tasks &amp; scoring</a><a href="#map">Big picture</a><a href="#lv1">① Jittery radar</a><a href="#lv2">② Blending two numbers</a><a href="#lv3">③ Complete Kalman filter</a><a href="#lv4">④ Predict ahead</a><a href="#lv5">⑤ Recompute each step</a><a href="#lv6">⑥ Putting it together</a><a href="#score">Scoring</a><a href="#sum">Summary</a><a href="practice/">Practice workshop</a><a href="#kg">Knowledge index</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_top.html", "en": "body_top.en.html", "zh": "body_top.zh.html", "ja": "body_top.ja.html", "uz": "body_top.uz.html", "ru": "body_top.ru.html", "vi": "body_top.vi.html"}, "cur": "en", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">Stalking the Fruit Fly with AbaBot · Part ③ · Team project</span><span class="cover-badge">Cover art in progress</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">Part ③ · Kalman filter and model predictive control (MPC) · Control engineering + AI</span>
+<h1>Stalking the Fruit Fly with AbaBot Part ③ — Where Now, Where Next</h1>
+<p class="q">Core question: how do you figure out where a fruit fly <b>is right now</b> from jittery radar readings, and how do you decide how a speed-limited tracking cart should move <b>next</b>?</p>
+<p class="lead">This part is not a showdown but a <b>team project presentation</b>. Haru, Sia, and X1's Kalman team take "where is it now?"; Moa, X2, and X3's MPC team take "where should it go next?" Follow along by running what both teams built. AbaBot judges the scores, and the Doctor hosts.</p>
+<div class="kpis">
+<div class="kpi g"><b>Six simulators</b><span>Radar · blending · estimation · planning · recomputing · combined</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>The first hand calculation blending two numbers (example)</span></div>
+<div class="kpi a"><b>4.83</b><span>Cost of the best plan within the fence (example)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>Reduction in position error versus radar after combining (model)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>Kalman team · MPC team · scoring · host</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">Doctor<span class="team">Host</span></b><p>Today is presentation day! In Part 1 we covered "measuring only the bent amount" in curved coordinates, and in Part 2 the attitude (gimbal lock) of a tracking drone. This time we split two questions between two teams: "where is it now?" and "where should it go next?"</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Assistant Haru<span class="team">Kalman team leader</span></b><p>The Kalman team will blend the jittery radar numbers with computed values to pin down the true position.</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">MPC team leader</span></b><p>The MPC team will calculate several steps ahead and send the cart smoothly. Everyone, do your best!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring · numeric score</span></b><p>Scoring is done with numbers. How much did the error shrink? That's all I look at!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Scoring · inspection score</span></b><p>I won't look at the numbers, I'll look for weaknesses. Does it hold up when the noise grows, or when the model is wrong?</p></div></div>
+</div>
+<p class="prevlinks">Previous parts: <a href="https://adminmrobo.github.io/covariant_chase_lab/">① Measuring only the bent amount</a> · <a href="https://adminmrobo.github.io/covariant_chase_lab/part2/">② Tracking drones and gimbal lock</a> · Final chapter: <a href="practice/">Practice workshop</a></p>
+<p class="byline">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · 2026-12-17 · v1.1</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>Start here — this page in three lines</h2>
+<ul>
+<li><b>What</b>: You'll build a Kalman filter that estimates the "current state" from jittery measurements, and model predictive control (MPC) that chooses the "next action" while respecting limits.</li>
+<li><b>Why it matters</b>: Sensors always jitter, and machines always have limits (speed, force). If you can't handle both together, robots, cars, and drones shake or move erratically.</li>
+<li><b>At work</b>: These two methods are paired in autonomous-driving position estimation, drone hovering, kiln temperature control in factories, and EV motor control.</li>
+</ul>
+<p>You don't need code or formulas. The formulas are asked by Haru, and you'll work through them with numbers. Every graph lets you turn the knobs yourself.</p>
+<details><summary>Original terms and symbol notes (expand)</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>Kalman filter — a method that blends a computed value and a measured value in proportion to how much each is trusted, to estimate the current state</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>Model predictive control — a method that computes several steps ahead and picks the best first action</dd>
+<dt>x̂ (x-hat)</dt><dd>Estimate — since we don't know the true x, we put a hat on it and write "our guess for x"</dd>
+<dt>P</dt><dd>How uncertain the estimate is (variance). The larger, the less confident</dd>
+<dt>Q · R</dt><dd>Q = how wrong the model/prediction can be, R = how much the radar (measurement) jitters</dd>
+<dt>K</dt><dd>Kalman gain — a 0-to-1 ratio that sets how far to move toward the radar</dd>
+<dt>u</dt><dd>Control input — the size of the pedal press (acceleration) this time</dd>
+<dt>N</dt><dd>The number of steps MPC looks ahead when computing</dd>
+<dt>LQR · MHE</dt><dd>LQR = optimal control without constraints, MHE = moving-horizon estimation. They come up in the summary's matching exercise</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>Characters — two teams, two judges, one host</h2>
+<p class="muted">This part is not a win-or-lose contest. Both teams' parts are fitted together at the end, and the two judges score from different viewpoints.</p>
+<div class="teams">
+<div class="team-card k"><h3>Kalman team — "where is it now?"</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>Assistant Haru (team leader)</b>In charge of computing the blend ratio. Asks the questions on behalf of readers who find the formulas hard, and honestly presents the numbers</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>Intern Sia</b>Radar reading and recording. Organizes the steps carefully. Sometimes dozes off</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="Secret X1"><span><b>Secret X1</b>In charge of the noise knobs (R·Q) experiments. Speaks only in sounds, and Sia translates</span></div>
+</div>
+<div class="team-card p"><h3>MPC team — "where should it go next?"</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>Intern Moa (team leader)</b>Recording the plan and computing costs. Has the loudest cheers, too</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="Secret X2"><span><b>Secret X2</b>In charge of the cost weight (λ). Decides whether to go fast or press gently</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="Secret X3"><span><b>Secret X3</b>In charge of the fence (constraints). Makes sure the pedal limits aren't exceeded</span></div>
+</div>
+<div class="team-card r"><h3>Judges' seats</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>AbaBot — numeric score</b>How much the error shrank, average distance, jitter. Loves big numbers, but scores strictly by the set criteria</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>Fruit Fly Researcher — inspection score</b>Raises the noise, makes the model wrong, narrows the fence to find weaknesses</span></div>
+</div>
+<div class="team-card f"><h3>Host</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>Doctor</b>Opens each stage with an on-site question and closes with a one-line interpretation. At the end, fits the two teams' parts together</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1, X2, and X3 haven't revealed their identities yet, so they appear only as silhouettes. When they speak in sounds like "(beep)" or "(sparkle)", an intern from the same team translates.</p>
+</div>
+</div>
+<p class="calm">Tap an underlined word to see its meaning. You can turn underlines on and off in the helper at the bottom right.</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>Tasks and scoring sheet — published before the presentation</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">A fruit fly flies back and forth over a long rail. The radar reports the fly's position every second, but the numbers jitter. What do you need to keep the tracking cart right under the fly on the rail?</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">Kalman team task</span><b>Pin down the fruit fly's true position from jittery radar numbers</b><p>Input: radar numbers (every second) · Output: position estimate x̂ and its uncertainty P</p></div>
+<div class="task p"><span class="tag">MPC team task</span><b>Take the estimated position and send the cart under the fly</b><p>Input: target position · Output: this pedal press u · Condition: pedal ranges from −1 to +1 (the fence)</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>Judge</th><th>What they look at</th><th>Criteria (set in advance)</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> AbaBot · numbers</td><td>① How much the position error versus radar shrank (in %) ② average distance between cart and fly ③ pedal jitter</td><td>A reduction of 40% or more earns full marks (★5), and each 10 percentage points below drops one ★</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> Fruit fly · inspection</td><td>① Is it still better than radar when the noise is doubled? ② Does it still follow when the fence is halved? ③ Does it hold up even if the model is wrong?</td><td>Each inspection passed earns ★1, and passing after a fix earns ★½</td></tr>
+</tbody></table></div>
+<p class="hint">Why the criteria are published first: if you change the criteria after seeing the results, it stops being scoring and becomes fitting the answer.</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>The big picture — each stage's limits are the reason for the next</h2>
+<div class="route">
+<a href="#lv1"><b>① Jittery radar</b>Kalman team · plain averaging lags</a>
+<a href="#lv2"><b>② Blending two numbers</b>Kalman team · blend only as much as you trust</a>
+<a href="#lv3"><b>③ Complete Kalman filter</b>Kalman team · repeat predict and update</a>
+<a href="#lv4"><b>④ Predict several steps ahead</b>MPC team · best plan within the fence</a>
+<a href="#lv5"><b>⑤ Choose one step, then recompute</b>MPC team · holds up even when wind blows</a>
+<a href="#lv6" class="next"><b>⑥ Putting it together</b>Estimate → steer, in one loop</a>
+<a href="#score"><b>Scoring announcement</b>AbaBot numeric score · fruit fly inspection score</a>
+<a href="practice/" class="last"><b>Final chapter · Practice workshop</b>Cement kilns · drones · typhoon observation</a>
+</div>
+<div class="loopfig" aria-label="A diagram of sensor, Kalman filter, MPC, and cart linked in one loop">
+<div class="lf s">Radar<small>jittery number z</small></div><span class="la">→</span>
+<div class="lf k">Kalman filter<small>where now? x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>next? u</small></div><span class="la">→</span>
+<div class="lf c">Cart<small>moves</small></div><span class="la back">↺ back to radar</span>
+</div>
+<div class="review"><h4>30-second review — know just this to start</h4><ul>
+<li><b>Average</b>: add several numbers and divide by how many there are. The average of 22 and 20 is 21.</li>
+<li><b>Variance</b>: how spread out the numbers are around the average. The larger it is, the more scattered. P, Q, and R on this page are all variances.</li>
+<li><b>Squared</b>: squaring the distance off makes both left (−) and right (+) misses positive, and larger misses count far more. (−2)² = 4, 3² = 9.</li>
+</ul></div>
+</div></section>

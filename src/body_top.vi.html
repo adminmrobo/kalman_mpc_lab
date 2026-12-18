@@ -1,0 +1,165 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="Chuyển nhanh đến mục"><div class="row"><a class="logo" href="#top">Đuổi theo ③</a><div class="links">
+<a href="#start">Cho người mới</a><a href="#cast">Hai nhóm</a><a href="#task">Nhiệm vụ · chấm điểm</a><a href="#map">Bức tranh lớn</a><a href="#lv1">① Radar rung</a><a href="#lv2">② Trộn hai số</a><a href="#lv3">③ Hoàn thiện Kalman</a><a href="#lv4">④ Tính trước</a><a href="#lv5">⑤ Tính lại</a><a href="#lv6">⑥ Ghép lại</a><a href="#score">Chấm điểm</a><a href="#sum">Tổng kết</a><a href="practice/">Phòng thực hành</a><a href="#kg">Chỉ mục tri thức</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_top.html", "en": "body_top.en.html", "zh": "body_top.zh.html", "ja": "body_top.ja.html", "uz": "body_top.uz.html", "ru": "body_top.ru.html", "vi": "body_top.vi.html"}, "cur": "vi", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">Đuổi theo ruồi giấm, đại chiến · tập ③ · dự án nhóm</span><span class="cover-badge">Ảnh bìa đang chuẩn bị</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">Tập ③ · Bộ lọc Kalman và điều khiển dự báo mô hình (MPC) · Điều khiển học + Trí tuệ nhân tạo</span>
+<h1>Chiến dịch truy đuổi ③ của AbaBot — Bây giờ ở đâu, tiếp theo đi đâu</h1>
+<p class="q">Câu hỏi chính: làm sao biết ruồi giấm <b>đang ở đâu</b> khi radar rung lắc, và làm sao quyết định xe đẩy bám theo có giới hạn tốc độ sẽ <b>di chuyển thế nào tiếp theo</b>?</p>
+<p class="lead">Tập này không phải đối đầu mà là <b>buổi trình bày dự án nhóm</b>. Nhóm Kalman gồm Haru, Sia và X1 đảm nhận 'đang ở đâu?'; nhóm MPC gồm Moa, X2 và X3 đảm nhận 'tiếp theo đi đâu?'. Hãy chạy thử những gì hai nhóm làm và theo dõi. Người chấm là AbaBot và ruồi giấm, người dẫn là Tiến sĩ.</p>
+<div class="kpis">
+<div class="kpi g"><b>6 mô phỏng</b><span>Radar · trộn · ước lượng · lập kế hoạch · tính lại · ghép lại</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>Phép tính tay đầu tiên trộn hai số (ví dụ)</span></div>
+<div class="kpi a"><b>4.83</b><span>Chi phí kế hoạch tối ưu trong rào chắn (ví dụ)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>Giảm sai số vị trí so với radar sau khi ghép (mô hình)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>Nhóm Kalman · nhóm MPC · chấm điểm · dẫn chương trình</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ<span class="team">Dẫn chương trình</span></b><p>Hôm nay là buổi trình bày! Tập 1 bàn về 'chỉ đo phần đã thực sự rẽ' trên tọa độ cong, tập 2 về tư thế của drone bám theo (khóa Gimbal). Tập này chúng ta giao hai câu hỏi cho hai nhóm: 'đang ở đâu?' và 'tiếp theo đi đâu?'.</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru<span class="team">Trưởng nhóm Kalman</span></b><p>Nhóm Kalman sẽ trộn số radar rung lắc với số tính toán để đoán vị trí thật.</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Trưởng nhóm MPC</span></b><p>Nhóm MPC sẽ tính trước vài bước để đưa xe đẩy đi thật êm. Cố lên mọi người!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm · điểm số</span></b><p>Chấm bằng số. Sai số giảm bao nhiêu, chỉ nhìn cái đó thôi!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Chấm điểm · điểm kiểm tra</span></b><p>Tôi không nhìn số, tôi nhìn điểm yếu. Khi nhiễu tăng, hoặc mô hình sai, nó có chịu được không?</p></div></div>
+</div>
+<p class="prevlinks">Tập trước: <a href="https://adminmrobo.github.io/covariant_chase_lab/">① Chỉ đo phần đã thực sự rẽ</a> · <a href="https://adminmrobo.github.io/covariant_chase_lab/part2/">② Drone bám theo và khóa Gimbal</a> · Chương cuối: <a href="practice/">Phòng thực hành</a></p>
+<p class="byline">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · 2026-12-17 · v1.1</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>Cho người mới — trang này trong 3 dòng</h2>
+<ul>
+<li><b>Là gì</b>: Bạn sẽ tự làm bộ lọc Kalman đoán 'trạng thái hiện tại' từ phép đo rung lắc, và điều khiển dự báo mô hình (MPC) chọn 'hành động tiếp theo' trong giới hạn.</li>
+<li><b>Vì sao quan trọng</b>: cảm biến luôn rung, máy móc luôn có giới hạn (tốc độ, lực). Nếu không xử lý cả hai, robot, xe và drone sẽ rung giật hoặc đi sai.</li>
+<li><b>Trong công việc</b>: định vị xe tự lái, giữ drone lơ lửng, điều chỉnh nhiệt lò công nghiệp, điều khiển động cơ xe điện đều ghép hai phương pháp này.</li>
+</ul>
+<p>Không cần biết code hay công thức. Công thức sẽ được Haru hỏi thay bạn, và bạn sẽ giải thử bằng số. Mọi đồ thị đều có núm để bạn tự vặn.</p>
+<details><summary>Thuật ngữ và ký hiệu (mở ra)</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>Bộ lọc Kalman — trộn số tính toán và số đo theo mức đáng tin để đoán trạng thái hiện tại</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>Điều khiển dự báo mô hình — tính trước vài bước để chọn hành động đầu tiên tốt nhất</dd>
+<dt>x̂ (x mũ)</dt><dd>Ước lượng — vì không biết x thật, ta đội cái mũ 'đoán đúng' lên x</dd>
+<dt>P</dt><dd>Độ không chắc của ước lượng (phương sai). Càng lớn càng thiếu tự tin</dd>
+<dt>Q · R</dt><dd>Q = mức mô hình tính có thể sai, R = mức radar (đo) rung lắc</dd>
+<dt>K</dt><dd>Hệ số Kalman — tỉ lệ từ 0 đến 1 quyết định nghiêng về radar bao nhiêu</dd>
+<dt>u</dt><dd>Đầu vào điều khiển — độ mạnh bàn đạp (gia tốc) lần này</dd>
+<dt>N</dt><dd>Số bước MPC tính trước (độ dài nhìn trước)</dd>
+<dt>LQR · MHE</dt><dd>LQR = điều khiển tối ưu không ràng buộc, MHE = ước lượng trên cửa sổ trượt. Sẽ ghép cặp ở phần tổng kết</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>Nhân vật — hai nhóm, hai người chấm, một người dẫn</h2>
+<p class="muted">Tập này không phải thi thắng thua. Hai nhóm sẽ ghép các bộ phận tự làm lại với nhau ở cuối, và hai người chấm sẽ cho điểm theo hai góc nhìn khác nhau.</p>
+<div class="teams">
+<div class="team-card k"><h3>Nhóm Kalman — 'đang ở đâu?'</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>Trợ lý Haru (trưởng nhóm)</b>Phụ trách tính tỉ lệ trộn. Hỏi thay người đọc chưa quen công thức và báo cáo số trung thực</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>Thực tập sinh Sia</b>Đọc và ghi radar. Sắp xếp thứ tự rất cẩn thận. Thỉnh thoảng buồn ngủ</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="X1 chưa tiết lộ"><span><b>X1 chưa tiết lộ</b>Phụ trách thí nghiệm núm nhiễu (R·Q). Chỉ nói bằng âm thanh, Sia sẽ dịch lại</span></div>
+</div>
+<div class="team-card p"><h3>Nhóm MPC — 'tiếp theo đi đâu?'</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>Thực tập sinh Moa (trưởng nhóm)</b>Ghi kế hoạch và tính chi phí. Giọng cổ vũ cũng to nhất</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="X2 chưa tiết lộ"><span><b>X2 chưa tiết lộ</b>Phụ trách trọng số chi phí (λ). Quyết định đi nhanh hay đạp nhẹ</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="X3 chưa tiết lộ"><span><b>X3 chưa tiết lộ</b>Phụ trách rào chắn (ràng buộc). Giữ không cho bàn đạp vượt giới hạn</span></div>
+</div>
+<div class="team-card r"><h3>Bàn chấm điểm</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>AbaBot — điểm số</b>Sai số giảm bao nhiêu %, khoảng cách trung bình, độ rung. Thích con số lớn nhưng chỉ chấm theo tiêu chí đã định</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>Nhà nghiên cứu Ruồi giấm — điểm kiểm tra</b>Tăng nhiễu, làm mô hình sai, thu hẹp rào để tìm điểm yếu</span></div>
+</div>
+<div class="team-card f"><h3>Dẫn chương trình</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>Tiến sĩ</b>Mở đầu mỗi bước bằng câu hỏi thực địa, kết bằng một dòng diễn giải. Cuối cùng ghép các bộ phận của hai nhóm</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1, X2, X3 chưa tiết lộ danh tính nên chỉ xuất hiện bằng bóng. Khi họ nói bằng âm thanh như "(bíp)", "(lấp lánh)", thực tập sinh cùng nhóm sẽ dịch lại.</p>
+</div>
+</div>
+<p class="calm">Nhấn vào từ gạch chân để xem nghĩa. Ở góc dưới bên phải, bạn có thể bật/tắt gạch chân.</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>Nhiệm vụ và bảng chấm điểm — công bố trước buổi trình bày</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Ruồi giấm bay qua lại trên một đường ray dài. Radar cho biết vị trí ruồi mỗi giây nhưng số liệu rung lắc. Muốn giữ xe đẩy bám ngay dưới ruồi, cần gì?</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">Nhiệm vụ nhóm Kalman</span><b>Từ số radar rung lắc, đoán vị trí thật của ruồi</b><p>Đầu vào: số radar (mỗi giây) · Đầu ra: ước lượng vị trí x̂ và độ không chắc P</p></div>
+<div class="task p"><span class="tag">Nhiệm vụ nhóm MPC</span><b>Nhận vị trí ước lượng và đưa xe đẩy xuống dưới ruồi</b><p>Đầu vào: vị trí mục tiêu · Đầu ra: bàn đạp lần này u · Điều kiện: bàn đạp −1~+1 (rào)</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>Người chấm</th><th>Nhìn vào gì</th><th>Tiêu chí (định trước)</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> AbaBot · số liệu</td><td>① Sai số vị trí giảm bao nhiêu % so với radar ② Khoảng cách trung bình xe–ruồi ③ Độ rung bàn đạp</td><td>Giảm sai số từ 40% trở lên được 5★ tối đa, cứ mỗi 10%p giảm 1★</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> Ruồi giấm · kiểm tra</td><td>① Nhiễu gấp đôi vẫn hơn radar không ② Thu hẹp rào còn một nửa vẫn bám được không ③ Mô hình sai vẫn chịu được không</td><td>Mỗi bài kiểm tra qua được 1★, sửa rồi qua thì được ½★</td></tr>
+</tbody></table></div>
+<p class="hint">Vì sao công bố tiêu chí trước: nếu xem kết quả rồi đổi tiêu chí thì đó không còn là chấm điểm mà là chiều theo ý.</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>Bức tranh lớn — giới hạn của bước trước là lý do của bước sau</h2>
+<div class="route">
+<a href="#lv1"><b>① Radar rung</b>Nhóm Kalman · lấy trung bình thì chậm</a>
+<a href="#lv2"><b>② Trộn hai số</b>Nhóm Kalman · trộn đúng mức đáng tin</a>
+<a href="#lv3"><b>③ Hoàn thiện Kalman</b>Nhóm Kalman · lặp dự đoán và cập nhật</a>
+<a href="#lv4"><b>④ Tính trước vài bước</b>Nhóm MPC · kế hoạch tối ưu trong rào</a>
+<a href="#lv5"><b>⑤ Chỉ đi một bước rồi tính lại</b>Nhóm MPC · chịu được gió</a>
+<a href="#lv6" class="next"><b>⑥ Ghép lại</b>Từ ước lượng → điều khiển, thành một vòng</a>
+<a href="#score"><b>Công bố chấm điểm</b>Điểm số AbaBot · điểm kiểm tra ruồi</a>
+<a href="practice/" class="last"><b>Chương cuối · Phòng thực hành</b>Lò nung xi măng · drone · quan trắc bão</a>
+</div>
+<div class="loopfig" aria-label="Hình cảm biến, bộ lọc Kalman, MPC và xe đẩy nối thành một vòng">
+<div class="lf s">Radar<small>số rung z</small></div><span class="la">→</span>
+<div class="lf k">Bộ lọc Kalman<small>đang ở đâu? x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>tiếp theo? u</small></div><span class="la">→</span>
+<div class="lf c">Xe đẩy<small>di chuyển</small></div><span class="la back">↺ Quay lại radar</span>
+</div>
+<div class="review"><h4>Ôn tập 30 giây — chỉ cần biết thế này là đủ để bắt đầu</h4><ul>
+<li><b>Trung bình</b>: cộng nhiều số rồi chia cho số lượng. Trung bình của 22 và 20 là 21.</li>
+<li><b>Phương sai</b>: các số phân tán xa trung bình đến mức nào. Lớn thì nhảy loạn. P, Q, R trên trang này đều là phương sai.</li>
+<li><b>Bình phương</b>: bình phương khoảng cách lệch thì lệch trái (−) và phải (+) đều thành dương, và lệch càng nhiều thì càng lớn. (−2)² = 4, 3² = 9.</li>
+</ul></div>
+</div></section>

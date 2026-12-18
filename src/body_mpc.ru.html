@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "ru", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>Расчёт на несколько шагов вперёд — самый дешёвый план внутри ограды</h2></div>
+<p><span class="lvtag p">Команда MPC</span><span class="lvtag g">Метод: оптимизация на конечном горизонте + ограничения</span><span class="lvtag">В жизни: педаль перед светофором</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Водитель автобуса за 3 м до остановки заранее представляет, как нажать педаль. Резко нажмёшь и резко остановишься — пассажиры упадут; слишком мягко — опоздаешь. Как выбрать лучшее нажатие?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем нужен этот способ (расчёт на несколько шагов вперёд)</h4><ol>
+<li><b>Ситуация</b>: тележка двигается только педалью (разгоном) u. Педаль можно нажимать только от −1 до +1. Это ограничение — <span class="jt" data-t="제약">ограничение</span>, ограда этой страницы.</li>
+<li><b>Ограничение прошлого метода</b>: команда Калмана говорит только «где мы сейчас». Как двигать тележку, она не решает.</li>
+<li><b>Решение</b>: по правилу движения тележки (модели) считаем результат на несколько шагов вперёд и внутри ограды выбираем план с наименьшим «квадратом промаха + квадрат нажатия × вес».</li></ol>
+<p class="easy"><b>В числах</b>: на пути от 0 м до точки 3 м с двумя нажатиями (1, 1) даёт стоимость 5.0, (1, 0.67) — 4.83. Выбираем более дешёвый.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … Моа, это вообще можно прочитать?</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">Моа</b> Я тоже сначала не понимала. Записывала символы по одному!</p></div>
+<span class="school">Если смотреть школьной математикой: минимум квадратичной функции, область неравенства</span>
+<table class="parts"><tr><td>Правило скорости и положения</td><td>новая скорость = скорость + u, новое положение = положение + новая скорость (каждую секунду)</td></tr>
+<tr><td>r</td><td>целевое положение (здесь 3 м)</td></tr>
+<tr><td>(x − r)²</td><td>квадрат промаха от цели — прибавляется каждую секунду</td></tr>
+<tr><td>λ u²</td><td>величина сильного нажатия педали. λ (лямбда) — вес, который задаёт X2 = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>ограда — предел педали, который держит X3</td></tr>
+<tr><td>min</td><td>значит «выбираем план, который делает наименьшим»</td></tr></table>
+<div class="calc"><p><b>Пробуем с числами</b> (0 м, стоим, два нажатия, цель 3 м, λ = 0.5)</p>
+<p>План (1, 1): через 1 с положение 1, через 2 с положение 3 → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>План (1, 0): положение 1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>План (1, 0.67): положение 1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← самый дешёвый план внутри ограды</p>
+<p>Без ограды дешевле был бы (1.76, −0.35) — 3.18. Сильно нажать и чуть затормозить. Но 1.76 — за оградой.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Без ограды есть ответ дешевле, но выбрать можно только внутри ограды!</p></div>
+<p class="namebox">Такой расчёт — «смотрим на несколько шагов вперёд по модели и выбираем самый дешёвый план внутри ограды» — и есть суть <b><span class="jt" data-t="모델 예측 제어">модельного прогнозирующего управления (MPC)</span></b>.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>За 30 м до светофора, когда видна красная, водитель строит план: «сейчас чуть тормозим, через 2 с — ещё немного». Резкого торможения (большой нажим педали) избегаем, стоп-линию не пересекаем.</p><p class="lim">Ограничение этого примера: водитель прикидывает на глаз, а MPC записывает стоимость числом и считает наименьшую.</p></div>
+<div><span class="tag nn">В оптимизации</span><p>Это формулы с оригинального рисунка. Если стоимость квадратичная, а ограда — прямая линия, задача становится <span class="jt" data-t="이차 계획법">квадратичным программированием (QP)</span>, которое хорошо решается. Это та же картина, что «оптимум внутри ограды» на странице множителей Лагранжа.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">стажёрка Моа<span class="team">капитан команды MPC</span></b><p>Все планы из двух нажатий разложены в карту. Чем темнее цвет, тем меньше стоимость. Нажмите на карту и выберите план!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка</span></b><p>Самое тёмное место на карте — и всё! Ограду можно пересечь, если это выгодно.</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Секрет X3<span class="team">команда MPC · ограда</span></b><p>(дзынь! дзынь!)</p></div></div>
+</div>
+<div class="panel"><h3>Эксперимент ④ Карта стоимости двух нажатий — поиск оптимума внутри ограды</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="Цветная карта стоимости в зависимости от первого и второго нажатия и прямоугольник ограды"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="График положения тележки при движении по выбранному плану"></canvas><span>Как идём по выбранному плану (положение)</span></div><div class="mfig"><canvas id="cv4b" aria-label="Столбчатая диаграмма, разбивающая стоимость выбранного плана на три части"></canvas><span>Разбор стоимости (промах за 1 с · промах за 2 с · педаль)</span></div></div>
+<p class="hint">По горизонтали = первое нажатие u₁, по вертикали = второе нажатие u₂. Жирный прямоугольник = ограда (от −1 до +1). ★ = оптимум внутри ограды, ☆ = оптимум без ограды. Выбирается нажатием на карту или ручками.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">Первое нажатие u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">Второе нажатие u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">Вес X2 λ (насколько экономим педаль)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">Ограда X3 (предел педали)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">Оптимум внутри ограды</button><button class="bt" id="free4">Оптимум без ограды</button></div>
+<div class="read">
+<div class="row3"><span>Стоимость моего плана</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>Оптимум внутри ограды</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>Ограда соблюдена</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">да</span></div>
+</div>
+<div class="mission"><strong>Миссия</strong> ① Найти план, который держит ограду и имеет стоимость меньше 4.85. ② Поставить λ равным 0 — как изменится оптимальный план? ③ Сузить ограду до ±0.5 и посмотреть, прилипает ли оптимум к границе прямоугольника.<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">Стажёрка Моа<span class="team">перенос слов X3</span></b><p>X3 сказал «дзынь!», потому что план, который предложил АбаБот, оказался за оградой. Такой план тележка физически выполнить не может, поэтому его нельзя выбрать. Записано!</p></div></div>
+<div class="explain"><h4>Разбор — план это точка на карте, а ограда — земля, где можно выбирать</h4><ol>
+<li>План из двух нажатий — это два числа (u₁, u₂), то есть точка на карте. Стоимость — цвет этой точки.</li>
+<li>Если оптимум без ограды (☆) лежит за прямоугольником, то оптимум внутри ограды (★) прилипает к границе прямоугольника. Тогда говорят, что ограда «работает».</li>
+<li>Большое λ сдвигает оптимум к центру карты (экономим педаль), маленькое — к тому, где быстрее доехать.</li></ol>
+<p class="lim">Ограничение этого шага: план составили один раз. Если ветер сдвинет тележку, первый план уже не подходит. → ⑤ Сделать только один шаг и пересчитать</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>На заводе правило «мощность горелки не выше 80%» — это и есть ограда. Сильная сторона MPC в том, что это правило прямо входит в расчёт.</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>Один шаг и пересчёт — почему выдерживает даже ветер</h2></div>
+<p><span class="lvtag p">Презентация команды MPC</span><span class="lvtag g">Метод: движущийся горизонт (receding horizon)</span><span class="lvtag">В жизни: пересчёт маршрута в навигаторе</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Навигатор ведёт по маршруту на 30 минут, но если дорога перекрыта, он говорит «пересчитываю маршрут». Что будет, если упрямо держаться первого плана до конца?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем нужен этот способ (сделать один шаг и пересчитать)</h4><ol>
+<li><b>Ситуация</b>: на рельсах дует ветер и сносит тележку. Целевое положение тоже меняется по ходу.</li>
+<li><b>Ограничение прошлого метода</b>: ④ составляет план один раз. Если появится то, чего не было при составлении, он уйдёт в сторону.</li>
+<li><b>Решение</b>: составляем план на N шагов, но выполняем <b>только первое нажатие</b>, а через 1 с заново меряем положение и снова составляем план на N шагов. Горизонт заглядывания тоже сдвигается вперёд, поэтому это называют <span class="jt" data-t="이동 구간">движущимся горизонтом</span>.</li></ol>
+<p class="easy"><b>В числах</b>: за 10 секунд считаем 10 раз. Каждый раз строим план на 8 шагов, но реально используем только 10 первых нажатий.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Строить 8 планов и использовать один — разве не жалко?</p></div>
+<span class="school">Если смотреть школьной математикой: первый член последовательности, повторяющийся расчёт</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>план из 8 нажатий, составленный сейчас</td></tr>
+<tr><td>выполняем реально</td><td>только u₀</td></tr>
+<tr><td>через 1 с</td><td>меряем новое положение и заново считаем u₀ … u₇ с начала</td></tr>
+<tr><td>N</td><td>на сколько шагов заглядываем (задаёт X2). Чем дальше, тем дальше видим, но расчёт тяжелее</td></tr>
+<tr><td>0.3 × скорость²</td><td>добавлено к стоимости ④: экономим и скорость (вес 0.3). Так не болтает у цели</td></tr></table>
+<div class="calc"><p><b>Попробуем на числах</b></p><p>Тележка в 2.0 м, первое нажатие плана +0.6 — нажали. Но ветер сдул −0.3.</p><p>По старому плану ждём положение около 2.6, но реальное измерение — 2.3.</p><p>Пересчёт даёт новый план, начинающийся с 2.3. Если держаться старого плана, ошибка 0.3 будет копиться.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Оставшиеся шаги не выбрасывают, а используют, чтобы проверить, хорош ли текущий шаг!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>При восхождении маршрут до вершины рисуют заранее, но реально делают один шаг и снова смотрят на дорогу. Если поскользнулись, заново прокладываем путь с этого места.</p><p class="lim">Ограничение этого примера: человек примерно смотрит на несколько шагов вперёд, а MPC каждую секунду точно считает стоимость N шагов.</p></div>
+<div><span class="tag nn">В теории управления</span><p>Это то, что на оригинальном рисунке написано как «Solves a finite-horizon optimization at each time step». Новые измерения каждый раз заходят в расчёт, поэтому возникает обратная связь, и поэтому метод выдерживает такие помехи, как ветер.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Стажёрка Моа<span class="team">презентация команды MPC</span></b><p>Результат команды MPC! Фиолетовая пунктирная линия — план, составленный сейчас. Видите, как он перерисовывается каждую секунду?</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка</span></b><p>План составили один раз — и дальше. Считать 10 раз — пустая трата!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">оценка</span></b><p>Тогда нажми кнопку «Один раз» и сильно дунь ветром. Посмотрим, где остановится.</p></div></div>
+</div>
+<div class="panel"><h3>Эксперимент ⑤ Результат команды MPC — план, перестраиваемый каждую секунду</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="Анимация: тележка и цель на рельсах, фиолетовая пунктирная линия плана перерисовывается каждую секунду"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="График во времени: положение тележки и цель"></canvas><span>положение (фиолетовый) · цель (красный)</span></div><div class="mfig"><canvas id="cv5u" aria-label="График величины педали и полосы ограды"></canvas><span>педаль u · серая полоса = ограда</span></div><div class="mfig"><canvas id="cv5c" aria-label="Столбцы: накопленный промах двух способов"></canvas><span>Сравнение накопленного промаха</span></div></div>
+<p class="hint">Тележка (фиолетовый квадрат) следует за целью (красный флажок). Зелёная стрелка = ветер. Цель меняется каждые 12 с, рельсы от −9 до +9 м, у края тележка останавливается. <b>Один план и упрямство</b> = составляем план на 12 шагов только в момент смены цели, а между этими моментами не используем новые измерения.</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Способ планирования"><button class="bt" id="m5r" aria-pressed="true">Пересчёт каждую секунду (MPC)</button><button class="bt" id="m5o" aria-pressed="false">Упрямство одного плана</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">Горизонт заглядывания X2 N</label><span class="val" id="n5o">8 шагов</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">Сила ветра</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">Ограда X3</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Включить оценку ветра X1</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">Пауза</button><button class="bt" id="rs5">Сначала</button></div>
+<div class="read">
+<div class="row3"><span>Текущий промах</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>Средний промах</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>Сколько раз вышли за ограду</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>Ушла в одну сторону</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>Миссия</strong> ① При ветре 0.3 и больше сравнить средний промах двух способов. ② Увидеть разницу между N = 1 и N = 10 — при смене цели какой способ меньше перелетает? ③ Сузить ограду до ±0.4 и проверить, что число выходов за ограду равно 0. Бонус: при ветре 0.3 включить «оценку ветра X1» и посмотреть на «ушла в одну сторону».<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Секрет X2<span class="team">команда MPC</span></b><p>(мерцание… мерцание-мерцание)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Стажёрка Моа<span class="team">перенос слов X2</span></b><p>Запись X2. Если N равно 1, тележка поздно понимает, что цель близко, и пролетает, а потом возвращается; если N большое, заранее тормозит. Но вычислений становится больше по мере роста N.</p></div></div>
+<div class="aicheck"><h4>Угол ИИ-суждений — можно ли принять это предложение?</h4>
+<p>Предложение ИИ оператора: «MPC считает каждую секунду, и это дорого. <b>Если один раз составить оптимальный план и использовать его, расчёты сократятся на 90%.</b>»</p>
+<div class="opts"><button class="bt" data-a="0">Принимаю — ведь план тот же самый оптимальный</button><button class="bt" data-a="1">Проверю — сравню результаты при ветре</button></div>
+<p class="ans" aria-live="polite">Правильно проверять. Без ветра (помех) оба способа похожи, но в эксперименте ⑤ при усилении ветра «один план» уходит в сторону на столько, на сколько его снесло. Надо сообщать не только об экономии расчётов, но и о том, что при этом теряется.</p></div>
+<div class="explain"><h4>Разбор — при каждом пересчёте возникает обратная связь</h4><ol>
+<li>«Один план» использует только информацию в первый момент. Он не знает, что его снесло ветром.</li>
+<li>MPC каждую секунду считает заново от нового положения, поэтому сдвиг от ветра сразу учитывается в следующем плане.</li>
+<li>Ограда входит в каждый расчёт, поэтому сколько ни пересчитывай, педаль не выходит за предел.</li>
+<li>Но если ветер дует <b>постоянно в одну сторону</b>, тележка останавливается у цели, немного сместившись (при ветре 0.3 около 0.33 м). Потому что в модели MPC нет ветра, и каждый раз он считает «если ветра нет, то такой педали достаточно».</li>
+<li>Решение: X1 из команды Калмана оценивает ветер по разности «предсказанной и реальной скорости» и передаёт его в модель MPC. Тогда смещение уменьшается примерно до 0.04 м. Это ключ к практическому <span class="jt" data-t="오프셋 없는 MPC">MPC без смещения</span>, и здесь оценка и управление встречаются ещё раз.</li></ol>
+<p class="lim">Ограничение команды MPC: помеху, которой нет в модели (ветер в одну сторону), нужно оценить и передать внутрь, иначе остаточная ошибка не исчезнет. Кроме того, в этом эксперименте мы считали, что положение тележки известно точно. На деле мы знаем его только по дрожащему радару. → ⑥ Объединение с командой Калмана</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>Доклад команды MPC окончен! «Планируем далеко, делаем один шаг, снова смотрим.» Именно так десятилетиями работают системы управления на заводах.</p></div></div>
+<details class="codebox"><summary>Код команды MPC на Python (знать необязательно)</summary>
+<pre><code>for t in range(steps):                 # каждую секунду
+    plan = solve_plan(state, target, N, fence)   # план на N шагов (минимальная стоимость внутри ограды)
+    u = plan[0]                         # выполняем только первое нажатие
+    state = cart_move(state, u) + wind  # реально едем и сносит ветром
+    # в следующем круге заново считаем с нового state</code></pre>
+<p class="hint">Внутри solve_plan решается задача карты стоимости ④, растянутая до N измерений. На этой странице она решается «спуском понемногу, а если вышли за ограду — возврат на границу (проекционный градиент)».</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>Объединение — ставим «сейчас» команды Калмана на место «дальше» команды MPC</h2></div>
+<p><span class="lvtag k">Команда Калмана</span><span class="lvtag p">Команда MPC</span><span class="lvtag g">Метод: оценщик + регулятор, соединённые последовательно</span><span class="lvtag">В жизни: беспилотный автомобиль</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Беспилотный автомобиль меряет положение машины впереди камерой и радаром и по нему нажимает педаль газа. Если подавать прыгающие числа прямо в расчёт педали, как себя почувствуют пассажиры?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем соединять две части</h4><ol>
+<li><b>Ситуация</b>: мушка летает по рельсам туда-сюда, а мы видим её только дрожащим радаром. У тележки есть предел педали.</li>
+<li><b>Ограничение раздельной работы</b>: одна команда Калмана не двигает тележку, одна команда MPC гонится за дрожащей целью.</li>
+<li><b>Решение</b>: радар → фильтр Калмана → оценка положения x̂ → MPC → педаль u → тележка. Это соединение внизу оригинального рисунка «How They Work Together».</li></ol>
+<p class="upg"><b>Обновление команды Калмана</b>: перед объединением команда Калмана научила свою оценку брать помимо положения ещё и <b>скорость</b>. Пять строк из ③ используются те же, но вместо чисел считаются с помощью 2×2 <span class="jt" data-t="행렬">матрицы</span>. Поэтому команда MPC получает не только «текущее положение», но и «через сколько секунд будем где, если ехать с такой скоростью».</p>
+<p class="easy"><b>В числах</b>: если радар дрожит на ±1.5 м, цель MPC тоже прыгает каждую секунду на ±1.5 м. Если подставить оценку Калмана, цель прыгает заметно меньше, и педаль дрожит меньше.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Можно ли вообще соединять две отдельно сделанные детали?</p></div>
+<span class="school">Если смотреть школьной математикой: композиция функций — выход одной функции является входом другой</span>
+<table class="parts"><tr><td>z → x̂</td><td>Фильтр Калмана: число радара → оценка положения</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC: из оценки положения x̂ и оценки скорости ŝ строим «цель через i секунд = x̂ + ŝ × i» и подаём на педаль</td></tr>
+<tr><td>u → тележка</td><td>тележка едет и снова попадает в начало</td></tr>
+<tr><td>принцип разделения</td><td>если модель линейная, шум нормальный и ограды нет, части можно сделать по отдельности и соединить — общая система оптимальна (LQG)</td></tr></table>
+<div class="calc"><p><b>Попробуем на числах</b></p><p>Радар подряд показал 4.1, 6.9, 5.2 (истина около 5.4).</p><p>Если подать так, цель MPC прыгает 4.1 → 6.9 → 5.2: на 2.8 м, потом на 1.7 м.</p><p>Подставим оценку Калмана (предыдущая оценка 5.4, K = 0.4 для простоты): 5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49.</p><p>Цель двигается всего на 0.81 м и 0.20 м (радар — на 2.8 м и 1.7 м). Педаль тоже дрожит меньше.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Если есть ограда, «соединение всё равно оптимально» не гарантируется, но можно проверить ниже, работает ли оно на практике!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>Когда в дрожащей машине берёшь рукой чашку, глаза отфильтровывают тряску и решают «чашка там» (оценка), а рука двигается в пределах длины руки (управление с ограничением).</p><p class="lim">Ограничение этого примера: мозг человека не делит эти части, а инженерия делит их, проектирует отдельно и соединяет.</p></div>
+<div><span class="tag nn">В теории управления</span><p>Структура «оценщик состояния + регулятор» стандартна для роботов, дронов и моторных приводов. Для линейных задач без ограды сочетание фильтра Калмана и LQR теоретически оптимально (LQG).</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Ассистент Хару<span class="team">команда Калмана</span></b><p>Деталь команды Калмана подключена!</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Стажёрка Моа<span class="team">команда MPC</span></b><p>И деталь команды MPC подключена! Теперь гонимся за мушкой!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">цель и судья</span></b><p>Хорошо, теперь я сама полечу. Следите за мной.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Иллюстрация сцены готовится · sc_02</span></div><figcaption>Объединение — когда Хару (команда Калмана) и Моа (команда MPC) соединили синий и фиолетовый кабели, тележка-преследователь поехала по рельсам. X2 и X3 наблюдают сзади, а АбаБот стучит по калькулятору.</figcaption></figure>
+<div class="panel"><h3>Эксперимент ⑥ Симулятор объединения — радар как есть vs оценка Калмана</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="Анимация: мушка на рельсах, точки радара, оценка Калмана и тележка-преследователь движутся вместе"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="График во времени: мушка, оценка и положение тележки"></canvas><span>мушка (красный) · оценка (синий) · тележка (фиолетовый)</span></div><div class="mfig"><canvas id="cv6u" aria-label="График величины педали"></canvas><span>педаль u (дрожание)</span></div><div class="mfig"><canvas id="cv6s" aria-label="Полоски таблицы результатов в реальном времени"></canvas><span>Таблица результатов (два способа за одни и те же 200 с)</span></div></div>
+<p class="hint">Верхние рельсы: красная мушка · серые точки радара · синее кольцо = оценка Калмана · фиолетовый квадрат = тележка. В кольцевой схеме ниже подсвечивается деталь, через которую сейчас проходит сигнал.</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="Анимация: сигнал проходит по кольцу радар → фильтр Калмана → MPC → тележка"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Цель, которую подаём в MPC"><button class="bt" id="m6k" aria-pressed="true">Подать оценку Калмана</button><button class="bt" id="m6z" aria-pressed="false">Подать радар как есть</button></div>
+<div><div class="glabel"><label for="s6">Шум радара (стандартное отклонение)</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">Скорость мушки</label><span class="val" id="v6o">обычно</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">Пауза</button><button class="bt" id="rs6">Сначала</button></div>
+<div class="read">
+<div class="row3"><span>Ошибка оценки (от истины)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>Расстояние тележка–мушка</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>Дрожание педали</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>Время касания ограды</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>Миссия</strong> ① Сравнить дрожание педали двух способов. ② Поднять шум до 3 м и посмотреть, короче ли расстояние у способа Калмана. ③ Ускорить мушку — у какого способа расстояние увеличивается?<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">ассистент Хару</b><p>Читая цифры с экрана: тряска педали, когда в модель подаётся оценка Калмана — <b id="say6a">-</b>, когда подаётся сырой радар — <b id="say6b">-</b>. Оба прогона: 200 секунд, одна и та же дрозофила, один и тот же радар.</p></div></div>
+<div class="explain"><h4>Итог — фильтр гасит тряску, поэтому педаль работает спокойнее</h4><ol>
+<li>Если подавать радар как есть, MPC старательно гонится за прыгающей целью и без конца дёргает педаль.</li>
+<li>Оценка Калмана отфильтровывает прыжки, поэтому цель становится ровной, а тряска педали уменьшается.</li>
+<li>Но команда Калмана заранее задала, что «дрозофила не меняет направление резко» (Q мало). Если дрозофила ускоряется, это допущение ломается и оценка запаздывает. Тогда Q увеличивают и перенастраивают (проверка ③ в оценке).</li></ol>
+<p class="lim">Ограничение объединения: Q и R заданы заранее, поэтому при изменении дрозофилы их надо перенастраивать. И при наличии ограничений (ограждения) нет гарантии, что «раздельно оптимально = вместе оптимально». Работает ли систему, проверяют моделированием.</p></div>
+<details class="codebox"><summary>Обновление фильтра Калмана в цифрах — положение и скорость (знать не обязательно)</summary>
+<p>Текущая оценка: положение 3 м, скорость 1 м/с. Прогноз через 1 с: положение = 3 + 1 = <b>4</b>, скорость = <b>1</b> (без изменений).</p>
+<p>Радар показал 4,6. Это на 0,6 больше прогноза.</p>
+<p>Если вычисленные коэффициенты были 0,5 для положения и 0,2 для скорости: положение = 4 + 0,5 × 0,6 = <b>4,3</b>, скорость = 1 + 0,2 × 0,6 = <b>1,12</b>.</p>
+<p>Радар опережает прогноз, значит «дрозофила движется быстрее», и скорость тоже немного повышают. Порядок тот же, что в пяти строках ③; чтобы обрабатывать два значения сразу, а не одно число, используют матрицу 2×2 (A = [[1, 1], [0, 1]]). Коэффициенты 0,5 и 0,2 — поясняющие примерные значения.</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Объявление оценок — числовые баллы АбаБота, баллы проверок дрозофилы</h2>
+<p class="muted">Все числа — вычисленные значения моделирования по 200 секунд с одинаковым seed (первые 10 секунд не учитываются). Критерии оценки заранее опубликованы в <a href="#task">задании и таблице оценок</a> выше.</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">АбаБот · числовые баллы</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>ведёт Доктор</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">Дрозофила · баллы проверок</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">Сначала угадайте (запишется только здесь, не сохраняется): сколько из проверок дрозофилы команда пройдёт с самого начала?</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">все 3</button><button class="bt gs" data-g="2" aria-pressed="false">2</button><button class="bt gs" data-g="1" aria-pressed="false">1 или меньше</button><button class="bt primary" id="reveal">Показать результат</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>Команда Калмана</h4><canvas id="cvS1" aria-label="Столбцы баллов команды Калмана"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>Команда MPC</h4><canvas id="cvS2" aria-label="Столбцы баллов команды MPC"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="Паутинная диаграмма пяти оценочных пунктов двух команд"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Ассистент Хару<span class="team">объявляет цифры</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">баллы проверок</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">АбаБот<span class="team">числовые баллы</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">Иллюстрация сцены готовится · sc_03</span></div><figcaption>После оценки — АбаБот пересчитывает звёзды над счётами, Исследователь-дрозофила с лупой сверяет список проверок, Моа хлопает в ладоши, а Сия в итоге дремлет. Доктор наблюдает сзади с довольным видом.</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Итог — шесть шагов в одной таблице</h2>
+<div class="tw"><table class="tb"><thead><tr><th>Этап</th><th>Команда</th><th>Новая способность</th><th>Ключевые формулы и числа</th><th>Ограничение (почему понадобился следующий шаг)</th></tr></thead><tbody>
+<tr><td>① Колеблющийся радар</td><td>Калман</td><td>Видит шум и понимает, что среднее запаздывает</td><td>z = x + v, среднее 5,03 (истина 5)</td><td>Не учитывает степень уверенности</td></tr>
+<tr><td>② Смешать два числа</td><td>Калман</td><td>Смешивает, задавая вес через дисперсию</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>Откуда взять прогноз?</td></tr>
+<tr><td>③ Фильтр Калмана</td><td>Калман</td><td>Повторяет прогноз–обновление, считает уверенность P</td><td>K: 0,50 → 0,43 → 0,40 → около 0,39</td><td>Тележка не двигается</td></tr>
+<tr><td>④ Расчёт на несколько ходов вперёд</td><td>MPC</td><td>Минимальная стоимость плана внутри ограждения</td><td>(1, 0,67) стоимость 4,83</td><td>Ветер сбивает план</td></tr>
+<tr><td>⑤ Пересчёт</td><td>MPC</td><td>Оставляет только первый шаг и пересчитывает каждую секунду = обратная связь</td><td>План на N шагов, используется только первая педаль</td><td>Предполагает, что положение известно точно</td></tr>
+<tr><td>⑥ Объединение</td><td>Оба</td><td>Оценка → управление в одном контуре</td><td id="sumKpi">-</td><td>При наличии ограждения нет гарантии оптимальности</td></tr>
+</tbody></table></div>
+<h3>Перечитываем оригинальную схему — что верно и что добавить</h3>
+<div class="tw"><table class="tb"><thead><tr><th>Исходная формулировка</th><th>На этой странице</th><th>Дополнение</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>Верно: фильтр Калмана на этой странице тоже не использует ограждения</td><td>Правильная пара — MPC ↔ MHE (оценка на скользящем окне). Если в оценке тоже нужны ограничения, используют MHE</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>Свойство, проверенное в ③</td><td>Даже если шум не нормальный, среди линейных оценщиков дисперсия минимальна</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>Проверено в ⑥</td><td>«Раздельно оптимально» (принцип разделения) гарантировано только без ограждения (LQG)</td></tr>
+</tbody></table></div>
+<h3>Соотнесение пар — заключительная доска Доктора</h3>
+<div class="pairs4">
+<div><b>Оценка · без ограничений</b>Фильтр Калмана (KF)</div><div class="eq">↔ структура формул зеркально похожа</div><div><b>Управление · без ограничений</b>LQR</div>
+<div><b>Оценка · с ограничениями</b>MHE (оценка на скользящем окне)</div><div class="eq">↔ оба — оптимизация на отрезке</div><div><b>Управление · с ограничениями</b>MPC</div>
+</div>
+<h3>Карточка соответствия терминов</h3>
+<div class="cards">
+<div><b>Оценка состояния</b><br>восстанавливаем скрытое истинное значение по дрожащим измерениям</div>
+<div><b>Коэффициент Калмана K</b><br>доля, на которую сдвигаемся к радару = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>насколько модель может ошибаться · насколько дрожат измерения (обе — дисперсии)</div>
+<div><b>Модельное прогнозирующее управление</b><br>считаем на N шагов вперёд, выбираем план минимальной стоимости в ограждении и оставляем первый шаг</div>
+<div><b>Ограничение (ограждение)</b><br>пределы, которые нельзя превышать: педаль, скорость, температура</div>
+<div><b>Принцип разделения</b><br>при линейности, нормальном шуме и отсутствии ограничений оценку и управление можно проектировать отдельно и соединить — всё равно будет оптимально</div>
+</div>
+<div class="bridge gen"><h4>Если сравнить с ИИ — чем отличается обучение с подкреплением</h4><p>Обучение с подкреплением без модели учит правило «состояние → действие» методом проб и ошибок. MPC каждый раз считает по модели. Если модель хорошая, MPC быстрый и безопасный; если модель трудно построить, обучение с подкреплением выгоднее. Сейчас исследуют и подход, где обученная модель подаётся в MPC.</p><p class="lim">Здесь всё упрощено: на практике часто комбинируют оба подхода.</p></div>
+<div class="bridge field"><h4>Если перенести на практику</h4><p>① Цементная печь: температуру внутри, которую нельзя прямо измерить, оценивают программным датчиком / фильтром Калмана, а регулируют MPC в пределах ограничений по топливу и ветру. ② Дрон: шумный IMU фильтруют фильтром Калмана, а положение удерживают в пределах моторов. ③ Прогноз тайфуна: для усвоения данных, смешивающего наблюдения с расчётом, используют ансамблевый фильтр Калмана.</p><p class="lim">Ограничение этой связи: реальные системы имеют десятки-сотни состояний и нелинейны, поэтому используют EKF, UKF или нелинейный MPC.</p></div>
+<details class="codebox teach" id="teach"><summary>Заметки преподавателя — для занятий (развернуть)</summary>
+<h4>Структура 2 занятий (по 50 минут)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>Занятие</th><th>Объём</th><th>Распределение времени</th><th>Ключевые вопросы</th></tr></thead><tbody>
+<tr><td>Занятие 1</td><td>Для новичков · задание · ①–③ (команда Калмана)</td><td>Введение 5 мин, ① 10 мин, ② 15 мин, ③ 15 мин, викторина 5 мин</td><td>«Почему усреднение многих значений запаздывает?» «Когда радару нельзя верить на 100%?»</td></tr>
+<tr><td>Занятие 2</td><td>④–⑥ (команда MPC) · оценка · итог</td><td>④ 12 мин, ⑤ 12 мин, ⑥ 12 мин, оценка и итог 10 мин, викторина 4 мин</td><td>«Почему, если без ограждения есть более дешёвое решение, его не выбрать?» «Что если ветер дует только в одну сторону?»</td></tr>
+</tbody></table></div>
+<h4>Ответы миссий (для демонстрации)</h4>
+<ul>
+<li>① При шуме 1,0 м среднее по 3 значениям → минимальная ошибка. Включить резкий поворот + 15 → запаздывание около 3,5 м.</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0,30, R 2,25 → ошибка 66%, в полосе 91%. Q 0 → вне полосы 92%. «По ручным условиям» → K 0,50, 0,43, 0,40.</li>
+<li>④ Кнопка «оптимум внутри ограждения» → (1, 0,67), 4,83. λ 0 → без ограждения (3, −3). Ограждение ±0,5 → ★ на границе.</li>
+<li>⑤ Ветер 0,3 → пересчёт 1,34 м против единичного плана 5,45 м. N 1 → выход за 3 м, N 10 → 0,7 м. Включить оценку ветра → смещение 0,33 → 0,04 м.</li>
+<li>⑥ «Радар как есть» → тряска 1,00 против Калмана 0,41, время у ограждения 43% против 1%. Быстрая дрозофила → Калман дальше (из-за малого Q).</li>
+</ul>
+<p class="hint">Цифры — значения симуляции с фиксированным seed, поэтому каждый раз одинаковы. Вместо цифр сначала спросите студентов «почему так получилось», а три блока ИИ-суждений используйте как начало обсуждения.</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>Предыдущая часть</span><b>Операция «Погоня» ①·②</b>ковариантная производная · дрон-преследователь и gimbal lock →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>Смотрите также</span><b>Байесовская статистика</b>смешивание ② = априорное × свидетельство → апостериорное →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>Смотрите также</span><b>Оптимум внутри ограждения</b>та же картина, что ограждение ④ →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>Смотрите также</span><b>Трилогия о временных рядах</b>скрытые состояния (HMM) и фильтр Калмана →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>Практика</span><b>Оптимизация цементного производства с ИИ</b>печь · программный датчик →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>Практика</span><b>Почему трудно предсказать путь тайфуна</b>усвоение данных и ИИ прогноза погоды →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Завершение</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>Три строки на сегодня: ① Фильтр Калмана смешивает расчёт и измерение ровно настолько, насколько им можно верить, и так оценивает «сейчас». ② MPC считает на несколько шагов вперёд внутри ограждения и выполняет только первый шаг. ③ Соединив их, можно плавно преследовать цель даже дрожащими глазами.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">АбаБот</b><p>Цифры уменьшились, поэтому звёзды выдал честно. В следующий раз вложусь с двумя переменными состояния!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила</b><p>Запомни: если модель ошибается, полоса врёт. В следующем раунде сомнения беру на себя.</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">Стажёрка Сия</b><p>Таблицу разобрала… всё… (кланяется)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">Стажёрка Моа</b><p>Все молодцы! Чаю не хотите? И вам X2, X3!</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">ассистент Хару</b><p>Все сегодняшние цифры — точно те, что на экране. Проверьте себя ещё раз викториной.</p></div></div>
+</div>
+</div></section>

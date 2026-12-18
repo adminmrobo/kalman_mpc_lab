@@ -1,0 +1,165 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="Быстрый переход по разделам"><div class="row"><a class="logo" href="#top">Ловушка · часть 3</a><div class="links">
+<a href="#start">Для тех, кто впервые</a><a href="#cast">Две команды</a><a href="#task">Задания и критерии</a><a href="#map">Общая картина</a><a href="#lv1">① Дрожащий радар</a><a href="#lv2">② Смешивание двух чисел</a><a href="#lv3">③ Фильтр Калмана целиком</a><a href="#lv4">④ Расчёт наперёд</a><a href="#lv5">⑤ Пересчёт</a><a href="#lv6">⑥ Сборка</a><a href="#score">Оценка</a><a href="#sum">Итоги</a><a href="practice/">Практикум</a><a href="#kg">Указатель знаний</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_top.html", "en": "body_top.en.html", "zh": "body_top.zh.html", "ja": "body_top.ja.html", "uz": "body_top.uz.html", "ru": "body_top.ru.html", "vi": "body_top.vi.html"}, "cur": "ru", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">Ловушка Ящика · часть ③ · командный проект</span><span class="cover-badge">Обложка в работе</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">часть ③ · фильтр Калмана и модельное предиктивное управление (MPC) · теория управления + ИИ</span>
+<h1>Операция «Погоня» ③ АбаБота — где сейчас, куда дальше</h1>
+<p class="q">Ключевой вопрос: как по дрожащему радару узнать, <b>где сейчас</b> муха, и как заставить тележку с ограниченной скоростью <b>решить, куда ехать дальше</b>?</p>
+<p class="lead">В этой части не поединок, а <b>защита командного проекта</b>. Команда Калмана (Хару, Сия и X1) отвечает за «где сейчас?», команда MPC (Моа, X2 и X3) — за «куда дальше?». Оба результата вы сможете запустить сами. Оценивают АбаБот и Исследователь-дрозофила, ведёт Доктор.</p>
+<div class="kpis">
+<div class="kpi g"><b>6 симуляторов</b><span>радар · смешивание · оценка · план · пересчёт · сборка</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>первый расчёт смешивания двух чисел (пример)</span></div>
+<div class="kpi a"><b>4.83</b><span>стоимость оптимального плана внутри ограничения (пример)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>снижение ошибки положения относительно радара после сборки (модель)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>команда Калмана · команда MPC · оценка · ведущий</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">Доктор<span class="team">ведущий</span></b><p>Сегодня защита! В первой части мы учились «мерить только то, что реально изогнулось» на искривлённых координатах, во второй — разбирали ориентацию дрона-преследователя (шарнирный замок). Теперь два вопроса разделены между двумя командами: «где сейчас?» и «куда дальше?».</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">ассистент Хару<span class="team">капитан команды Калмана</span></b><p>Команда Калмана смешает дрожащие числа радара с расчётом и попробует угадать настоящее положение.</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">стажёрка Моа<span class="team">капитан команды MPC</span></b><p>Команда MPC просчитает несколько ходов вперёд и плавно поведёт тележку. Всем удачи!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка · числовые баллы</span></b><p>Оцениваю цифрами. Насколько снизилась ошибка — только это и смотрю!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">оценка · проверочные баллы</span></b><p>Я не смотрю на цифры, я ищу слабые места. Выдержит ли он, когда шум станет сильнее или модель ошибётся.</p></div></div>
+</div>
+<p class="prevlinks">Предыдущие части: <a href="https://adminmrobo.github.io/covariant_chase_lab/">① Мерить только реальный изгиб</a> · <a href="https://adminmrobo.github.io/covariant_chase_lab/part2/">② Дрон-преследователь и шарнирный замок</a> · последняя глава: <a href="practice/">Практикум</a></p>
+<p class="byline">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · 2026-12-17 · v1.1</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>Для тех, кто впервые — эта страница в трёх строках</h2>
+<ul>
+<li><b>Что</b>: вы сами построите фильтр Калмана, который по дрожащим измерениям угадывает «текущее состояние», и модельное предиктивное управление (MPC), которое выбирает «следующее действие» в пределах ограничений.</li>
+<li><b>Зачем</b>: датчики всегда дрожат, а механизмы всегда ограничены (скорость, усилие). Если не учитывать оба, роботы, машины и дроны будут трястись или двигаться не туда.</li>
+<li><b>На работе</b>: эту пару методов связывают в определении положения автономных машин, зависании дронов, регулировании печей на заводах и управлении моторами электромобилей.</li>
+</ul>
+<p>Код и формулы знать не нужно. Формулы за вас уточняет ассистент, и мы считаем всё на числах. Все графики можно крутить самим.</p>
+<details><summary>Оригиналы и пояснения символов (раскрыть)</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>Фильтр Калмана — способ смешать расчёт и измерение пропорционально их надёжности, чтобы угадать текущее состояние</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>Модельное предиктивное управление — просчитать несколько ходов вперёд и выбрать лучшее первое действие</dd>
+<dt>x̂ (икс-шляпка)</dt><dd>оценка — истинного x мы не знаем, поэтому пишем «угаданный x» с шапочкой</dd>
+<dt>P</dt><dd>неопределённость оценки (дисперсия). Чем больше, тем меньше уверенности</dd>
+<dt>Q · R</dt><dd>Q = насколько может ошибаться расчёт (модель), R = насколько дрожит радар (измерение)</dd>
+<dt>K</dt><dd>коэффициент Калмана — доля от 0 до 1, на сколько сдвинуться в сторону радара</dd>
+<dt>u</dt><dd>управляющее воздействие — сила нажатия педали (ускорения) на этом шаге</dd>
+<dt>N</dt><dd>сколько шагов вперёд считает MPC (длина взгляда)</dd>
+<dt>LQR · MHE</dt><dd>LQR = оптимальное управление без ограничений, MHE = оценка по скользящему окну. В итогах их нужно сопоставить</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>Действующие лица — две команды, два оценщика и один ведущий</h2>
+<p class="muted">В этой части нет поединка. Две команды соберут свои детали в одно целое, а два оценщика проставят баллы каждый своим взглядом.</p>
+<div class="teams">
+<div class="team-card k"><h3>Команда Калмана — «где сейчас?»</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>ассистент Хару (капитан)</b>отвечает за расчёт смешивания. Задаёт вопросы за читателя, честно докладывает цифры</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>стажёрка Сия</b>снимает показания радара и ведёт записи. Аккуратно раскладывает по порядку. Иногда засыпает</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="Неизвестный X1"><span><b>Неизвестный X1</b>отвечает за эксперименты с ручками шума (R·Q). Говорит только звуками, Сия переводит</span></div>
+</div>
+<div class="team-card p"><h3>Команда MPC — «куда дальше?»</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>стажёрка Моа (капитан)</b>ведёт план и считает стоимость. Громче всех поддерживает</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="Неизвестный X2"><span><b>Неизвестный X2</b>отвечает за вес стоимости (λ). Решает, ехать быстро или мягко</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="Неизвестный X3"><span><b>Неизвестный X3</b>отвечает за ограничения (загородку). Не даёт выйти за предел педали</span></div>
+</div>
+<div class="team-card r"><h3>Судейский стол</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>АбаБот — числовые баллы</b>насколько снизилась ошибка в процентах, средняя дистанция, дрожание. Любит большие числа, но судит строго по заранее объявленным критериям</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>Исследователь-дрозофила — проверочные баллы</b>усиливает шум, заставляет модель ошибаться, сужает загородку и ищет слабые места</span></div>
+</div>
+<div class="team-card f"><h3>Ведущий</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>Доктор</b>открывает каждый этап вопросом с места и закрывает одной строкой вывода. В конце соединяет детали двух команд</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1, X2 и X3 пока не раскрыли себя, поэтому показаны только силуэтами. Когда они говорят «(пи-пи)» или «(блик)», их перевод озвучивает стажёр из той же команды.</p>
+</div>
+</div>
+<p class="calm">Нажмите подчёркнутое слово — появится пояснение. В правом нижнем углу помощника можно включить и выключить подчёркивание.</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>Задания и критерии оценки — открыто до защиты</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Муха летает туда-сюда по длинному рельсу. Радар сообщает её положение раз в секунду, но цифры дрожат. Что нужно, чтобы тележка на рельсе всё время держалась точно под мухой?</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">Задание команды Калмана</span><b>По дрожащим числам радара определить настоящее положение мухи</b><p>вход: числа радара (раз в секунду) · выход: оценка положения x̂ и её неопределённость P</p></div>
+<div class="task p"><span class="tag">Задание команды MPC</span><b>Получив оценку положения, направить тележку под муху</b><p>вход: целевое положение · выход: педаль на этом шаге u · условие: педаль от −1 до +1 (загородка)</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>Оценщик</th><th>на что смотрит</th><th>критерий (объявлен заранее)</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> АбаБот · числа</td><td>① на сколько % снизилась ошибка положения относительно радара ② средняя дистанция тележки до мухи ③ дрожание педали</td><td>снижение ошибки 40% и больше — полный балл (★5), каждые 10 п.п. вниз — минус ★1</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> Исследователь-дрозофила · проверка</td><td>① лучше ли радара, если шум вдвое сильнее ② едет ли, если загородку сузить вдвое ③ выдерживает ли, если модель ошибается</td><td>каждая пройденная проверка — ★1, пройденная после доработки — ★½</td></tr>
+</tbody></table></div>
+<p class="hint">Почему критерии опубликованы заранее: если менять их после просмотра результатов, это уже не оценка, а подгонка под результат.</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>Общая картина — ограничения прошлого шага объясняют следующий</h2>
+<div class="route">
+<a href="#lv1"><b>① Дрожащий радар</b>команда Калмана · одно среднее отстаёт</a>
+<a href="#lv2"><b>② Смешивание двух чисел</b>команда Калмана · смешать по доверию</a>
+<a href="#lv3"><b>③ Фильтр Калмана целиком</b>команда Калмана · прогноз и обновление по кругу</a>
+<a href="#lv4"><b>④ Расчёт на несколько шагов</b>команда MPC · оптимальный план внутри загородки</a>
+<a href="#lv5"><b>⑤ Один ход и снова</b>команда MPC · выдерживает ветер</a>
+<a href="#lv6" class="next"><b>⑥ Сборка</b>от оценки к управлению, одним кольцом</a>
+<a href="#score"><b>Оценка</b>числовые баллы АбаБота · проверка Исследователя</a>
+<a href="practice/" class="last"><b>Последняя глава · практикум</b>цементная печь · дрон · наблюдение за тайфуном</a>
+</div>
+<div class="loopfig" aria-label="Картина: датчик, фильтр Калмана, MPC и тележка, соединённые в одно кольцо">
+<div class="lf s">Радар<small>дрожащее число z</small></div><span class="la">→</span>
+<div class="lf k">Фильтр Калмана<small>где сейчас? x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>что дальше? u</small></div><span class="la">→</span>
+<div class="lf c">Тележка<small>едет</small></div><span class="la back">↺ снова на радар</span>
+</div>
+<div class="review"><h4>Повторение за 30 секунд — достаточно знать это, чтобы начать</h4><ul>
+<li><b>среднее</b>: сумма нескольких чисел, делённая на их количество. Среднее из 22 и 20 — 21.</li>
+<li><b>дисперсия</b>: насколько числа разбросаны вокруг среднего. Чем больше, тем они прыгучее. P, Q и R на этой странице — все дисперсии.</li>
+<li><b>квадрат</b>: если возвести промах в квадрат, и промах влево (−), и вправо (+) станут положительными, а сильный промах — гораздо большим. (−2)² = 4, 3² = 9.</li>
+</ul></div>
+</div></section>

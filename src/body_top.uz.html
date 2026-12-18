@@ -1,0 +1,165 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="Boʻlimlarga oʻtish"><div class="row"><a class="logo" href="#top">Kuzatuv katta operatsiyasi ③</a><div class="links">
+<a href="#start">Birinchi marta kelganlar uchun</a><a href="#cast">Ikki jamoa</a><a href="#task">Vazifa va baholash</a><a href="#map">Umumiy ko‘rinish</a><a href="#lv1">① Shovqinli radar</a><a href="#lv2">② Ikki sonni aralashtirish</a><a href="#lv3">③ Kalman filtrini yakunlash</a><a href="#lv4">④ Oldindan hisoblash</a><a href="#lv5">⑤ Qayta hisoblash</a><a href="#lv6">⑥ Birlashtirish</a><a href="#score">Baholash</a><a href="#sum">Xulosa</a><a href="practice/">Amaliy mashq xonasi</a><a href="#kg">Bilimlar indeksi</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_top.html", "en": "body_top.en.html", "zh": "body_top.zh.html", "ja": "body_top.ja.html", "uz": "body_top.uz.html", "ru": "body_top.ru.html", "vi": "body_top.vi.html"}, "cur": "uz", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">Mayiz pashshasini kuzatish bo‘yicha AbaBot’ning katta operatsiyasi · ③-qism · jamoa loyihasi</span><span class="cover-badge">Muqova rasmi tayyorlanmoqda</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">③-qism · Kalman filtri va model bashoratli boshqaruv (MPC) · boshqaruv nazariyasi + sun’iy intellekt</span>
+<h1>AbaBot — Ta’qib katta operatsiyasi ③ — hozir qayerda, keyin qayerga</h1>
+<p class="q">Asosiy savol: shovqinli radar bilan mayiz pashshasi <b>hozir qayerdaligini</b> qanday bilamiz va tezlik chegarasi bor kuzatuv aravachasini <b>keyin qanday harakatlantiramiz</b>?</p>
+<p class="lead">Bu qism bellashuv emas, <b>jamoa loyihasi taqdimoti</b>. Haru, Sia va X1 dan iborat Kalman jamoasi “hozir qayerda?”ni, Moa, X2 va X3 dan iborat MPC jamoasi “keyin qayerga?”ni oladi. Ikki jamoa yaratganini birga ishga tushirib kuzating. Baholashni AbaBot va mayiz pashshasi, boshqaruvni doktor olib boradi.</p>
+<div class="kpis">
+<div class="kpi g"><b>6 ta simulyator</b><span>radar, aralashtirish, taxmin, reja, qayta hisoblash, birlashtirish</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>ikki sonni aralashtirishning birinchi qo‘lda hisobi (misol)</span></div>
+<div class="kpi a"><b>4.83</b><span>chegara ichidagi optimal reja xarajati (misol)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>birlashtirilgandan keyin radarga nisbatan joylashuv xatosining kamayishi (model)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>Kalman jamoasi · MPC jamoasi · baholash · boshqaruv</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">Doktor<span class="team">boshqaruv</span></b><p>Bugun taqdimot kuni! 1-qismda egri koordinatalarda “haqiqatan egilgancha o‘lchash”ni ko‘rdik, 2-qismda kuzatuv dronining holatini (gimbal lock) ko‘rib chiqdik. Endi ikki savolni ikki jamoaga bo‘lib berdik: “hozir qayerda?” va “keyin qayerga?”.</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru<span class="team">Kalman jamoasi boshlig‘i</span></b><p>Kalman jamoasi tebranayotgan radar raqamlarini hisob-kitob qiymatlari bilan aralashtirib, haqiqiy joylashuvni topishga harakat qiladi.</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">MPC jamoasi boshlig‘i</span></b><p>MPC jamoasi bir necha qadam oldindan hisoblab, aravachani silliq yuboradi. Hammaga omad!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash · raqamli ball</span></b><p>Baholash raqam bilan: xato qancha kamaydi, shunga qaraymiz!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">Mayiz pashshasi tadqiqotchisi<span class="team">baholash · tekshiruv bali</span></b><p>Men raqamga emas, zaif joyga qarayman. Shovqin kuchaysa yoki model xato bo‘lsa ham chidaydimi?</p></div></div>
+</div>
+<p class="prevlinks">Oldingi qismlar: <a href="https://adminmrobo.github.io/covariant_chase_lab/">① Haqiqatan egilgancha o‘lchash</a> · <a href="https://adminmrobo.github.io/covariant_chase_lab/part2/">② Kuzatuv drони va gimbal lock</a> · Oxirgi bo‘lim: <a href="practice/">Amaliy mashq xonasi</a></p>
+<p class="byline">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · 2026-12-17 · v1.1</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+<ul>
+<li><b>Nima</b>: shovqinli o‘lchovlar bilan “hozirgi holat”ni topadigan Kalman filtri va chegarani saqlab “keyingi harakat”ni tanlaydigan model bashoratli boshqaruv (MPC)ni o‘zingiz yaratib ko‘rasiz.</li>
+<li><b>Nega muhim</b>: sensorlar doim tebranadi, mashinalarda esa doim chegara (tezlik, kuch) bor. Ikkalasini birga hal qilmasak, robot, mashina yoki dron qaltiraydi yoki noto‘g‘ri harakat qiladi.</li>
+<li><b>Ishda</b>: avtonom haydashdagi joylashuvni aniqlash, dronning joyida uchishi, zavod pechining haroratini boshqarish, elektromobil motorini boshqarishda bu ikki usul birga ishlatiladi.</li>
+</ul>
+<p>Kod yoki formulalarni bilish shart emas. Formulalarni Haru so‘raydi va raqamlar bilan birma-bir yechamiz. Barcha grafiklarda tugmalarni o‘zingiz burab ko‘rishingiz mumkin.</p>
+<details><summary>Atamalar va belgilar izohi (ochish)</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>Kalman filtri — hisob-kitob va o‘lchov qiymatlarini ishonchlilik darajasiga qarab aralashtirib, hozirgi holatni topish usuli</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>Model bashoratli boshqaruv — bir necha qadam oldindan hisoblab, eng yaxshi birinchi harakatni tanlash usuli</dd>
+<dt>x̂ (x-qalpoqli)</dt><dd>Taxmin — haqiqiy x ni bilmaymiz, shuning uchun “taxmin qilingan x”ga qalpoq kiydiramiz</dd>
+<dt>P</dt><dd>Taxmin noaniqligi (dispersiya). Katta bo‘lsa, o‘zimizga ishonch kam degani</dd>
+<dt>Q · R</dt><dd>Q = hisob-kitob (model) xato bo‘lishi mumkin bo‘lgan darajasi, R = radar (o‘lchov) tebranish darajasi</dd>
+<dt>K</dt><dd>Kalman kuchaytirgani — radar tomon qancha siljishni belgilaydigan 0 bilan 1 orasidagi nisbat</dd>
+<dt>u</dt><dd>Boshqaruv kirishi — bu safar bosiladigan pedal (tezlanish) kuchi</dd>
+<dt>N</dt><dd>MPC oldindan hisoblaydigan qadamlar soni (qarash uzunligi)</dd>
+<dt>LQR · MHE</dt><dd>LQR = cheklovsiz optimal boshqaruv, MHE = harakatlanuvchi oynada taxmin. Xulosada juftlab beriladi</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>Qatnashchilar — ikki jamoa, ikki baholovchi va bir boshqaruvchi</h2>
+<p class="muted">Bu qism g‘alaba uchun bellashuv emas. Ikki jamoa o‘z qismlarini oxirida birlashtiradi, ikki baholovchi esa turli nuqtai nazardan ball qo‘yadi.</p>
+<div class="teams">
+<div class="team-card k"><h3>Kalman jamoasi — “hozir qayerda?”</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>Yordamchi Haru (boshlig‘i)</b>aralashtirish nisbatini hisoblaydi. Formula qiyin bo‘lgan o‘quvchi uchun so‘raydi va raqamlarni halol e’lon qiladi</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>Stajyor Sia</b>radar o‘qish va yozuv. Tartibni ehtiyotkorlik bilan yig‘adi. Ba’zan uxlab qoladi</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="Noma’lum X1"><span><b>Noma’lum X1</b>shovqin tugmalari (R·Q) tajribasi. Faqat ovoz chiqaradi, Sia tarjima qiladi</span></div>
+</div>
+<div class="team-card p"><h3>MPC jamoasi — “keyin qayerga?”</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>Stajyor Moa (boshlig‘i)</b>reja yozuvi va xarajat hisobi. Qo‘llab-quvvatlash ovozi ham eng baland</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="Noma’lum X2"><span><b>Noma’lum X2</b>xarajat og‘irligi (λ). Tez ketamizmi yoki sekin bosamizmi, shuni hal qiladi</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="Noma’lum X3"><span><b>Noma’lum X3</b>to‘siq (cheklov). Pedal chegarasidan oshirmaydi</span></div>
+</div>
+<div class="team-card r"><h3>Baholash stoli</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>AbaBot — raqamli ball</b>xato necha foizga kamaydi, o‘rtacha masofa, tebranish. Katta raqamni yaxshi ko‘radi, lekin faqat oldindan belgilangan mezonga ko‘ra baholaydi</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>Mayiz pashshasi tadqiqotchisi — tekshiruv bali</b>shovqinni oshiradi, modelni xato qildiradi, to‘siqni torytiradi va zaif joyni qidiradi</span></div>
+</div>
+<div class="team-card f"><h3>Boshqaruv</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>Doktor</b>har bosqichni joydagi savol bilan ochadi, bitta sharh bilan yopadi. Oxirida ikki jamoaning qismlarini birlashtiradi</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1, X2 va X3 hali kim ekanligi oshkor qilinmagan, shuning uchun faqat siluet ko‘rinadi. “(pi‑i)”, “(yaltirab)” kabi ovoz bilan gapirsalar, shu jamoadagi stajyor ma’nosini tarjima qiladi.</p>
+</div>
+</div>
+<p class="calm">Ostiga chizilgan so‘zni bossangiz, ma’nosi chiqadi. O‘ng pastdagi yordamchi orqali chiziqlarni yoqish yoki o‘chirish mumkin.</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>Vazifa va baholash jadvali — taqdimotdan oldin oshkor</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Mayiz pashshasi uzun relsda uchib yuradi. Radar pashsha joyini har soniyada aytadi, lekin raqamlar tebranadi. Relsdagi kuzatuv aravachasini pashsha ustida ushlab turish uchun nima kerak?</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">Kalman jamoasi vazifasi</span><b>Tebranayotgan radar raqamlaridan mayiz pashshasining haqiqiy joyini toping</b><p>Kirish: radar raqamlari (har soniyada) · Chiqish: joylashuv taxmini x̂ va uning noaniqligi P</p></div>
+<div class="task p"><span class="tag">MPC jamoasi vazifasi</span><b>Taxmin qilingan joyni olib, aravachani pashsha ostiga yuboring</b><p>Kirish: maqsad joy · Chiqish: bu safarlik pedal u · Shart: pedal −1~+1 (to‘siq)</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>Baholovchi</th><th>Nimaga qaraydi</th><th>Mezon (oldindan belgilangan)</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> AbaBot · raqamlar</td><td>① Radarga nisbatan joylashuv xatosi necha foizga kamaydi ② aravacha va pashsha o‘rtasidagi o‘rtacha masofa ③ pedal tebranishi</td><td>Xato 40% dan ko‘p kamaysa to‘liq ball (★5), har 10 foiz punktda ★1 tushadi</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> Mayiz pashshasi · tekshiruv</td><td>① shovqin 2 barobar bo‘lsa ham radardan yaxshiroqmi ② to‘siqni ikki barobar torytirilganda ham ketidan boradimi ③ model xato bo‘lsa ham chidaydimi</td><td>Har bir tekshiruvdan o‘tish ★1, tuzatib keyin o‘tsa ★½</td></tr>
+</tbody></table></div>
+<p class="hint">Mezonni oldindan ochish sababi: natijaga qarab mezonni o‘zgartirsak, bu baholash emas, moslashtirish bo‘ladi.</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>Umumiy ko‘rinish — oldingi bosqichning chegarasi keyingi bosqichning sababi</h2>
+<div class="route">
+<a href="#lv1"><b>① Shovqinli radar</b>Kalman jamoasi · faqat o‘rtachalash kechikadi</a>
+<a href="#lv2"><b>② Ikki sonni aralashtirish</b>Kalman jamoasi · ishonchga qarab aralashtiriladi</a>
+<a href="#lv3"><b>③ Kalman filtrini yakunlash</b>Kalman jamoasi · bashorat va yangilanish takrorlanadi</a>
+<a href="#lv4"><b>④ Bir necha qadam oldin</b>MPC jamoasi · to‘siq ichida optimal reja</a>
+<a href="#lv5"><b>⑤ Bir qadam qo‘yib qayta</b>MPC jamoasi · shamol esa ham chidaydi</a>
+<a href="#lv6" class="next"><b>⑥ Birlashtirish</b>Taxmindan boshqaruvgacha, bitta halqada</a>
+<a href="#score"><b>Baholash e’loni</b>AbaBot raqamli bali · mayiz pashshasi tekshiruv bali</a>
+<a href="practice/" class="last"><b>Oxirgi bo‘lim · amaliy mashq xonasi</b>sement pechi · dron · tayfun kuzatuvi</a>
+</div>
+<div class="loopfig" aria-label="Sensor, Kalman filtri, MPC va aravacha bitta halqada bog‘langan rasm">
+<div class="lf s">Radar<small>tebranuvchi raqam z</small></div><span class="la">→</span>
+<div class="lf k">Kalman filtri<small>hozir qayerda? x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>keyin? u</small></div><span class="la">→</span>
+<div class="lf c">Aravacha<small>harakatlanadi</small></div><span class="la back">↺ yana radarga</span>
+</div>
+<div class="review"><h4>30 soniyalik takrorlash — faqat shularni bilib boshlang</h4><ul>
+<li><b>O‘rtacha</b>: bir necha sonni qo‘shib, soniga bo‘lgan qiymat. 22 va 20 ning o‘rtachasi 21.</li>
+<li><b>Dispersiya</b>: sonlar o‘rtachadan qanchalik tarqalganini ko‘rsatadi. Katta bo‘lsa, notekis. Bu sahifadagi P, Q va R ning hammasi dispersiya.</li>
+<li><b>Kvadrat</b>: adashgan masofani kvadratga oshirsak, chapga (−) va o‘ngga (+) og‘ishlar hammasi musbat bo‘ladi va katta xatolar ancha katta bo‘ladi. (−2)² = 4, 3² = 9.</li>
+</ul></div>
+</div></section>

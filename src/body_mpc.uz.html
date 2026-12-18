@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "uz", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>Bir necha qadam oldinga hisob — devor ichida eng arzon reja</h2></div>
+<p><span class="lvtag p">MPC guruhi</span><span class="lvtag g">usul: cheklangan oraliqda optimallashtirish + cheklov</span><span class="lvtag">kundalik: chirog‘ oldida pedalni rostlash</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Avtobus haydovchisi bekatdan 3 m oldin qanday bosishni boshida tasavvur qiladi. Keskin bossa va keskin to‘xtatsa, yo‘lovchilar yiqiladi; juda sekin bossa, kechikadi. Eng yaxshi bosishni qanday tanlaymiz?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega bu usul (bir necha qadam oldin hisob) ishlatiladi</h4><ol>
+<li><b>Muammo</b>: aravacha faqat pedal (tezlanish) u bilan harakatlanadi. Pedalni −1 dan +1 gacha bosish mumkin. Bu chegara <span class="jt" data-t="제약">cheklov</span>, ya’ni bu sahifaning to‘siqlari.</li>
+<li><b>Oldingi usulning chegarasi</b>: Kalman guruhi “hozir qayerdaman”ni aytadi, lekin arava qanday harakatlanishini belgilamaydi.</li>
+<li><b>Yechim</b>: aravaning harakat qoidasi (model) bilan bir necha qadam oldin natijani hisoblaymiz va “chetga chiqish² + pedal kuchi² × og‘irlik” eng kichik bo‘lgan rejani devor ichida tanlaymiz.</li></ol>
+<p class="easy"><b>Raqam bilan</b>: 0 m dan 3 m gacha ikki marta bossangiz, (1, 1) xarajati 5.0, (1, 0.67) xarajati 4.83. Arzonini tanlaymiz.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … Moa, buni o‘qiy olasizmi?</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">Moa</b> Men ham boshida o‘qiy olmagandim. Belgilarni bir-birlab yozib qo‘ygan edim!</p></div>
+<span class="school">Maktab matematikasi bilan: kvadrat funksiyaning eng kichik qiymati, tengsizlik sohasi</span>
+<table class="parts"><tr><td>Tezlik va o‘rin qoidasi</td><td>Yangi tezlik = tezlik + u, yangi o‘rin = o‘rin + yangi tezlik (har soniyada)</td></tr>
+<tr><td>r</td><td>Maqsad o‘rin (bu yerda 3 m)</td></tr>
+<tr><td>(x − r)²</td><td>Maqsaddan chetga chiqish masofasining kvadrati — har soniyada qo‘shiladi</td></tr>
+<tr><td>λ u²</td><td>Pedalni qattiq bosish qiymati. λ (lambda) — X2 belgilagan og‘irlik = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>Devor — X3 saqlaydigan pedal chegarasi</td></tr>
+<tr><td>min</td><td>“Eng kichigini qiladigan rejani tanlaymiz” degani</td></tr></table>
+<div class="calc"><p><b>Raqamda bir marta ko‘rib chiqamiz</b> (0 m, to‘xtab turgan holatdan ikki marta bosish, maqsad 3 m, λ = 0.5)</p>
+<p>Reja (1, 1): 1 soniyadan keyin o‘rin 1, 2 soniyadan keyin 3 → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>Reja (1, 0): o‘rin 1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>Reja (1, 0.67): o‘rin 1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← devor ichidagi eng arzon reja</p>
+<p>Devor bo‘lmasa (1.76, −0.35) 3.18 bilan arzonroq chiqadi: keskin bosib, bir oz tormoz. Lekin 1.76 devor tashqarisida.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Devor bo‘lmasa arzonroq javob bor, lekin tanlay oladigan narsa faqat devor ichi ekan-da!</p></div>
+<p class="namebox">“Bir necha qadam oldinga modelda hisoblab, to‘siq ichida eng arzon rejani tanlash” — <b><span class="jt" data-t="모델 예측 제어">model prognozlovchi boshqaruv (MPC)</span></b>ning asosiy hisobi shu.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Svetofor oldida 30 m dan qizil ko‘rinsa, haydovchi “hozir tormozni yengil, 2 soniyadan keyin biroz ko‘proq” degan reja tuzadi. Keskin to‘xtashdan (katta pedal) qochadi va to‘xtash chizig‘idan o‘tmaydi.</p><p class="lim">Bu misolning chegarasi: haydovchi buni his-tuyg‘u bilan tuzadi, MPC esa xarajatni raqam qilib yozadi va eng kichigini hisoblab tanlaydi.</p></div>
+<div><span class="tag nn">Optimallashtirishda</span><p>Rasm asl nusxasidagi formula aynan shu. Xarajat kvadratik, to‘siq esa to‘g‘ri chiziq bo‘lsa, yaxshi yechiladigan <span class="jt" data-t="이차 계획법">kvadratik dasturlash (QP)</span> masalasi bo‘ladi. Lagranj ko‘paytuvchilari sahifasidagi “to‘siq ichidagi optimum” bilan bir xil tasvir.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">MPC jamoasi boshlig‘i</span></b><p>Ikki marta bosadigan barcha rejalarni xarita qilib chizdik. Rang qanchalik to‘q bo‘lsa, xarajat shuncha kichik. Xaritani bosib reja tanlab ko‘ring!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash</span></b><p>Eng to‘q joyni bossangiz, tamom! Devordan o‘tsangiz ham foyda bo‘lsa, bo‘ladi.</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Maxfiy X3<span class="team">MPC guruhi · devor</span></b><p>(Taq! Taq!)</p></div></div>
+</div>
+<div class="panel"><h3>Tajriba ④ ikki marta bosish xarajat xaritasi — devor ichidagi optimal nuqtani topish</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="Birinchi va ikkinchi pedalga qarab xarajat rang xaritasi va devor qutisi"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="Tanlangan reja bo‘yicha harakatlangan aravaning o‘rin grafigi"></canvas><span>Tanlangan reja bo‘yicha harakatlanganda (o‘rin)</span></div><div class="mfig"><canvas id="cv4b" aria-label="Tanlangan rejaning xarajatini uch qismga bo‘lgan yig‘ma ustun"></canvas><span>Xarajatni bo‘lib ko‘ring (1 soniya chetga chiqish · 2 soniya chetga chiqish · pedal)</span></div></div>
+<p class="hint">Gorizontal = birinchi pedal u₁, vertikal = ikkinchi pedal u₂. Qalin quti = devor (−1~+1). ★ = devor ichidagi optimal, ☆ = devor bo‘lmaganda optimal. Xaritani bosing yoki tutqich bilan tanlang.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">Birinchi pedal u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">Ikkinchi pedal u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2 ning og‘irligi λ (pedalni tejash darajasi)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3 ning devori (pedal chegarasi)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">Devor ichida optimal qilish</button><button class="bt" id="free4">Devor bo‘lmaganda optimal qilish</button></div>
+<div class="read">
+<div class="row3"><span>Mening reja xarajati</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>Devor ichidagi optimal</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>Devorga rioya</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">ha</span></div>
+</div>
+<div class="mission"><strong>Missiya</strong> ① Devorga rioya qilib, xarajati 4.85 dan past rejani toping. ② λ ni 0 qiling — optimal reja qanday o‘zgaradi? ③ Devorni ±0.5 gacha torytirib, optimal nuqta quti chetiga yopishishini ko‘ring.<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">X3 gapini yozib olish</span></b><p>X3 “Taq!” dedi, chunki Abobot aka rejasi devor tashqarisida ekan. Devor tashqarisidagi rejani arava haqiqatda bajara olmaydi, shuning uchun tanlab bo‘lmaydi, deydi. Yozib olindi!</p></div></div>
+<div class="explain"><h4>Yechim — reja xaritadagi bir nuqta, devor esa tanlash mumkin bo‘lgan yer</h4><ol>
+<li>Ikki marta bosish rejasi (u₁, u₂) ikki raqam va xaritadagi bir nuqta. Xarajat — shu nuqtaning rangi.</li>
+<li>Devorsiz optimal (☆) quti tashqarisida bo‘lsa, devor ichidagi optimal (★) quti chetiga yopishadi. Shunda devor “ishlayapti” deyiladi.</li>
+<li>λ katta bo‘lsa, pedal tejaladigan tomonga (xaritaning o‘rtasiga), kichik bo‘lsa tez yetadigan tomonga optimal nuqta siljiydi.</li></ol>
+<p class="lim">Bu bosqichning chegarasi: reja bir marta tuzilgan. Shamol aravani surib ketsa, boshlang‘ich reja endi mos emas. → ⑤ faqat bitta qadam bosib, qayta hisoblash</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>Zavodda “gorelka quvvati 80% dan oshmasin” kabi qoida mana shu devor. MPCning kuchli tomoni — shu qoidani hisobning ichiga to‘g‘ridan-to‘g‘ri kiritishi.</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>Faqat bitta qadam bosib qayta hisoblash — shamol esganda ham chidash sababi</h2></div>
+<p><span class="lvtag p">MPC guruhi taqdimoti</span><span class="lvtag g">usul: siljuvchi oraliq (receding horizon)</span><span class="lvtag">kundalik: navigatsiyada yo‘lni qayta qidirish</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Navigatsiya 30 daqiqalik yo‘lni ko‘rsatib turganda yo‘l tiqilib qolsa, “yo‘lni qayta qidiradi” deydi. Boshlang‘ich rejani oxirigacha o‘jarlik bilan saqlasangiz nima bo‘ladi?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega bu usul (faqat bitta qadam bosib qayta hisoblash) ishlatiladi</h4><ol>
+<li><b>Muammo</b>: relsda shamol esib aravani suradi. Maqsad o‘rin ham o‘rtada o‘zgaradi.</li>
+<li><b>Oldingi usulning chegarasi</b>: ④ da reja bir marta tuzilgan. Reja tuzilayotganda bilinmagan narsa chiqsa, o‘sha holda og‘ib ketadi.</li>
+<li><b>Yechim</b>: N qadamli reja tuzamiz, lekin <b>faqat birinchi pedalni</b> bosamiz, 1 soniyadan keyin yangi o‘lchangan o‘rin bo‘yicha yana N qadamli reja tuzamiz. Ko‘rish oralig‘i birga oldinga siljiydi, shuning uchun uni <span class="jt" data-t="이동 구간">siljuvchi oraliq</span> deymiz.</li></ol>
+<p class="easy"><b>Raqam bilan</b>: 10 soniya davomida hisobni 10 marta qilamiz. Har safar 8 qadamlik reja tuziladi, lekin haqiqatda faqat 10 ta birinchi pedal ishlatiladi.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 8 ta reja tuzib faqat 1 tasini ishlatsangiz, ayab bo‘lmaydimi?</p></div>
+<span class="school">Maktab matematikasi bilan: ketma-ketlikning birinchi hadi, takroriy hisob</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>Hozir tuzilgan 8 qadamlik pedal rejasi</td></tr>
+<tr><td>Haqiqatda bosiladigan</td><td>u₀ bitta</td></tr>
+<tr><td>1 soniyadan keyin</td><td>yangi o‘rinni o‘lchab, u₀ … u₇ ni boshidan qayta hisoblaymiz</td></tr>
+<tr><td>N</td><td>Oldinga ko‘riladigan qadamlar soni (X2 belgilaydi). Uzun bo‘lsa uzoqroq ko‘radi, lekin hisob ko‘payadi</td></tr>
+<tr><td>0.3 × tezlik²</td><td>④ xarajatiga yana bitta qo‘shiladi: tezlikni ham biroz tejaymiz (og‘irlik 0.3). Maqsadda tebranmasligi uchun</td></tr></table>
+<div class="calc"><p><b>Raqam bilan bir marta sinab ko‘raylik</b></p><p>Arava 2.0 m da, reja birinchi pedali +0.6 edi va bosdik. Lekin shamol −0.3 ga surdi.</p><p>Boshlang‘ich reja bo‘yicha keyingi o‘rinni 2.6 atrofida kutamiz, lekin haqiqiy o‘lchov 2.3.</p><p>Qayta hisoblasak, 2.3 dan boshlanadigan yangi reja chiqadi. Boshlang‘ich rejaga o‘jarlik qilsak, 0.3 lik farq to‘planib boradi.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Qolgan reja tashlab yuborilmas ekan, “hozirgi qadam to‘g‘rimi” deb tekshirish uchun ishlatilar ekan-da!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Tog‘ga chiqqanda cho‘qqigacha yo‘lni chizib qo‘yasiz, lekin haqiqatda faqat oyoq ostidagi bir qadamni bosib, yana yo‘lni qaraysiz. Sirg‘alsangiz, o‘sha joyda qayta chizasiz.</p><p class="lim">Bu misolning chegarasi: odam bir necha qadamni taxminan ko‘radi, MPC esa har soniyada N qadam xarajatini aniq hisoblaydi.</p></div>
+<div><span class="tag nn">Boshqaruv muhandisligida</span><p>Rasm asl nusxasidagi “Solves a finite-horizon optimization at each time step” aynan shu. Yangi o‘lchov har safar hisobga qayta kiritiladi, shuning uchun teskari aloqa (feedback) paydo bo‘ladi va shamol kabi xalaqitlarga chidaydi.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">MPC guruhi taqdimoti</span></b><p>MPC guruhi natijasi! Binafsha nuqtali chiziq — hozir tuzgan rejamiz. Har soniyada yangidan chizilishini ko‘ryapsizmi?</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash</span></b><p>Reja bir marta tuzilsa, oxirigacha boradi! Hisobni 10 marta qilish isrof.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Mayiz pashshasi tadqiqotchisi<span class="team">baholash</span></b><p>Unda “bir marta reja” tugmasini bosib, shamolni kuchli qilib ko‘ring. Qayerda to‘xtashini.</p></div></div>
+</div>
+<div class="panel"><h3>Tajriba ⑤ MPC guruhi natijasi — har soniyada qayta tuziladigan reja</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="Relsdagi arava va maqsad, binafsha nuqtali reja har soniyada qayta chiziladigan animatsiya"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="Aravaning o‘rni va maqsadning vaqt grafigi"></canvas><span>O‘rin (binafsha) · maqsad (qizil)</span></div><div class="mfig"><canvas id="cv5u" aria-label="Pedal kattaligi va devor tasmasi grafigi"></canvas><span>Pedal u · kulrang tasma = devor</span></div><div class="mfig"><canvas id="cv5c" aria-label="Ikki usulning to‘plangan chetga chiqish ustunlari"></canvas><span>To‘plangan chetga chiqishni solishtirish</span></div></div>
+<p class="hint">Arava (binafsha quti) maqsadni (qizil bayroq) kuzatib boradi. Yashil strelka = shamol. Maqsad har 12 soniyada o‘zgaradi, relslar −9~+9 m, chetga yetsa to‘xtaydi. <b>Bir marta reja o‘jarligi</b> = maqsad o‘zgarganda faqat 12 qadamlik reja tuziladi, oralig‘ida yangi o‘lchov ishlatilmaydi.</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Reja usuli"><button class="bt" id="m5r" aria-pressed="true">Har soniyada qayta hisoblash (MPC)</button><button class="bt" id="m5o" aria-pressed="false">Bir marta reja o‘jarligi</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2 ning oldinga ko‘rishi N</label><span class="val" id="n5o">8 qadam</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">Shamol kuchi</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3 ning devori</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1 shamol bahosini yoqish</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">To‘xtatish</button><button class="bt" id="rs5">Boshidan</button></div>
+<div class="read">
+<div class="row3"><span>Hozirgi chetga chiqish</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>O‘rtacha chetga chiqish</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>Devor oshgan marta</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>Bir tomonga og‘ish</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>Missiya</strong> ① Shamol 0.3 dan katta bo‘lganda ikki usulning o‘rtacha chetga chiqishini solishtiring. ② N = 1 va N = 10 farqini ko‘ring — maqsad o‘zgarganda qaysi biri kam o‘tib ketadi? ③ Devorni ±0.4 gacha torytirsangiz ham oshgan marta 0 ekanini tekshiring. Qo‘shimcha: shamol 0.3 da “X1 shamol bahosi”ni yoqib, “bir tomonga og‘ish”ni ko‘ring.<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Maxfiy X2<span class="team">MPC guruhi</span></b><p>(Miltillaydi… miltillab-miltillab)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">X2 gapini yozib olish</span></b><p>X2 yozuvi: N 1 bo‘lsa maqsad oldida to‘xtashni kech bilib o‘tib ketadi va qaytadi, N katta bo‘lsa oldindan tormoz bosadi. Lekin hisob N ga qarab ko‘payadi, deydi.</p></div></div>
+<div class="aicheck"><h4>AI hukm burchagi — bu taklifni qabul qilsa bo‘ladimi?</h4>
+<p>Boshqaruv AI taklifi: “MPC har soniyada hisoblagani uchun qimmat. <b>Boshida bir marta optimal reja tuzib, shuni ishlatsak, hisob 90% kamayadi.</b>”</p>
+<div class="opts"><button class="bt" data-a="0">Qabul qilaman — bir xil optimal reja-ku</button><button class="bt" data-a="1">Tekshiraman — shamol esganda natijalarni solishtiraman</button></div>
+<p class="ans" aria-live="polite">Tekshirish to‘g‘ri. Shamol (xalaqit) bo‘lmasa ikki usul o‘xshash, lekin tajriba ⑤ da shamolni kuchaytirsak, “bir marta reja” surilgan qadar og‘ib ketadi. Hisob kamayishi evaziga nimani yo‘qotayotganimizni birga xabar qilish kerak.</p></div>
+<div class="explain"><h4>Yechim — qayta hisoblaganda teskari aloqa paydo bo‘ladi</h4><ol>
+<li>“Bir marta reja” faqat boshlang‘ich paytdagi ma’lumotdan foydalanadi. Shamol surganini bilib bo‘lmaydi.</li>
+<li>MPC har soniyada yangi o‘rindan qayta hisoblaydi, shuning uchun surilgan masofani keyingi rejaga darhol kiritadi.</li>
+<li>Devor har bir hisob ichiga kiritilgan, shuning uchun qanchalik qayta hisoblasak ham pedal chegaradan oshmaydi.</li>
+<li>Lekin shamol <b>bir tomonga doim</b> esganda, maqsad oldida biroz chetga og‘ib to‘xtaydi (shamol 0.3 da taxminan 0.33 m). MPC modelida shamol yo‘q, shuning uchun har safar “shamol yo‘q bo‘lsa, shu pedal yetarli” deb hisoblaydi.</li>
+<li>Yechim: Kalman jamoasining X1 “bashorat qilingan tezlik bilan haqiqiy tezlik farqi” orqali shamolni baholab, MPC modeliga beradi. Shunda og‘ish taxminan 0,04 m gacha kamayadi. Bu amaliyotda ishlatiladigan <span class="jt" data-t="오프셋 없는 MPC">og‘ishsiz MPC</span>ning asosi, baholash va boshqaruv yana bir bor uchrashadigan joy.</li></ol>
+<p class="lim">MPC guruhining chegarasi: modelda yo‘q xalaqit (bir tomonlama shamol) baholanib kiritilmasa, qolgan xato yo‘qolmaydi. Bu tajribada arava o‘rnini aniq bilamiz deb olingan. Amalda esa uni faqat tebranuvchi radar bilan bilamiz. → ⑥ Kalman guruhi bilan birlashtirish</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>MPC guruhi taqdimoti tugadi! “Uzoq reja tuzing, bitta qadam bosing, keyin qaraysiz.” Jarayon boshqaruv xonalarida o‘n yillar davomida shunday ishlatilgan.</p></div></div>
+<details class="codebox"><summary>MPC guruhining Python kodi bilan (bilmasangiz ham bo‘ladi)</summary>
+<pre><code>for t in range(steps):                 # har soniyada
+    plan = solve_plan(state, target, N, fence)   # N qadamlik reja (devor ichida eng kam xarajat)
+    u = plan[0]                         # faqat birinchi pedal
+    state = cart_move(state, u) + wind  # haqiqatda harakatlanadi, shamol suradi
+    # keyingi aylanishda yangi state bilan boshidan qayta hisoblanadi</code></pre>
+<p class="hint">solve_plan ichida ④ dagi xarajat xaritasini N o‘lchovga kengaytirilgan masala yechiladi. Bu sahifa “pastga qarab sekin borish, devor tashqarisiga chiqsa chetga qaytarish” usuli bilan yechadi (proyeksiyali gradient).</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>Birlashtirish — Kalman guruhining “hozir”ini MPC guruhining “keyingi”siga kiritish</h2></div>
+<p><span class="lvtag k">Kalman guruhi</span><span class="lvtag p">MPC guruhi</span><span class="lvtag g">usul: baholovchi + boshqaruvchi ketma-ket ulanishi</span><span class="lvtag">kundalik: avtonom mashina</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Avtonom mashina kamera va radar bilan oldingi mashina o‘rnini o‘lchab, shu o‘rinqa qarab gaz pedalini belgilaydi. Tebranuvchi raqamni to‘g‘ridan-to‘g‘ri pedal hisobiga kiritsangiz, yo‘lovchi qanday his qiladi?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega ikkalasini ulaymiz</h4><ol>
+<li><b>Muammo</b>: uchuvchi chivin relsda u yoqqa-bu yoqqa uchadi, biz esa tebranuvchi radar bilan faqat ko‘ramiz. Arava pedali ham chegaralangan.</li>
+<li><b>Alohida ishlaganda chegara</b>: faqat Kalman guruhi aravani harakatga keltirmaydi, faqat MPC guruhi tebranuvchi maqsadni shunchaki quvadi.</li>
+<li><b>Yechim</b>: radar → Kalman filtri → baholangan o‘rin x̂ → MPC → pedal u → arava. Asl rasmning pastki qismidagi “How They Work Together” ulanishi.</li></ol>
+<p class="upg"><b>Kalman jamoasi yangilanishi</b>: birlashishdan oldin Kalman jamoasi o‘rin bilan birga <b>tezlikni ham</b> baholaydigan qildi. ③ dagi besh qatorni aynan shunday ishlatamiz, faqat raqam o‘rniga 2×2 <span class="jt" data-t="행렬">matritsa</span> bilan hisoblaymiz. Shunda MPC jamoasi “hozirgi o‘rin”dan tashqari “shu tezlikda bir necha soniyadan keyin qayerda bo‘lishini” ham oladi.</p>
+<p class="easy"><b>Raqam bilan</b>: radar raqami ±1.5 m tebransa, MPC maqsadi ham har soniyada ±1.5 m sakraydi. Kalman bahosini kiritsak, maqsad ancha kam sakraydi va pedal ham kam tebranadi.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Alohida yasalgan ikki qismni ulasak ham rostdan yaxshi ishlaydimi?</p></div>
+<span class="school">Maktab matematikasi bilan: murakkab funksiya — oldingi funksiyaning chiqishi keyingisining kirishi</span>
+<table class="parts"><tr><td>z → x̂</td><td>Kalman filtri: radar raqamini baholangan o‘ringa aylantiradi</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC: baholangan o‘rin x̂ va tezlik ŝ bilan “i soniyadan keyingi maqsad = x̂ + ŝ × i” ni yasab, pedalga beradi</td></tr>
+<tr><td>u → arava</td><td>Arava harakatlanadi va yana boshiga qaytadi</td></tr>
+<tr><td>Ajratish prinsipi</td><td>Chiziqli model, normal taqsimlangan shovqin va devor yo‘q bo‘lsa, alohida optimal qilib ulasak ham butun tizim optimal (LQG)</td></tr></table>
+<div class="calc"><p><b>Raqam bilan bir marta sinab ko‘raylik</b></p><p>Radar ketma-ket 4.1, 6.9, 5.2 ko‘rsatdi (haqiqat taxminan 5.4 atrofida).</p><p>Shunchaki kiritsak, MPC maqsadi 4.1 → 6.9 → 5.2 bo‘lib, 2.8 m va 1.7 m sakraydi.</p><p>Kalman bahosini (oldingi baho 5.4, K = 0.4 oddiy qilib) kiritsak: 5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49.</p><p>Maqsad faqat 0.81 m va 0.20 m siljiydi (radar 2.8 m va 1.7 m edi). Pedal ham shuncha kam tebranadi.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Devor bo‘lsa, “ulasak ham optimal” degan kafolat yo‘q ekan, lekin pastda haqiqatda yaxshi ishlashini o‘lchab ko‘rsak bo‘ladi!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Tebranayotgan mashinada qo‘l bilan stakanni ushlaganingizda, ko‘zingiz tebranishni filtrlab “stakan u yerda” deb belgilaydi (baho), qo‘l esa qo‘l uzunligi ichida harakatlanadi (cheklov ichida boshqaruv).</p><p class="lim">Bu misolning chegarasi: odam miyasi ikkalasini ajratmaydi, muhandislikda esa alohida loyihalanib keyin ulanadi.</p></div>
+<div><span class="tag nn">Boshqaruv muhandisligida</span><p>Holat baholovchisi + boshqaruvchi tuzilmasi robot, dron va motor haydovchilarida standart. Devor yo‘q chiziqli masalada Kalman filtri + LQR birikmasi nazariy jihatdan optimal (LQG).</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru<span class="team">Kalman guruhi</span></b><p>Kalman guruhi qismi, ulandi!</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa<span class="team">MPC guruhi</span></b><p>MPC guruhi qismi ham ulandi! Endi chivinni quvamiz!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Uchuvchi chivin tadqiqotchisi<span class="team">nishon va baholash</span></b><p>Yaxshi, bu safar o‘zim uchib beraman. Ergashing.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Sahna rasmi tayyorlanmoqda · sc_02</span></div><figcaption>Birlashtirish — Haru (Kalman guruhi) va Moa (MPC guruhi) ko‘k va binafsha kabellarni ulaganda, kuzatuv arava relsda yura boshlaydi. X2 va X3 orqadan kuzatadi, AbaBot hisoblagichni bosadi.</figcaption></figure>
+<div class="panel"><h3>Tajriba ⑥ birlashgan simulyator — radar o‘zicha va Kalman bahosi</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="Relsda chivin, radar nuqtalari, Kalman bahosi va kuzatuv arava birga harakatlanadigan animatsiya"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="Chivin, baho va arava o‘rinlarining vaqt grafigi"></canvas><span>Chivin (qizil) · baho (ko‘k) · arava (binafsha)</span></div><div class="mfig"><canvas id="cv6u" aria-label="Pedal kattaligi grafigi"></canvas><span>Pedal u (tebranish)</span></div><div class="mfig"><canvas id="cv6s" aria-label="Jonli hisob taxtasi ustunlari"></canvas><span>Hisob taxtasi (bir xil 200 soniya, ikki usul)</span></div></div>
+<p class="hint">Yuqori relsda: qizil chivin · kulrang radar nuqtasi · ko‘k halqa = Kalman bahosi · binafsha quti = arava. Pastdagi halqa rasmida signal o‘tayotgan qism yonadi.</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="Radar, Kalman filtri, MPC va arava orasida signal aylanadigan halqa animatsiyasi"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="MPCga kiritiladigan maqsad"><button class="bt" id="m6k" aria-pressed="true">Kalman bahosini kiritish</button><button class="bt" id="m6z" aria-pressed="false">Radarni o‘zicha kiritish</button></div>
+<div><div class="glabel"><label for="s6">Radar shovqini (standart og‘ish)</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">Chivin tezligi</label><span class="val" id="v6o">o‘rtacha</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">To‘xtatish</button><button class="bt" id="rs6">Boshidan</button></div>
+<div class="read">
+<div class="row3"><span>Baho xatosi (haqiqatdan)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>Arava–chivin masofasi</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>Pedal tebranishi</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>Devorga tegib turgan vaqt</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>Missiya</strong> ① Ikki usulning pedal tebranishini solishtiring. ② Shovqinni 3 m ga oshirganda ham Kalman tomonidagi masofa qisqaroqligini ko‘ring. ③ Chivinni tezlashtiring — qaysi tomondagi masofa ko‘payadi?<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru</b><p>Hozirgi ekrandagi raqamlarni aynan oʻqiymiz. Kalman bahosi berilgan tomonda pedal tebranishi <b id="say6a">-</b>, radar qiymati toʻgʻridan-toʻgʻri berilgan tomonda <b id="say6b">-</b>. Bir xil 200 soniya, bir xil meva pashshasi va bir xil radar raqamlari bilan oʻlchandi.</p></div></div>
+<div class="explain"><h4>Izoh — tebranishni filtrlab uzatsangiz, pedal tinchroq boʻladi</h4><ol>
+<li>Radar qiymatini toʻgʻridan-toʻgʻri bersangiz, MPC sakrayotgan maqsadga sodiq ergashadi va pedalni doim oʻzgartiradi.</li>
+<li>Kalman bahosi sakrayotgan raqamni filtrlab uzatadi, shu sababli maqsad silliq boʻladi va pedal tebranishi kamayadi.</li>
+<li>Biroq Kalman jamoasi "meva pashshasi keskin burilmaydi" (Q kichik) deb belgilagan. Pashsha tezlashsa, bu taxmin notoʻgʻri boʻladi va baho kechikadi. Shunda Q ni oshirib qayta sozlanadi (tekshiruv ③).</li></ol>
+<p class="lim">Birlashtirishning chegarasi: Q va R oldindan belgilangan, shuning uchun pashsha oʻzgarsa qayta sozlash kerak. Chegaralar boʻlsa, "alohida optimal = birga optimal" kafolati ham yoʻq. Ishlashini shunday simulyatsiyada oʻlchab koʻring.</p></div>
+<details class="codebox"><summary>Kalman jamoasi yangilanishi raqamda — ikki oʻlcham: joy va tezlik (bilmasangiz ham boʻladi)</summary>
+<p>Hozirgi baho: joy 3 m, tezlik 1 m/s. 1 soniyadan keyingi bashorat: joy = 3 + 1 = <b>4</b>, tezlik = <b>1</b> (oʻzgarmadi).</p>
+<p>Radar 4.6 koʻrsatdi. Bashoratdan 0.6 oldinda.</p>
+<p>Hisoblangan nisbatlar joy uchun 0.5, tezlik uchun 0.2 boʻlsa: joy = 4 + 0.5 × 0.6 = <b>4.3</b>, tezlik = 1 + 0.2 × 0.6 = <b>1.12</b>.</p>
+<p>Radar oldinda boʻlgani uchun "pashsha kutilganidan tez" deb tezlikni ham biroz oshirdik. Bu ③ dagi besh qatorning oʻsha tartibi; bitta raqam oʻrniga joy va tezlik birga boʻlgani uchun 2×2 matritsa (A = [[1, 1], [0, 1]]) bilan hisoblanadi. 0.5 va 0.2 nisbatlar tushuntirish uchun misol qiymatlar.</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Baholash e’lon qilinishi — Hisobchi botning raqamli bali, meva pashshasi tekshiruvining bali</h2>
+<p class="muted">Barcha raqamlar bir xil urugʻ bilan 200 soniyalik simulyatsiyadan olingan (dastlabki 10 soniya hisobga olinmagan). Baholash mezonlari yuqoridagi <a href="#task">vazifa va baholash jadvali</a>da oldindan eʼlon qilingan.</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">Hisobchi bot · raqamli ball</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>Doktor taqdimoti</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">Meva pashshasi · tekshiruv bali</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">Avval taxmin qiling (faqat yozib qoladi, saqlanmaydi): tekshiruv toʻplamidan nechtasini boshidan oʻtkazadi?</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">3 tasi ham</button><button class="bt gs" data-g="2" aria-pressed="false">2 ta</button><button class="bt gs" data-g="1" aria-pressed="false">1 tadan kam</button><button class="bt primary" id="reveal">Natijani koʻrish</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>Kalman jamoasi</h4><canvas id="cvS1" aria-label="Kalman jamoasi ball ustunlari"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>MPC jamoasi</h4><canvas id="cvS2" aria-label="MPC jamoasi ball ustunlari"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="Ikki jamoaning besh mezon boʻyicha oʻrgimchak tarmoq grafigi"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru<span class="team">raqamlar taqdimoti</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Meva pashshasi tadqiqotchisi<span class="team">tekshiruv bali</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">Hisobchi bot<span class="team">raqamli ball</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">Sahna rasmi tayyorlanmoqda · sc_03</span></div><figcaption>Baholashdan keyin — Hisobchi bot hisob taxtasi ustida chiqqan yulduzlarni sanaydi, meva pashshasi tadqiqotchisi bÃ¼yÃ¼teç bilan tekshiruv roʻyxatini koʻradi, Moa qoʻl chapillatadi, Sia oxiri uxlab qoladi. Doktor orqada mamnun kuzatadi.</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Xulosa — olti bosqich bitta jadvalda</h2>
+<div class="tw"><table class="tb"><thead><tr><th>Bosqich</th><th>Jamoa</th><th>Yangi paydo boʻlgan qobiliyat</th><th>Asosiy formula va raqamlar</th><th>Chegara (keyingi bosqichga sabab)</th></tr></thead><tbody>
+<tr><td>① Tebranuvchi radar</td><td>Kalman</td><td>Shovqinni koʻrib, oʻrtachaning kechikishini biladi</td><td>z = x + v, oʻrtacha 5.03 (haqiqiy 5)</td><td>Ishonch darajasini ishlatmaydi</td></tr>
+<tr><td>② Ikki raqamni aralashtirish</td><td>Kalman</td><td>Dispersiyaga qarab ogʻirlik tanlab aralashtiradi</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>Bashoratni qayerdan olamiz</td></tr>
+<tr><td>③ Kalman filtri</td><td>Kalman</td><td>Bashorat–yangilanish takrorlanadi, oʻz ishonchi P ni ham hisoblaydi</td><td>K: 0.50 → 0.43 → 0.40 → taxminan 0.39</td><td>Aravacha harakatlanmaydi</td></tr>
+<tr><td>④ Bir necha yurish oldindan hisoblash</td><td>MPC</td><td>Chegara ichida eng kam xarajatli reja</td><td>(1, 0.67) xarajat 4.83</td><td>Shamol rejani buzadi</td></tr>
+<tr><td>⑤ Qayta hisoblash</td><td>MPC</td><td>Faqat birinchi qadamni olib, har soniyada qayta hisoblash = teskari aloqa</td><td>N qadamlik reja, faqat birinchi pedal ishlatiladi</td><td>Joyni aniq bilamiz deb faraz qilinadi</td></tr>
+<tr><td>⑥ Birlashtirish</td><td>Ikkalasi</td><td>Taxmin → boshqaruv bitta halqa</td><td id="sumKpi">-</td><td>Chegara boʻlsa optimal kafolati yoʻq</td></tr>
+</tbody></table></div>
+<h3>Rasm asl nusxasini qayta oʻqish — toʻgʻri va qoʻshiladigan joylar</h3>
+<div class="tw"><table class="tb"><thead><tr><th>Asl ibora</th><th>Bu sahifada</th><th>Qoʻshimcha</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>Toʻgʻri. Bu sahifadagi Kalman filtri ham chegarani ishlatmagan</td><td>Toʻgʻri juft — MPC ↔ MHE (harakatlanuvchi oraliq baholash). Bahoda ham cheklov kerak boʻlsa MHE ishlatiladi</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>③ da koʻrilgan xususiyat</td><td>Shovqin normal taqsimot boʻlmasa ham, chiziqli bahogarlar ichida dispersiyasi eng kichik</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>⑥ da toʻgʻri ishlashi tekshirildi</td><td>"Ulab qoʻyish ham optimal" (ajratish printsipi) faqat chegara boʻlmaganda (LQG) kafolatlanadi</td></tr>
+</tbody></table></div>
+<h3>Juftlash — doktorning oxirgi doskadagi yozuvi</h3>
+<div class="pairs4">
+<div><b>Baholash · cheklovsiz</b>Kalman filtri (KF)</div><div class="eq">↔ formula tuzilishi koʻzgudagidek oʻxshash</div><div><b>Boshqaruv · cheklovsiz</b>LQR</div>
+<div><b>Baholash · cheklovli</b>MHE (harakatlanuvchi oraliq baholash)</div><div class="eq">↔ ikkalasi ham oraliq boʻyicha optimallashtirish</div><div><b>Boshqaruv · cheklovli</b>MPC</div>
+</div>
+<h3>Atamalar moslik kartasi</h3>
+<div class="cards">
+<div><b>Holatni baholash</b><br>Yashirin haqiqiy qiymatni tebranuvchi oʻlchov bilan topish</div>
+<div><b>Kalman kuchaytirgichi K</b><br>Radar tomon oʻtish ulushi = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>Model qanchalik xato boʻlishi mumkin · oʻlchov qanchalik tebranadi (ikkalasi ham dispersiya)</div>
+<div><b>Model bashoratli boshqaruv</b><br>N qadam oldinga hisoblab, chegara ichidagi eng kam xarajatli rejani tanlab, faqat birinchi qadamni bajarish</div>
+<div><b>Cheklov (chegara)</b><br>Pedal, tezlik, harorat kabi oshib boʻlmaydigan chegaralar</div>
+<div><b>Ajratish printsipi</b><br>Chiziqli, normal shovqin, cheklovsiz boʻlsa, baholash va boshqaruvni alohida optimal qilib ulash ham optimal</div>
+</div>
+<div class="bridge gen"><h4>AI tilida — mustahkamlovchi oʻrganish bilan farqi nimada</h4><p>Mustahkamlovchi oʻrganish modelsiz, sinab-xato orqali "holat → harakat" qoidasini oʻrganadi. MPC esa har safar model bilan hisoblaydi. Model yaxshi boʻlsa MPC tez va xavfsiz, model yasash qiyin boʻlsa mustahkamlovchi oʻrganish afzal. Bugungi kunda oʻrganilgan modelni MPC ga berish usuli ham tadqiq qilinmoqda.</p><p class="lim">Bu yerda soddalashtirib koʻrsatildi: amalda ikkalasini aralashtirgan usullar koʻp.</p></div>
+<div class="bridge field"><h4>Amaliyotga koʻchirsak</h4><p>① Sement pechi: pech ichidagi haroratni bevosita oʻlchab boʻlmaydi, shuning uchun yumshoq sensor va Kalman filtri bilan baholanadi, yoqilgʻi va shamol chegaralari ichida MPC bilan boshqariladi. ② Dron: tebranuvchi IMU Kalman filtri bilan tozalanadi, motor chegaralari ichida holat sozlanadi. ③ Tayfun prognozi: kuzatuvlarni hisobga aralashtiradigan maʼlumot assimilyatsiyasida ansambl Kalman filtri ishlatiladi.</p><p class="lim">Bu bogʻlanishning chegarasi: haqiqiy tizimda holatlar oʻnlab-yuzlab boʻladi va chiziqsiz boʻlgani uchun EKF, UKF yoki chiziqsiz MPC ishlatiladi.</p></div>
+<details class="codebox teach" id="teach"><summary>Oʻqituvchi eslatmasi — dars uchun (ochish)</summary>
+<h4>2 darslik tuzilishi (50 daqiqa × 2)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>Dars</th><th>Qamrov</th><th>Vaqt taqsimoti</th><th>Asosiy savol</th></tr></thead><tbody>
+<tr><td>1-dars</td><td>Yangi kelganlar uchun · vazifa · ①~③ (Kalman jamoasi)</td><td>Kirish 5 daq, ① 10 daq, ② 15 daq, ③ 15 daq, test 5 daq</td><td>"Oʻrtachani koʻp olsak, nega kechikadi?" "Radarga 100% ishonmaslik kerak boʻlgan holat qanday?"</td></tr>
+<tr><td>2-dars</td><td>④~⑥ (MPC jamoasi) · baholash · xulosa</td><td>④ 12 daq, ⑤ 12 daq, ⑥ 12 daq, baholash–xulosa 10 daq, test 4 daq</td><td>"Chegara boʻlmasa arzonroq yechim bor-ku, nega tanlab boʻlmaydi?" "Shamol faqat bir tomonga esa-chi?"</td></tr>
+</tbody></table></div>
+<h4>Vazifa javoblari boshqaruvi (namoyish uchun)</h4>
+<ul>
+<li>① Shovqin 1.0 m da oʻrtacha soni 3 ta → eng kichik xato. Tez burilish yoqish + 15 ta → kechikish taxminan 3.5 m.</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30, R 2.25 → xato 66%, oraliq ichida 91%. Q 0 → oraliqdan tashqarida 92%. "Qoʻlda hisoblangan sharoit" → K 0.50, 0.43, 0.40.</li>
+<li>④ "Chegara ichida optimal" tugmasi → (1, 0.67), 4.83. λ 0 → chegara yoʻqda (3, −3). Chegara ±0.5 → ★ chetda.</li>
+<li>⑤ Shamol 0.3 → qayta hisoblash 1.34 m va bir marta reja 5.45 m. N 1 → 3 m oshib ketadi, N 10 → 0.7 m. Shamol bahosini yoqish → siljish 0.33 → 0.04 m.</li>
+<li>⑥ "Radar bilan" → tebranish 1.00 va Kalman 0.41, chegaraga yetgan vaqt 43% va 1%. Pashsha tez → Kalman uzoqroq (kichik Q sababli).</li>
+</ul>
+<p class="hint">Raqamlar urugʻi belgilangan simulyatsiya qiymatlari, shuning uchun har safar bir xil. Talabalarga raqamlardan oldin "nega shunday boʻlganini" soʻrang va AI hukm burchaklarining uchtasini muhokama boshlanishi sifatida ishlating.</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>Oldingi qism</span><b>Kuzatuv katta amali ①·②</b>Kovariant hosila · kuzatuvchi dron va gimbal qulfi →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>Birga koʻring</span><b>Ma’lumotlar olimlari uchun bayes statistikasi</b>②ning aralashtirish = oldingi × dalil → keyingi →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>Birga koʻring</span><b>Chegara ichidagi optimal nuqta</b>④ dagi chegara bilan bir xil rasm →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>Birga koʻring</span><b>Vaqt qatorlari trilogiyasi</b>Yashirin holat (HMM) va Kalman filtri →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>Amaliyot</span><b>AI bilan sement jarayonini optimallashtirish</b>Pech · yumshoq sensor →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>Amaliyot</span><b>Tayfun yoʻli nega qiyin</b>Maʼlumot assimilyatsiyasi va AI prognozi →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Yakuniy qism</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>Bugungi uch qator: ① Kalman filtri hisob va oʻlchovga faqat ishonadigan darajada aralashtirib "hozir"ni topadi. ② MPC chegara ichida bir necha qadam hisoblaydi va faqat birinchisini bajaradi. ③ Ikkalasini ulasak, tebranuvchi koʻz bilan ham silliq ergashish mumkin.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">Hisobchi bot</b><p>Raqamlar kamaydi, shuning uchun yulduzni halol berdim. Keyingi safar ikki holatli model bilan kattaroq sarmoya qilamiz!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">Meva pashshasi tadqiqotchisi</b><p>Esingizda boʻlsin: model xato boʻlsa, oraliq yolgʻon gapiradi. Keyingi oʻyinda ham shubhani men olaman.</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">Stajyor Sia</b><p>Jadvalni tuzdim… tugadi… (bosh egadi)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">Stajyor Moa</b><p>Hammangiz zoʻr ishladingiz! Bir piyola choy ichasizmi? X2, X3 ham!</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru</b><p>Bugungi raqamlar ekrandagi hisoblarning oʻzi. Testda yana bir marta tekshirib koʻring.</p></div></div>
+</div>
+</div></section>

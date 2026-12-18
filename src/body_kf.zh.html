@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "zh", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>晃动的雷达 —— 为什么只求平均会变慢</h2></div>
+<p><span class="lvtag k">卡尔曼队</span><span class="lvtag g">方法：观察测量噪声 · 移动平均</span><span class="lvtag">日常：把体重秤称三次</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">工厂温度计每秒显示 24.8、25.3、24.6、25.9 度。真实温度是多少度呢？如果温度突然开始上升呢？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么先从这个方法（观察测量噪声）开始</h4><ol>
+<li><b>문제 상황</b>: 레이더 숫자는 진짜 위치 주변에서 위아래로 흔들립니다. 이 흔들림을 <span class="jt" data-t="측정 잡음">측정 잡음</span>이라고 부릅니다.</li>
+<li><b>먼저 떠오르는 방법</b>: 최근 숫자 몇 개의 평균을 내면 흔들림이 줄어듭니다. 이것이 <span class="jt" data-t="이동 평균">이동 평균</span>입니다.</li>
+<li><b>剩下的问题</b>：果蝇一改变方向，平均值会拖着旧数字，变得迟钝。取的数字越多，越迟钝。</li></ol>
+<p class="easy"><b>用数字说</b>：果蝇按 1、2、3、4、5 一步步前进，用最近 5 个的平均来看会得到 3。真实是 5，却落后了 2。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> z = x + v …… 雷达数字是两个数相加的结果吗？</p></div>
+<span class="school">用学校数学来看：平均与方差（统计）、正态分布</span>
+<table class="parts"><tr><td>x</td><td>果蝇的真实位置。我们并不知道</td></tr>
+<tr><td>v</td><td>雷达噪声。每次都会以 +、− 跳动。平均为 0</td></tr>
+<tr><td>z</td><td>雷达告诉我们的数字 = 真实 + 噪声</td></tr>
+<tr><td>R</td><td>噪声 v 的方差。噪声散布的程度</td></tr></table>
+<div class="calc"><p><b>用数字试一次</b></p><p>若真实位置 x = 5 加上噪声 +0.8、−1.1、+0.4，雷达会显示 5.8、3.9、5.4。</p><p>三个数字的平均 = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03。</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 如果静止，平均最好；一动起来，平均就变慢了呢！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>把体重秤称三次取平均，是可以相信的。但如果把一个月的体重全部平均，最近减掉的 2 公斤就看不出来了。</p><p class="lim">这个例子的限制：体重变化很慢，但果蝇一秒内就能改变方向。</p></div>
+<div><span class="tag nn">在估计理论中</span><p>측정값 z를 그대로 믿지 않고, 진짜 상태 x를 "숨은 값"으로 봅니다. 숨은 값을 흔들리는 측정으로 맞히는 일을 <span class="jt" data-t="상태 추정">상태 추정</span>이라고 합니다.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">实习生西娅<span class="team">卡尔曼队 · 雷达读取</span></b><p>我按顺序给大家读雷达数字。灰点是雷达，红点是真实的果蝇。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分</span></b><p>平均取越多越好！就用 15 个平均吧。数字越大越靠得住。</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">评分</span></b><p>真的吗？我改变方向时，看看那条平均线在哪里。转动下面的旋钮试试。</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">场景插画准备中 · sc_01</span></div><figcaption>雷达屏幕前的卡尔曼队——西娅读数字，Haru 记下来，X1 摆弄噪声旋钮。</figcaption></figure>
+<div class="panel"><h3>实验 ① 晃动的雷达 —— 取几个平均才好？</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="随时间描绘轨道上果蝇的真实位置、雷达点和移动平均线的图"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="雷达误差的柱状分布"></canvas><span>雷达误差分布（柱状）· 与真实的差</span></div><div class="mfig"><canvas id="cv1b" aria-label="雷达与移动平均的平均误差柱状比较"></canvas><span>平均误差比较（越小越好）</span></div></div>
+<p class="hint">红线 = 真实位置，灰点 = 雷达，绿线 = 移动平均。画面会持续滚动显示 40 秒的内容。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">雷达噪声大小（标准差）</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">取平均的个数</label><span class="val" id="nw1o">5 个</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">暂停</button><button class="bt" id="tw1" aria-pressed="false">开启果蝇急转弯</button></div>
+<div class="read">
+<div class="row3"><span>雷达平均误差</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>移动平均误差</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>改变方向时的滞后</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>任务</strong> ① 找出让平均误差最小的个数。② 打开急转弯后，确认 15 个平均的滞后。<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公开 X1<span class="team">卡尔曼队</span></b><p>(嘶…嘶嘶)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">实习生西娅<span class="team">翻译 X1 的话</span></b><p>X1 写道：“个数增加，晃动会减少，但急转弯时滞后会变大。”我确认过了。</p></div></div>
+<div class="aicheck"><h4>AI 判断角落 —— 可以相信这份报告吗？</h4>
+<p>位置分析 AI 报告：“改用最近 15 个平均后，<b>晃动减少了 60%</b>。今后请一直用 15 个平均。”</p>
+<div class="opts"><button class="bt" data-a="0">相信 —— 因为晃动明显减少了</button><button class="bt" data-a="1">确认 —— 改变方向时也要测量</button></div>
+<p class="ans" aria-live="polite">应该确认。晃动（方差）确实减少了，但在实验 ① 中打开急转弯时，15 个平均会明显落后于真实位置。没有同时报告“晃动减少”和“滞后”的数字，只说了一半。</p></div>
+<div class="explain"><h4>解析 —— 晃动与滞后是互相交换的</h4><ol>
+<li>增加个数，噪声会互相抵消，晃动减少。</li>
+<li>但旧数字也以同样的权重混入，果蝇一动，平均就落后。</li>
+<li>移动平均没有考虑“雷达有多可靠”，也没有考虑“果蝇会怎么动”，只决定了个数。</li></ol>
+<p class="lim">这一阶段的限制：丢弃了雷达可信度与果蝇运动方式的信息。→ ② 只按可信程度混合</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>在工作中，如果听到“平均之后稳定了”的报告，也请同时问一下：变化来临时会慢几秒？一开始大家都只看晃动。没关系的。</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>两个数字的混合 —— 向更可信的一方多靠近</h2></div>
+<p><span class="lvtag k">卡尔曼队</span><span class="lvtag g">方法：用方差决定权重</span><span class="lvtag">日常：两个时钟指向不同时刻时</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">导航计算“现在在 20 米处”，GPS 却说“22 米”。该相信哪一个？如果两个都稍微相信，各该相信多少？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么用这个方法（用方差决定权重）</h4><ol>
+<li><b>문제 상황</b>: 손에 숫자가 둘 있습니다. 계산으로 얻은 숫자(예측)와 레이더 숫자(측정)입니다.</li>
+<li><b>之前方法的限制</b>：移动平均给所有数字同样的权重，没有区分哪一个更可靠。</li>
+<li><b>解法</b>：不确定性（方差）越小的一方，给予越大的权重。两个方差相同时，正好在正中间。</li></ol>
+<p class="easy"><b>用数字说</b>：计算值 20（方差 4）与雷达值 22（方差 4）混合得 21；若雷达方差为 1 更准，则混合为 21.6。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 混合值 = 预测 + 比例 ×（雷达 − 预测）…… 比例是怎么决定的？</p></div>
+<span class="school">用学校数学来看：内分点、分数的比例</span>
+<table class="parts"><tr><td>x̂⁻</td><td>预测值（由计算得到的位置）。这里是 20</td></tr>
+<tr><td>P⁻</td><td>预测的方差（计算有多不确定）。这里是 4</td></tr>
+<tr><td>z, R</td><td>雷达数字 22 及其方差 4</td></tr>
+<tr><td>比例</td><td>P⁻ ÷ (P⁻ + R) —— 我的不确定性在整体中所占的份额</td></tr></table>
+<div class="calc"><p><b>用数字试一次</b></p><p>比例 = 4 ÷ (4 + 4) = 0.5</p><p>混合值 = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>混合后的方差 = (1 − 0.5) × 4 = <b>2</b> → 原来 4 的一半</p><p>若雷达方差为 1：比例 = 4 ÷ 5 = 0.8，混合值 = 20 + 0.8 × 2 = <b>21.6</b>，方差 = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 雷达越准，比例就越接近 1，混合后的方差也会比任何一方都小呢！</p></div>
+<p class="namebox">이 비율에 붙은 이름이 <b><span class="jt" data-t="칼만 이득">칼만 이득</span> K</b>입니다. 이름은 마지막에 붙였을 뿐, 하는 일은 위의 나눗셈 하나입니다.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>挂钟指向 3 点 10 分，手机指向 3 点 12 分。手机通过通信对时，更可信。那么就定在“3 点 11 分”偏向手机的“3 点 12 分附近”。</p><p class="lim">这个例子的限制：时钟没有把可信程度写成数字，而卡尔曼滤波会用方差这个数字记录下来。</p></div>
+<div><span class="tag nn">在统计学中</span><p>两个正态分布相乘，结果又是正态分布；其中心就是上面的混合值，其方差就是混合后的方差。这正是贝叶斯统计“先验 × 证据 → 后验”用正态分布来表达的结果。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手 Haru<span class="team">卡尔曼队队长</span></b><p>在下面拨动两个方差的旋钮。混合值被拉向哪边，会以钟形曲线显示。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分</span></b><p>雷达已经给出数字了，为什么还要混合？只相信雷达 100% 不就行了？</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">评分</span></b><p>那就把雷达的方差调大吧。这时还是 100% 相信雷达最好吗？</p></div></div>
+</div>
+<div class="panel"><h3>实验 ② 两个数字的混合 —— 用钟形曲线看卡尔曼增益</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="预测、雷达、混合值三条钟形分布图"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="表示卡尔曼增益的半圆仪表"></canvas><span>卡尔曼增益 K 仪表（0 = 只看预测，1 = 只看雷达）</span></div><div class="mfig"><canvas id="cv2b" aria-label="预测、雷达、混合值的方差柱状图"></canvas><span>方差比较（越小越确定）</span></div></div>
+<p class="hint">蓝色钟 = 预测 20，灰色钟 = 雷达，绿色钟 = 混合值。钟形越窄，越有把握。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">预测方差 P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">雷达方差 R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">雷达数字 z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>卡尔曼增益 K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>混合值 x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>混合后方差 P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>任务</strong> ① 让混合值恰好为 21.6（z = 22）。② 让 K 低于 0.2 —— 这是雷达处于什么情况时？<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手 Haru</b><p>雷达方差变大时，K 会趋向 0；预测方差变大时，K 会趋向 1。而且混合后的方差总是比两者中较小的那个还要小。</p></div></div>
+<div class="explain"><h4>解析 —— 只向更可信的一方移动相应的量</h4><ol>
+<li>比例 K = P⁻ ÷ (P⁻ + R)。预测越不确定（P⁻ 大），就越向雷达方向移动。</li>
+<li>混合值 = 预测 + K ×（雷达 − 预测）。括号里是“雷达与预测相差多少”。</li>
+<li>混合后方差 = (1 − K) × P⁻。因为又获得了一条信息，所以总是会变小。</li></ol>
+<p class="lim">这一阶段的限制：只混合了一次。果蝇一直在动，雷达也每秒给出新数字。那么下一次的预测要怎么做？→ ③ 预测与更新的反复</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>K = 0.8 这个数字表示“这一次有 80% 相信雷达”。靠一个数字就留下判断依据，这正是这个方法的力量。</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>完成卡尔曼滤波 —— 预测、混合、再预测</h2></div>
+<p><span class="lvtag k">卡尔曼队发表</span><span class="lvtag g">方法：预测–更新循环（递推估计）</span><span class="lvtag">日常：在漆黑的房间里数着步子走</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">进入隧道的汽车导航即使 GPS 中断，仍能移动显示位置。它是用什么计算的？出了隧道又做什么？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么用这个方法（预测–更新循环）</h4><ol>
+<li><b>문제 상황</b>: 1초마다 새 레이더 숫자가 옵니다. 그때마다 "섞을 예측값"이 필요합니다.</li>
+<li><b>之前方法的限制</b>：② 把预测 20 当作已给定的数字。但没有决定这个预测从哪里来。</li>
+<li><b>解法</b>：用上一次的混合值和“果蝇每秒大约前进 1 米”的模型，算出下一个位置（预测）；雷达来了就混合（更新）。这样不断重复。</li></ol>
+<p class="easy"><b>用数字说</b>：上一位置 1.5 → 预测 2.5 → 与雷达 3.2 混合得 2.8 → 预测 3.8 → …… 两个动作交替进行。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 公式有五行！P⁻ = P + Q 为什么要相加？</p></div>
+<span class="school">用学校数学来看：递推式（数列）、一次函数</span>
+<table class="parts"><tr><td>预测 ①</td><td>x̂⁻ = x̂ + 1 —— 加上上一位置在 1 秒内前进的 1 米</td></tr>
+<tr><td>预测 ②</td><td>P⁻ = P + Q —— 计算可能因风而出错，所以不确定性增加 Q</td></tr>
+<tr><td>更新 ①</td><td>K = P⁻ ÷ (P⁻ + R) —— ② 中的比例</td></tr>
+<tr><td>更新 ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) —— 混合值</td></tr>
+<tr><td>更新 ③</td><td>P = (1 − K) × P⁻ —— 混合后的方差</td></tr></table>
+<div class="calc"><p><b>用数字试一次</b>（初始 x̂ = 0，P = 3，Q = 1，R = 4）</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>果</th><th>预测 x̂⁻</th><th>P⁻</th><th>K</th><th>雷达 z</th><th>混合值 x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P 从 4 → 3 → 2.71 逐渐减小，K 也从 0.50 → 0.43 → 0.40 渐渐稳定。继续计算的话，K 会停在约 0.39。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 原来这五行，其实就是“加两次，再加上 ② 的三行混合”！</p></div>
+<p class="namebox">이 반복 전체에 붙은 이름이 <b><span class="jt" data-t="칼만 필터">칼만 필터</span></b>입니다. 그림 원본의 식 x̂⁻ = Ax̂ + Bu에서 여기서는 A = 1, Bu = 1 m, H = 1로 단순하게 봤어요.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>在没有灯的房间里，我一边以“一步约70厘米”数着步子走（预测），一旦手碰到墙，就马上修正位置（更新）。步数越多越没把握，这就是 P⁻ = P + Q。</p><p class="lim">这个例子的局限：人凭感觉修正，而卡尔曼滤波用 K 计算该修正多少。</p></div>
+<div><span class="tag nn">在控制工程中</span><p>这是图中原本的五个公式。状态有多个（位置、速度）时，用<span class="jt" data-t="행렬">矩阵</span>代替数字做同样的计算。噪声为正态分布且模型为线性时，这种方法能使误差的方差最小。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">助手 Haru<span class="team">卡尔曼组汇报</span></b><p>卡尔曼组的成果！下面的环形图会点亮当前正在计算的那一行。西娅会在表格里逐行记录。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分</span></b><p>Q和R都设成0不是最保险吗？不确定性为0最好吧！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">评分</span></b><p>那个旋钮是“记录我们不知道什么的地方”。看看把它设得比真实值小会怎样。</p></div></div>
+</div>
+<div class="panel"><h3>实验③ 卡尔曼组成果 — 逐步查看预测–更新循环</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="绘制真实位置、雷达、卡尔曼估计和不确定性带的时间序列图"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="依次发亮的预测与更新环形图"></canvas><span>当前计算的那一行（预测 → 更新循环）</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="卡尔曼增益 K 与方差 P 随时间稳定下来的折线图"></canvas><span>K（粉）与 P（橙）稳定下来的样子</span></div></div>
+<p class="hint">红线 = 真实值，灰点 = 雷达，蓝线 = 卡尔曼估计，蓝带 = 估计 ± 2√P（约95%）。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1的旋钮 Q — 模型可能出错的程度</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1的旋钮 R — 雷达的抖动（团队填写的值）</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">暂停</button><button class="bt" id="st3">一步</button><button class="bt" id="rs3">从头开始</button><button class="bt" id="hand3">用手算条件 (Q 1, R 4)</button></div>
+<p class="note">默认值（Q 0.15, R 2.25）与上面的手算表（Q 1, R 4）不同。点“用手算条件”后，表中 K 列变为 0.58 → 0.50, 0.43, 0.40，与手算一致。雷达数值是模拟值，所以 x̂ 列会不同。</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>果</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>雷达误差</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>卡尔曼估计误差</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>落在带内的比例</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>任务</strong> ① 把卡尔曼估计误差降到雷达误差的70%以下。② Q设为0——估计会怎样？③ 调到带内比例达到90~98%。<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公开 X1<span class="team">卡尔曼队</span></b><p>（嘟！嘟嘟… 闪烁）</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">实习生西娅<span class="team">翻译 X1 的话</span></b><p>我按顺序汇报X1的记录。Q设为0时，估计只相信模型、固执地偏离真实值，带子很窄但真实值在带外，记录里写着“自信满满地出错”。</p></div></div>
+<div class="aicheck"><h4>AI判断角 — 这张图可以相信吗？</h4>
+<p>估计AI报告：“不确定性带仅 ±0.1 m，非常窄。我们<b>保证位置精度 ±0.1 m</b>。”</p>
+<div class="opts"><button class="bt" data-a="0">相信——带子窄，所以准确</button><button class="bt" data-a="1">确认——先看真实值落在带内的比例</button></div>
+<p class="ans" aria-live="polite">应该确认。P是团队填写的Q·R算出来的“自己给自己的信心”。实验③中把Q设为0，带子变窄，但真实值跑到了带外。必须用实际记录确认落在带内的比例是否在95%左右。</p></div>
+<div class="explain"><h4>解析 — 卡尔曼滤波是“连同信心一起计算的循环”</h4><ol>
+<li>预测：用模型计算下一位置，并按未知量Q降低信心。</li>
+<li>更新：雷达数据到来时，按K移动并提高信心。</li>
+<li>Q·R设得比真实值小，带子会变窄但会出错；设得大，带子宽且反应迟钝。用实际记录调整这件事叫作调参（tuning）。</li></ol>
+<p class="lim">卡尔曼组的局限：位置猜得很准，但没有去驱动小车；而且小车的踏板有限度。→ MPC组 ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>卡尔曼组汇报结束！总结：卡尔曼滤波传递的不只是一个数字，而是“数字以及对它有多相信”。到这里已经过了一半，休息一下也可以。</p></div></div>
+<details class="codebox"><summary>用卡尔曼组的 Python 代码看（不懂也没关系）</summary>
+<pre><code>x, P = 0.0, 3.0            # 初始估计与不确定性
+for z in radar:             # 每当雷达数字到来
+    x, P = x + 1.0, P + Q   # 预测：前进1 m，不确定性增加Q
+    K = P / (P + R)         # 比例 = 卡尔曼增益
+    x = x + K * (z - x)     # 更新：向雷达方向移动K的比例
+    P = (1 - K) * P         # 混合后的不确定性</code></pre>
+<p class="hint">逐行看：设定初值 → 每个数字到来时 → 预测两行 → 更新三行。与上面的手算表顺序相同。</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

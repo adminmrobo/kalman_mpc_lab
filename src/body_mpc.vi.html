@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "vi", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>Tính trước vài bước — kế hoạch rẻ nhất trong hàng rào</h2></div>
+<p><span class="lvtag p">Nhóm MPC</span><span class="lvtag g">Phương pháp: tối ưu trên khoảng hữu hạn + ràng buộc</span><span class="lvtag">Đời sống: điều chỉnh pedal trước đèn giao thông</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Tài xế xe buýt hình dung trước cách đạp ga khi còn cách trạm 3 m. Đạp mạnh rồi phanh gấp thì hành khách ngã, đạp quá nhẹ thì trễ giờ. Vậy làm sao chọn cách đạp tốt nhất?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao dùng phương pháp này (tính trước vài bước)</h4><ol>
+<li><b>Tình huống vấn đề</b>: Xe chỉ chuyển động bằng bàn đạp ga u. Bàn đạp chỉ đạp được từ −1 đến +1. Giới hạn này là <span class="jt" data-t="제약">ràng buộc</span>, tức hàng rào của trang này.</li>
+<li><b>Hạn chế của phương pháp trước</b>: nhóm Kalman chỉ cho biết "đang ở đâu". Họ không quyết định xe sẽ di chuyển thế nào.</li>
+<li><b>Lời giải</b>: dùng quy luật chuyển động của xe (mô hình) để tính kết quả vài bước tới, rồi chọn kế hoạch trong hàng rào sao cho "bình phương độ lệch + bình phương lực đạp × trọng số" nhỏ nhất.</li></ol>
+<p class="easy"><b>Nói bằng số</b>: đạp hai lần từ 0 m đến điểm 3 m, (1, 1) có chi phí 5.0, (1, 0.67) có 4.83. Chọn phương án rẻ hơn.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … Moa, cái này đọc được không?</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">Moa</b> Lúc đầu em cũng không đọc được. Em đã ghi lại từng ký hiệu một đấy!</p></div>
+<span class="school">Theo toán học phổ thông: giá trị nhỏ nhất của hàm bậc hai, miền nghiệm của bất phương trình</span>
+<table class="parts"><tr><td>Quy luật vận tốc·vị trí</td><td>Vận tốc mới = vận tốc + u, vị trí mới = vị trí + vận tốc mới (mỗi giây)</td></tr>
+<tr><td>r</td><td>Vị trí đích (ở đây là 3 m)</td></tr>
+<tr><td>(x − r)²</td><td>Bình phương khoảng lệch khỏi đích — cộng dồn mỗi giây</td></tr>
+<tr><td>λ u²</td><td>Lực đạp mạnh. λ (lambda) là trọng số do X2 đặt = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>Hàng rào — giới hạn pedal do X3 canh giữ</td></tr>
+<tr><td>min</td><td>Nghĩa là "chọn kế hoạch làm cho giá trị nhỏ nhất"</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b> (từ 0 m, đứng yên, đạp hai lần, đích 3 m, λ = 0.5)</p>
+<p>Kế hoạch (1, 1): sau 1 giây ở 1, sau 2 giây ở 3 → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>Kế hoạch (1, 0): vị trí 1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>Kế hoạch (1, 0.67): vị trí 1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← phương án rẻ nhất trong hàng rào</p>
+<p>Nếu không có hàng rào thì (1.76, −0.35) rẻ hơn với 3.18. Đạp mạnh rồi phanh nhẹ. Nhưng 1.76 nằm ngoài hàng rào.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Không có hàng rào thì có đáp án rẻ hơn, nhưng mình chỉ chọn được trong hàng rào thôi nhỉ!</p></div>
+<p class="namebox">Việc "tính trước vài bước bằng mô hình, chọn kế hoạch rẻ nhất trong hàng rào" chính là phép tính cốt lõi của <b><span class="jt" data-t="모델 예측 제어">điều khiển dự báo mô hình (MPC)</span></b>.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Cách 30 m trước đèn giao thông, khi thấy đèn đỏ, người lái lập kế hoạch kiểu "bây giờ phanh nhẹ, 2 giây sau phanh thêm chút". Tránh phanh gấp (đạp mạnh) và không vượt vạch dừng.</p><p class="lim">Hạn chế của ví dụ này: người lái lập kế hoạch theo cảm giác, còn MPC ghi chi phí thành số và tính ra phương án nhỏ nhất.</p></div>
+<div><span class="tag nn">Trong tối ưu hóa</span><p>Đây đúng là công thức của hình gốc. Khi hàm chi phí là bậc hai và hàng rào là đường thẳng, bài toán trở thành <span class="jt" data-t="이차 계획법">quy hoạch toàn phương (QP)</span>, một bài toán giải được dễ dàng. Đây là hình ảnh "điểm tối ưu trong hàng rào" giống trang nhân tử Lagrange.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Trưởng nhóm MPC</span></b><p>Tôi đã mở toàn bộ các kế hoạch đạp hai lần thành bản đồ. Màu càng đậm thì chi phí càng nhỏ. Nhấn lên bản đồ để chọn kế hoạch nhé!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm</span></b><p>Chấm vào chỗ đậm nhất là xong! Vượt hàng rào mà có lợi thì cũng được chứ.</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">X3 chưa công bố<span class="team">Nhóm MPC · hàng rào</span></b><p>(keng! keng!)</p></div></div>
+</div>
+<div class="panel"><h3>Thí nghiệm ④ Bản đồ chi phí hai lần đạp — tìm điểm tối ưu trong hàng rào</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="Bản đồ màu chi phí theo lực đạp thứ nhất và thứ hai, cùng hộp hàng rào"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="Đồ thị vị trí xe khi di chuyển theo kế hoạch đã chọn"></canvas><span>Vị trí khi đi theo kế hoạch đã chọn</span></div><div class="mfig"><canvas id="cv4b" aria-label="Cột xếp chồng chia chi phí của kế hoạch đã chọn thành ba phần"></canvas><span>Tách chi phí (lệch 1 giây · lệch 2 giây · lực đạp)</span></div></div>
+<p class="hint">Hoành độ = lực đạp đầu u₁, tung độ = lực đạp thứ hai u₂. Hộp đậm = hàng rào (−1~+1). ★ = tối ưu trong hàng rào, ☆ = tối ưu khi không có hàng rào. Nhấn lên bản đồ hoặc dùng thanh trượt để chọn.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">Lực đạp đầu u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">Lực đạp thứ hai u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">Trọng số λ của X2 (mức tiết kiệm lực đạp)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">Hàng rào của X3 (giới hạn pedal)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">Tối ưu trong hàng rào</button><button class="bt" id="free4">Tối ưu khi không có hàng rào</button></div>
+<div class="read">
+<div class="row3"><span>Chi phí kế hoạch của tôi</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>Tối ưu trong hàng rào</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>Giữ hàng rào</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">Có</span></div>
+</div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① Tìm kế hoạch giữ được hàng rào mà có chi phí dưới 4.85. ② Đặt λ = 0 — kế hoạch tối ưu thay đổi thế nào? ③ Thu hẹp hàng rào còn ±0.5 và xem điểm tối ưu có dính vào cạnh hộp không.<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Chuyển lời của X3</span></b><p>X3 báo "keng!" vì kế hoạch của bạn AbaBot nằm ngoài hàng rào. Kế hoạch ngoài hàng rào thì xe không thực hiện được nên không thể chọn. Đã ghi lại!</p></div></div>
+<div class="explain"><h4>Giải thích — kế hoạch là một điểm trên bản đồ, hàng rào là vùng đất được phép chọn</h4><ol>
+<li>Kế hoạch đạp hai lần là hai số (u₁, u₂), là một điểm trên bản đồ. Chi phí chính là màu của điểm đó.</li>
+<li>Khi điểm tối ưu không có hàng rào (☆) nằm ngoài hộp, điểm tối ưu trong hàng rào (★) sẽ dính vào cạnh hộp. Lúc này ta nói hàng rào "đang làm việc".</li>
+<li>λ lớn thì điểm tối ưu dịch sang phía tiết kiệm lực đạp (giữa bản đồ), nhỏ thì dịch sang phía đến nhanh.</li></ol>
+<p class="lim">Hạn chế của bước này: kế hoạch chỉ được lập một lần. Nếu gió thổi làm xe bị đẩy đi thì kế hoạch ban đầu không còn đúng nữa. → ⑤ Chỉ đi một bước rồi tính lại</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>Trong nhà máy, các quy tắc như "công suất lò không được vượt 80%" chính là hàng rào. Điểm mạnh của MPC là đưa thẳng quy tắc đó vào phép tính.</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>Chỉ đi một bước rồi tính lại — vì sao vẫn chịu được khi có gió</h2></div>
+<p><span class="lvtag p">Trình bày của nhóm MPC</span><span class="lvtag g">Phương pháp: khoảng trượt (receding horizon)</span><span class="lvtag">Đời sống: định tuyến lại trên bản đồ dẫn đường</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Khi đang dẫn đường 30 phút mà đường bị tắc, ứng dụng bản đồ sẽ "tìm lại lộ trình". Nếu cứ giữ kế hoạch ban đầu đến cùng thì sao?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao dùng phương pháp này (chỉ đi một bước rồi tính lại)</h4><ol>
+<li><b>Tình huống</b>: trên ray có gió thổi làm xe bị đẩy đi. Vị trí đích cũng đổi giữa chừng.</li>
+<li><b>Hạn chế của phương pháp trước</b>: ④ lập kế hoạch một lần. Nếu có điều không biết khi lập kế hoạch xảy ra thì vẫn lệch.</li>
+<li><b>Cách giải</b>: Lập kế hoạch N bước nhưng <b>chỉ đạp bước đầu tiên</b>, sau 1 giây đo lại vị trí và lập lại kế hoạch N bước. Khoảng nhìn trước cũng trượt tiến theo, nên gọi là <span class="jt" data-t="이동 구간">cửa sổ trượt</span>.</li></ol>
+<p class="easy"><b>Nói bằng số</b>: tính 10 lần trong 10 giây. Mỗi lần lập kế hoạch 8 bước nhưng thực tế chỉ dùng 10 lực đạp đầu tiên.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Lập 8 kế hoạch mà chỉ dùng 1 thì chẳng phí sao?</p></div>
+<span class="school">Theo toán học phổ thông: số hạng đầu của dãy số, tính lặp lại</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>Kế hoạch 8 bước đạp vừa lập</td></tr>
+<tr><td>Cái thực sự đạp</td><td>chỉ u₀</td></tr>
+<tr><td>Sau 1 giây</td><td>đo vị trí mới và tính lại từ đầu u₀ … u₇</td></tr>
+<tr><td>N</td><td>Số bước nhìn trước (do X2 đặt). Dài hơn thì nhìn xa hơn nhưng tính nhiều hơn</td></tr>
+<tr><td>0.3 × vận tốc²</td><td>Cộng thêm vào chi phí ④: tiết kiệm cả vận tốc (trọng số 0.3). Giúp không bị dao động quanh đích</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b></p><p>Xe đang ở 2.0 m và kế hoạch đạp đầu tiên là +0.6 nên đã đạp. Nhưng gió đẩy −0.3.</p><p>Nếu đúng như kế hoạch ban đầu thì vị trí tiếp theo khoảng 2.6, nhưng đo thực tế được 2.3.</p><p>Tính lại thì ta có kế hoạch mới xuất phát từ 2.3. Nếu cứ giữ kế hoạch cũ, chênh lệch 0.3 sẽ cứ tích tụ.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Phần kế hoạch còn lại không bị bỏ đi mà được dùng để kiểm tra xem bước hiện tại có tốt không nhỉ!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Khi leo núi, bạn vạch đường tới đỉnh nhưng thực tế chỉ bước một bước trước mắt rồi nhìn lại đường. Nếu trượt chân thì vạch lại đường ngay tại chỗ đó.</p><p class="lim">Hạn chế của ví dụ này: con người nhìn trước vài bước một cách đại khái, còn MPC tính chính xác chi phí N bước mỗi giây.</p></div>
+<div><span class="tag nn">Trong kỹ thuật điều khiển</span><p>Đó chính là "Solves a finite-horizon optimization at each time step" trong hình gốc. Vì đưa phép đo mới vào tính toán mỗi lần nên tạo ra phản hồi (feedback), nhờ vậy chịu được nhiễu như gió.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Trình bày của nhóm MPC</span></b><p>Đây là kết quả của nhóm MPC! Đường chấm tím là kế hoạch đang lập. Thấy nó được vẽ lại mỗi giây không?</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm</span></b><p>Kế hoạch đã lập thì đi tới cùng! Tính toán 10 lần là lãng phí.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Chấm điểm</span></b><p>Vậy thì nhấn nút 'Một kế hoạch' rồi thổi gió thật mạnh. Xem nó dừng ở đâu.</p></div></div>
+</div>
+<div class="panel"><h3>Thí nghiệm ⑤ Kết quả nhóm MPC — kế hoạch được lập lại mỗi giây</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="Hoạt ảnh xe trên ray cùng đích, đường chấm tím kế hoạch được vẽ lại mỗi giây"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="Đồ thị theo thời gian của vị trí xe và đích"></canvas><span>Vị trí (tím) · đích (đỏ)</span></div><div class="mfig"><canvas id="cv5u" aria-label="Đồ thị độ lớn lực đạp và dải hàng rào"></canvas><span>Lực đạp u · dải xám = hàng rào</span></div><div class="mfig"><canvas id="cv5c" aria-label="Cột so sánh độ lệch tích lũy của hai phương pháp"></canvas><span>So sánh độ lệch tích lũy</span></div></div>
+<p class="hint">Xe (hộp tím) đi theo đích (cờ đỏ). Mũi tên xanh lá = gió. Đích đổi mỗi 12 giây, ray từ −9 đến +9 m nên chạm đầu ray thì dừng. <b>Giữ một kế hoạch</b> = chỉ lập kế hoạch 12 bước khi đích đổi, còn trong lúc đó không dùng vị trí mới đo được.</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Cách lập kế hoạch"><button class="bt" id="m5r" aria-pressed="true">Tính lại mỗi giây (MPC)</button><button class="bt" id="m5o" aria-pressed="false">Giữ một kế hoạch</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">Số bước nhìn trước N của X2</label><span class="val" id="n5o">8 bước</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">Cường độ gió</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">Hàng rào của X3</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Bật ước lượng gió của X1</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">Dừng</button><button class="bt" id="rs5">Từ đầu</button></div>
+<div class="read">
+<div class="row3"><span>Khoảng lệch hiện tại</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>Khoảng lệch trung bình</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>Số lần vượt hàng rào</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>Bị lệch sang một phía</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① So sánh độ lệch trung bình của hai phương pháp khi gió từ 0.3 trở lên. ② Xem sự khác biệt giữa N = 1 và N = 10 — khi đích đổi, bên nào vượt qua ít hơn? ③ Thu hẹp hàng rào còn ±0.4 và kiểm tra số lần vượt có bằng 0 không. Thêm: khi gió 0.3, bật "ước lượng gió của X1" và xem "bị lệch sang một phía".<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">X2 chưa công bố<span class="team">Nhóm MPC</span></b><p>(lấp lánh… lấp lánh lấp lánh)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Chuyển lời của X2</span></b><p>Đây là ghi chép của X2. Khi N là 1, nó nhận ra muộn việc phải dừng trước đích nên vượt qua rồi quay lại; khi N lớn thì phanh sớm từ trước. Đổi lại, tính toán tăng lên theo N.</p></div></div>
+<div class="aicheck"><h4>Góc phán đoán AI — Có nên chấp nhận đề xuất này không?</h4>
+<p>Đề xuất AI vận hành: "MPC tính mỗi giây nên tốn kém. <b>Nếu lập một kế hoạch tối ưu ngay từ đầu rồi dùng mãi thì tính toán giảm 90%.</b>"</p>
+<div class="opts"><button class="bt" data-a="0">Chấp nhận — vì cùng là kế hoạch tối ưu</button><button class="bt" data-a="1">Kiểm tra — so sánh kết quả khi có gió</button></div>
+<p class="ans" aria-live="polite">Nên kiểm tra. Khi không có gió (nhiễu) thì hai cách gần giống nhau, nhưng ở thí nghiệm ⑤ tăng gió lên thì "một kế hoạch" lệch đúng bằng phần bị đẩy đi. Phải báo cáo cả việc giảm tính toán đổi lấy điều gì.</p></div>
+<div class="explain"><h4>Giải thích — khoảnh khắc tính lại thì phản hồi xuất hiện</h4><ol>
+<li>"Một kế hoạch" chỉ dùng thông tin ở thời điểm đầu. Không có cách nào biết được việc bị gió đẩy đi.</li>
+<li>MPC tính lại từ vị trí mới mỗi giây nên phần bị đẩy đi được phản ánh ngay vào kế hoạch tiếp theo.</li>
+<li>Hàng rào nằm trong mỗi lần tính nên dù tính lại bao nhiêu lần, pedal cũng không vượt giới hạn.</li>
+<li>Tuy nhiên nếu gió thổi <b>liên tục về một phía</b>, xe sẽ dừng lại hơi lệch trước đích (khoảng 0.33 m khi gió 0.3). Vì mô hình của MPC không có gió, nên mỗi lần nó tính "nếu không có gió thì đạp thế này là đủ".</li>
+<li>Giải pháp: Nhóm Kalman X1 ước lượng "chênh lệch giữa vận tốc dự đoán và vận tốc thực" để suy ra gió và đưa vào mô hình MPC. Nhờ vậy độ lệch giảm còn khoảng 0.04 m. Đây là điểm cốt lõi của <span class="jt" data-t="오프셋 없는 MPC">MPC không sai số lệch (offset-free MPC)</span> dùng trong thực tế, nơi ước lượng và điều khiển gặp nhau thêm một lần nữa.</li></ol>
+<p class="lim">Hạn chế của nhóm MPC: nhiễu không có trong mô hình (gió thổi một phía) phải được ước lượng và đưa vào thì sai số còn lại mới mất. Ngoài ra, thí nghiệm này giả định biết chính xác vị trí xe. Thực tế chỉ biết qua radar dao động. → ⑥ Ghép với nhóm Kalman</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>Kết thúc trình bày của nhóm MPC! "Lập kế hoạch dài, chỉ đi một bước, rồi xem lại." Đây chính là cách đã được dùng hàng chục năm trong phòng điều khiển nhà máy.</p></div></div>
+<details class="codebox"><summary>Xem bằng mã Python của nhóm MPC (không biết cũng không sao)</summary>
+<pre><code>for t in range(steps):                 # mỗi giây
+    plan = solve_plan(state, target, N, fence)   # kế hoạch N bước (chi phí nhỏ nhất trong hàng rào)
+    u = plan[0]                         # chỉ lực đạp đầu tiên
+    state = cart_move(state, u) + wind  # di chuyển thật, bị gió đẩy
+    # vòng sau tính lại từ đầu với state mới</code></pre>
+<p class="hint">Trong solve_plan, bài toán là bản đồ chi phí của ④ mở rộng lên N chiều. Trang này giải bằng cách "đi xuống dốc từng chút, nếu ra ngoài hàng rào thì kéo lại đường biên (gradient chiếu)".</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>Ghép — đưa "bây giờ" của nhóm Kalman vào "tiếp theo" của nhóm MPC</h2></div>
+<p><span class="lvtag k">Nhóm Kalman</span><span class="lvtag p">Nhóm MPC</span><span class="lvtag g">Phương pháp: nối nối tiếp bộ ước lượng + bộ điều khiển</span><span class="lvtag">Đời sống: xe tự lái</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Xe tự lái đo vị trí xe phía trước bằng camera và radar, rồi nhìn vị trí đó để quyết định đạp ga. Nếu đưa thẳng con số rung lắc vào tính toán lực đạp thì hành khách sẽ cảm thấy thế nào?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao phải nối hai phần lại</h4><ol>
+<li><b>Tình huống</b>: con ruồi giấm bay lượn trên ray, còn chúng ta chỉ thấy nó qua radar rung. Xe có giới hạn lực đạp.</li>
+<li><b>Hạn chế khi tách riêng</b>: chỉ nhóm Kalman thì xe không chuyển động, chỉ nhóm MPC thì sẽ đuổi theo con số rung không ổn định.</li>
+<li><b>Lời giải</b>: radar → bộ lọc Kalman → vị trí ước lượng x̂ → MPC → lực đạp u → xe. Đây là phần nối trong "How They Work Together" ở phía dưới hình gốc.</li></ol>
+<p class="upg"><b>Nâng cấp của nhóm Kalman</b>: Trước khi hợp nhất, nhóm Kalman đã đổi để ước lượng <b>cả vận tốc</b> cùng với vị trí. Dùng lại năm dòng ở mục ③, nhưng tính bằng <span class="jt" data-t="행렬">ma trận</span> 2×2 thay cho số. Nhờ vậy nhóm MPC nhận được không chỉ "vị trí hiện tại" mà còn "với vận tốc này, vài giây nữa sẽ ở đâu".</p>
+<p class="easy"><b>Nói bằng số</b>: nếu số radar rung ±1.5 m thì đích của MPC cũng nhảy ±1.5 m mỗi giây. Khi đưa ước lượng Kalman vào, đích nhảy ít hơn nhiều nên lực đạp cũng ít rung hơn.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Hai bộ phận làm riêng rồi ghép lại thì thực sự ổn chứ?</p></div>
+<span class="school">Theo toán học phổ thông: hàm hợp — đầu ra của hàm trước là đầu vào của hàm sau</span>
+<table class="parts"><tr><td>z → x̂</td><td>Bộ lọc Kalman: đổi số radar thành vị trí ước lượng</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC: dùng vị trí ước lượng x̂ và vận tốc ước lượng ŝ để tạo "đích sau i giây = x̂ + ŝ × i" rồi đưa thành lực đạp</td></tr>
+<tr><td>u → xe</td><td>Xe di chuyển rồi quay lại từ đầu</td></tr>
+<tr><td>Nguyên lý tách</td><td>Nếu mô hình tuyến tính, nhiễu phân phối chuẩn và không có hàng rào thì làm riêng rồi ghép lại vẫn tối ưu toàn bộ (LQG)</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b></p><p>Radar liên tiếp báo 4.1, 6.9, 5.2 (giá trị thật khoảng 5.4).</p><p>Nếu đưa thẳng vào, đích của MPC nhảy 4.1 → 6.9 → 5.2, tức 2.8 m rồi 1.7 m.</p><p>Đưa ước lượng Kalman vào (ước lượng trước 5.4, K = 0.4 cho đơn giản): 5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49.</p><p>Đích chỉ dịch 0.81 m rồi 0.20 m (radar là 2.8 m rồi 1.7 m). Lực đạp cũng rung ít hơn tương ứng.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Có hàng rào thì không đảm bảo "ghép vào vẫn tối ưu", nhưng thực tế có chạy tốt không thì đo bên dưới là được nhỉ!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Khi cầm cốc trong xe đang xóc, mắt ta lọc bớt rung rồi quyết định "cốc ở đó" (ước lượng), còn tay thì cử động trong tầm với (điều khiển có ràng buộc).</p><p class="lim">Hạn chế của ví dụ này: não người không tách hai việc ra, nhưng kỹ thuật thì tách ra thiết kế rồi ghép lại.</p></div>
+<div><span class="tag nn">Trong kỹ thuật điều khiển</span><p>Cấu trúc bộ ước lượng trạng thái + bộ điều khiển là tiêu chuẩn trong robot, máy bay không người lái và bộ truyền động động cơ. Trong bài toán tuyến tính không có hàng rào, tổ hợp bộ lọc Kalman + LQR tối ưu về lý thuyết (LQG).</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru<span class="team">Nhóm Kalman</span></b><p>Linh kiện của nhóm Kalman đã được nối xong!</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa<span class="team">Nhóm MPC</span></b><p>Linh kiện của nhóm MPC cũng đã nối xong! Giờ thì đuổi theo ruồi giấm thôi!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Mục tiêu kiêm chấm điểm</span></b><p>Được rồi, lần này tôi tự bay nhé. Theo sát đấy.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Đang chuẩn bị hình cảnh · sc_02</span></div><figcaption>Ghép nối — khi Haru (nhóm Kalman) và Moa (nhóm MPC) nối các dây xanh dương và tím, xe đuổi theo bắt đầu chạy trên ray. X2·X3 đứng sau theo dõi, còn AbaBot gõ máy tính.</figcaption></figure>
+<div class="panel"><h3>Thí nghiệm ⑥ Mô phỏng ghép nối — radar nguyên bản và ước lượng Kalman</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="Hoạt ảnh ruồi giấm, điểm radar, ước lượng Kalman và xe đuổi cùng chuyển động trên ray"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="Đồ thị theo thời gian của vị trí ruồi giấm, ước lượng và xe"></canvas><span>Ruồi giấm (đỏ) · ước lượng (xanh dương) · xe (tím)</span></div><div class="mfig"><canvas id="cv6u" aria-label="Đồ thị độ lớn lực đạp"></canvas><span>Lực đạp u (rung)</span></div><div class="mfig"><canvas id="cv6s" aria-label="Thanh điểm số theo thời gian thực"></canvas><span>Bảng điểm (cùng 200 giây, hai cách)</span></div></div>
+<p class="hint">Trên ray: ruồi giấm đỏ · chấm radar xám · vòng xanh dương = ước lượng Kalman · hộp tím = xe. Ở vòng hình bên dưới, bộ phận tín hiệu đang đi qua sẽ sáng lên.</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="Hoạt ảnh tín hiệu lưu thông qua vòng gồm radar, bộ lọc Kalman, MPC và xe"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Đích đưa vào MPC"><button class="bt" id="m6k" aria-pressed="true">Đưa ước lượng Kalman vào</button><button class="bt" id="m6z" aria-pressed="false">Đưa radar nguyên bản vào</button></div>
+<div><div class="glabel"><label for="s6">Độ nhiễu radar (độ lệch chuẩn)</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">Vận tốc ruồi giấm</label><span class="val" id="v6o">Vừa</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">Dừng</button><button class="bt" id="rs6">Từ đầu</button></div>
+<div class="read">
+<div class="row3"><span>Sai số ước lượng (so với thật)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>Khoảng cách xe–ruồi giấm</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>Độ rung lực đạp</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>Thời gian chạm hàng rào</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① So sánh độ rung lực đạp của hai cách. ② Tăng nhiễu lên 3 m và xem khoảng cách phía Kalman có vẫn ngắn hơn không. ③ Làm ruồi giấm nhanh hơn — khoảng cách bên nào tăng?<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru</b><p>Dựa trên các số liệu hiện tại: độ rung bàn đạp khi đưa ước lượng Kalman vào là <b id="say6a">-</b>, khi đưa thẳng số radar là <b id="say6b">-</b>. Cùng 200 giây, cùng ruồi giấm, cùng số radar.</p></div></div>
+<div class="explain"><h4>Giải thích — lọc độ rung rồi chuyển tiếp thì bàn đạp êm hơn</h4><ol>
+<li>Nếu đưa thẳng số radar, MPC phải bám theo mục tiêu giật cục nên bàn đạp liên tục đổi chiều.</li>
+<li>Ước lượng Kalman lọc các số giật trước khi chuyển tiếp, nên mục tiêu mượt và độ rung bàn đạp giảm.</li>
+<li>Đổi lại, đội Kalman đã ghi "ruồi giấm không đổi hướng quá đột ngột" (Q nhỏ). Khi ruồi tăng tốc, giả định này sai và ước lượng bị trễ. Lúc đó phải tăng Q và hiệu chỉnh lại (kiểm tra ③ trong chấm điểm).</li></ol>
+<p class="lim">Giới hạn của việc ghép: Q và R được đặt trước, nên khi ruồi thay đổi phải hiệu chỉnh lại. Ngoài ra khi có hàng rào, không có gì bảo đảm "tối ưu riêng từng phần = tối ưu khi ghép". Phải mô phỏng để kiểm tra hệ có chạy tốt không.</p></div>
+<details class="codebox"><summary>Nâng cấp của đội Kalman bằng số — hai đại lượng: vị trí và vận tốc (không cần hiểu vẫn được)</summary>
+<p>Ước lượng hiện tại: vị trí 3 m, vận tốc 1 m/giây. Dự đoán sau 1 giây: vị trí = 3 + 1 = <b>4</b>, vận tốc = <b>1</b> (giữ nguyên).</p>
+<p>Radar chỉ 4.6, nghĩa là vượt dự đoán 0.6.</p>
+<p>Nếu tỉ lệ tính được là vị trí 0.5, vận tốc 0.2: vị trí = 4 + 0.5 × 0.6 = <b>4.3</b>, vận tốc = 1 + 0.2 × 0.6 = <b>1.12</b>.</p>
+<p>Vì radar vượt trước, nên hệ suy ra "ruồi nhanh hơn dự kiến" và tăng nhẹ cả vận tốc. Đây là cùng thứ tự với năm dòng ở ③, chỉ khác là thay vì một số, ta xử lý cùng lúc vị trí và vận tốc bằng ma trận 2×2 (A = [[1, 1], [0, 1]]). Tỉ lệ 0.5 và 0.2 chỉ là giá trị ví dụ để giải thích.</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Công bố chấm điểm — điểm số của AbaBot, điểm kiểm tra của ruồi giấm</h2>
+<p class="muted">Mọi con số là kết quả mô phỏng 200 giây với cùng hạt giống ngẫu nhiên (không tính 10 giây đầu). Tiêu chí chấm là đúng như đã công bố trước ở <a href="#task">nhiệm vụ và bảng chấm</a> bên trên.</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">AbaBot · Điểm số</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>Tiến sĩ dẫn chương trình</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">Ruồi giấm · Điểm kiểm tra</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">Đoán trước (chỉ ghi lại, không lưu): Có mấy mục trong bộ kiểm tra của ruồi giấm sẽ đạt ngay từ đầu?</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">Cả 3</button><button class="bt gs" data-g="2" aria-pressed="false">2 mục</button><button class="bt gs" data-g="1" aria-pressed="false">1 mục trở xuống</button><button class="bt primary" id="reveal">Xem kết quả chấm điểm</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>Đội Kalman</h4><canvas id="cvS1" aria-label="Thanh điểm đội Kalman"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>Đội MPC</h4><canvas id="cvS2" aria-label="Thanh điểm đội MPC"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="Biểu đồ mạng nhện đánh giá năm mục của hai đội"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru<span class="team">Công bố số liệu</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Điểm kiểm tra</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">AbaBot<span class="team">Điểm số</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">Ảnh cảnh đang chuẩn bị · sc_03</span></div><figcaption>Sau khi chấm — AbaBot đếm những ngôi sao hiện trên bàn tính, nhà nghiên cứu ruồi giấm soi danh sách kiểm tra bằng kính lúp, Moa vỗ tay, còn Sia thì đã ngủ gật. Tiến sĩ đứng phía sau mỉm cười theo dõi.</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Tổng kết — sáu bước trong một bảng</h2>
+<div class="tw"><table class="tb"><thead><tr><th>Bước</th><th>Đội</th><th>Năng lực mới</th><th>Công thức · con số chính</th><th>Giới hạn (lý do cần bước tiếp theo)</th></tr></thead><tbody>
+<tr><td>① Radar dao động</td><td>Kalman</td><td>Thấy nhiễu và biết trung bình chậm</td><td>z = x + v, trung bình 5.03 (thật là 5)</td><td>Không dùng mức độ tin cậy</td></tr>
+<tr><td>② Trộn hai con số</td><td>Kalman</td><td>Chọn trọng số theo phương sai rồi trộn</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>Lấy dự đoán ở đâu?</td></tr>
+<tr><td>③ Bộ lọc Kalman</td><td>Kalman</td><td>Lặp dự đoán–cập nhật, tính luôn độ tự tin P</td><td>K: 0.50 → 0.43 → 0.40 → khoảng 0.39</td><td>Xe không di chuyển</td></tr>
+<tr><td>④ Tính trước vài nước</td><td>MPC</td><td>MPC</td><td>(1, 0.67) chi phí 4.83</td><td>Gió làm kế hoạch lệch</td></tr>
+<tr><td>Gió làm kế hoạch lệch</td><td>MPC</td><td>⑤ Tính lại</td><td>Chỉ giữ nước đầu, tính lại mỗi giây = hồi tiếp</td><td>Kế hoạch N bước, chỉ dùng bàn đạp đầu</td></tr>
+<tr><td>⑥ Ghép</td><td>Cả hai</td><td>Giả định biết chính xác vị trí</td><td id="sumKpi">-</td><td>Ước lượng → điều khiển một vòng</td></tr>
+</tbody></table></div>
+<h3>Không có đảm bảo tối ưu khi có hàng rào</h3>
+<div class="tw"><table class="tb"><thead><tr><th>Đọc lại hình gốc — phần đúng và phần cần bổ sung</th><th>Biểu thức gốc</th><th>Trên trang này</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>Đúng. Bộ lọc Kalman trên trang này cũng không dùng hàng rào</td><td>Cặp công bằng của MPC là MHE (ước lượng cửa sổ trượt). Nếu cần ràng buộc trong ước lượng, dùng MHE</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>Tính chất đã kiểm chứng ở ③</td><td>Ngay cả khi nhiễu không chuẩn, trong các bộ ước lượng tuyến tính, phương sai của Kalman là nhỏ nhất</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>Đã kiểm chứng ở ⑥</td><td>"Ghép vẫn tối ưu" (nguyên lý tách) chỉ được bảo đảm khi không có hàng rào (LQG)</td></tr>
+</tbody></table></div>
+<h3>Ghép cặp — bảng tổng kết của Tiến sĩ</h3>
+<div class="pairs4">
+<div><b>Ước lượng · không ràng buộc</b>Bộ lọc Kalman (KF)</div><div class="eq">↔ cấu trúc công thức giống như gương</div><div><b>Điều khiển · không ràng buộc</b>LQR</div>
+<div><b>Ước lượng · có ràng buộc</b>MHE (ước lượng cửa sổ trượt)</div><div class="eq">↔ đều là tối ưu theo khoảng</div><div><b>Điều khiển · có ràng buộc</b>MPC</div>
+</div>
+<h3>Thẻ đối chiếu thuật ngữ</h3>
+<div class="cards">
+<div><b>Ước lượng trạng thái</b><br>Đoán giá trị thật bị giấu bằng phép đo rung</div>
+<div><b>Hệ số Kalman K</b><br>Tỉ lệ dịch về phía radar = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>Mức độ mô hình sai · mức độ phép đo rung (đều là phương sai)</div>
+<div><b>Điều khiển dự đoán mô hình</b><br>Tính trước N bước, chọn kế hoạch chi phí nhỏ nhất trong hàng rào và chỉ giữ nước đầu</div>
+<div><b>Ràng buộc (hàng rào)</b><br>Giới hạn không được vượt như bàn đạp, tốc độ, nhiệt độ</div>
+<div><b>Nguyên lý tách</b><br>Với tuyến tính, nhiễu chuẩn, không ràng buộc: thiết kế ước lượng và điều khiển riêng rồi ghép lại vẫn tối ưu</div>
+</div>
+<div class="bridge gen"><h4>Nói theo AI — học tăng cường khác gì</h4><p>Học tăng cường học quy tắc "trạng thái → hành động" bằng thử và sai, không cần mô hình. MPC tính toán lại mỗi lần từ mô hình. Mô hình tốt thì MPC nhanh và an toàn; khó xây mô hình thì học tăng cường có lợi. Gần đây cũng có nghiên cứu đưa mô hình đã học vào MPC.</p><p class="lim">Ở đây chỉ nói đơn giản: thực tế có nhiều phương pháp trộn cả hai.</p></div>
+<div class="bridge field"><h4>Khi đưa vào thực tế</h4><p>① Lò nung xi măng: ước lượng nhiệt độ bên trong lò không đo trực tiếp bằng soft sensor và bộ lọc Kalman, rồi điều chỉnh bằng MPC trong giới hạn nhiên liệu và gió. ② Máy bay không người lái: lọc IMU rung bằng bộ lọc Kalman, rồi giữ tư thế trong giới hạn của động cơ. ③ Dự báo bão: dùng bộ lọc Kalman tập hợp (ensemble) trong đồng hóa dữ liệu để trộn quan trắc vào tính toán.</p><p class="lim">Giới hạn của liên hệ này: hệ thực tế có hàng chục đến hàng trăm trạng thái và phi tuyến, nên dùng EKF, UKF hoặc MPC phi tuyến.</p></div>
+<details class="codebox teach" id="teach"><summary>Ghi chú cho giảng viên — khi dùng để dạy (mở rộng)</summary>
+<h4>Cấu trúc 2 tiết (50 phút × 2)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>Tiết</th><th>Phạm vi</th><th>Phân bổ thời gian</th><th>Câu hỏi gợi ý chính</th></tr></thead><tbody>
+<tr><td>Tiết 1</td><td>Dành cho người mới · bài tập · ①–③ (đội Kalman)</td><td>Mở đầu 5 phút, ① 10 phút, ② 15 phút, ③ 15 phút, trắc nghiệm 5 phút</td><td>"Lấy trung bình nhiều thì tại sao chậm?" "Khi nào không nên tin radar 100%?"</td></tr>
+<tr><td>Tiết 2</td><td>④–⑥ (đội MPC) · chấm điểm · tổng kết</td><td>④ 12 phút, ⑤ 12 phút, ⑥ 12 phút, chấm và tổng kết 10 phút, trắc nghiệm 4 phút</td><td>"Không có hàng rào thì có đáp án rẻ hơn, sao không chọn?" "Nếu gió chỉ thổi một phía thì sao?"</td></tr>
+</tbody></table></div>
+<h4>Các thao tác cho đáp án trong nhiệm vụ (dùng khi trình diễn)</h4>
+<ul>
+<li>① Nhiễu 1.0 m với 3 số trung bình → sai số nhỏ nhất. Bật rẽ gấp + 15 cái → trễ khoảng 3.5 m.</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30, R 2.25 → sai số 66%, 91% trong dải. Q 0 → 92% ngoài dải. "Theo điều kiện tính tay" → K 0.50, 0.43, 0.40.</li>
+<li>④ Nút "tối ưu trong hàng rào" → (1, 0.67), 4.83. λ 0 → không hàng rào (3, −3). Hàng rào ±0.5 → ★ nằm trên biên.</li>
+<li>⑤ Gió 0.3 → tính lại 1.34 m so với kế hoạch một lần 5.45 m. N 1 → vượt 3 m, N 10 → 0.7 m. Bật ước lượng gió → lệch 0.33 → 0.04 m.</li>
+<li>⑥ "Radar như cũ" → rung 1.00 so với Kalman 0.41, thời gian chạm hàng rào 43% so với 1%. Ruồi nhanh → Kalman xa hơn (do Q nhỏ).</li>
+</ul>
+<p class="hint">Các con số là giá trị mô phỏng với hạt giống cố định nên lần nào cũng giống nhau. Với học sinh, hãy hỏi "vì sao lại như vậy" trước khi đưa con số, và dùng ba chỗ phán đoán AI làm điểm khởi đầu thảo luận.</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>Phần trước</span><b>Đại chiến truy đuổi ①·②</b>Đạo hàm hiệp biến · drone truy đuổi và khóa Gimbal →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>Xem thêm</span><b>Thống kê Bayes</b>Trộn ở ② = tiên nghiệm × bằng chứng → hậu nghiệm →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>Xem thêm</span><b>Điểm tối ưu trong hàng rào</b>Cùng hình với hàng rào ở ④ →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>Xem thêm</span><b>Bộ ba chuỗi thời gian</b>Trạng thái ẩn (HMM) và bộ lọc Kalman →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>Thực tế</span><b>Tối ưu quy trình xi măng bằng AI</b>Lò nung · soft sensor →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>Thực tế</span><b>Vì sao khó dự báo đường đi của bão</b>Đồng hóa dữ liệu và AI khí tượng →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Kết thúc</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>Ba câu của hôm nay: ① Bộ lọc Kalman trộn tính toán và phép đo đến mức đáng tin để đoán "bây giờ". ② MPC tính trước vài nước trong hàng rào và chỉ đi nước đầu. ③ Ghép hai thứ lại thì có thể bám theo mượt mà dù mắt nhìn rung.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">AbaBot</b><p>Con số đã giảm nên sao ta trao đúng sao. Lần sau thử hệ hai trạng thái để đầu tư lớn hơn nhé!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm</b><p>Chỉ cần nhớ: nếu mô hình sai thì dải cũng nói dối. Ván sau nghi ngờ vẫn do tôi đảm nhiệm.</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Sia</b><p>Tổng kết bảng… xong rồi… (cúi chào)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Moa</b><p>Mọi người vất vả rồi! Uống trà nhé? Cả X2, X3 nữa!</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru</b><p>Các con số hôm nay đều đúng như màn hình tính. Hãy thử trắc nghiệm để kiểm tra lại nhé.</p></div></div>
+</div>
+</div></section>

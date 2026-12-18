@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "ja", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>いくつか先まで計算 — 柵の中で一番安い計画</h2></div>
+<p><span class="lvtag p">MPCチーム</span><span class="lvtag g">方法：有限区間の最適化 + 制約</span><span class="lvtag">日常：信号の前でペダル調整</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">バスの運転手は停留所3 m手前で、どう踏むかを頭の中で先に描きます。急に踏んで急に止まれば乗客が転びますし、そっと踏みすぎれば遅れます。一番よい踏み方はどう選べばいいでしょう？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜこの方法(いくつか先まで計算)を使うのか</h4><ol>
+<li><b>問題の状況</b>: 台車はペダル（加速）uだけで動きます。ペダルは −1 から +1 までしか踏めません。この限界が<span class="jt" data-t="제약">制約</span>、このページの囲いです。</li>
+<li><b>前の方法の限界</b>：カルマンチームは「今どこか」しか教えてくれません。台車をどう動かすかは決めていません。</li>
+<li><b>解決策</b>：台車の動きのルール(モデル)でいくつか先までの結果を計算し、「ずれた距離² + ペダルの大きさ² × 重み」が最も小さくなる計画を柵の中から選びます。</li></ol>
+<p class="easy"><b>数字で言うと</b>：0 mから3 mの地点まで二回踏むとき、(1, 1)は費用5.0、(1, 0.67)は4.83。安いほうを選びます。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … モア、これ読めるの？</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">モア</b> 私も最初は読めませんでした。記号を一つずつメモしておいたんです！</p></div>
+<span class="school">学校の数学で見ると：二次関数の最小値、不等式の領域</span>
+<table class="parts"><tr><td>速度・位置のルール</td><td>新しい速度 = 速度 + u、新しい位置 = 位置 + 新しい速度 (1秒ごと)</td></tr>
+<tr><td>r</td><td>目標位置 (ここでは3 m)</td></tr>
+<tr><td>(x − r)²</td><td>目標からずれた距離の二乗 — 毎秒足す</td></tr>
+<tr><td>λ u²</td><td>ペダルを強く踏んだ値。λ(ラムダ)はX2が決める重み = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>柵 — X3が守るペダルの限界</td></tr>
+<tr><td>min</td><td>「最も小さくする計画を選ぶ」という意味</td></tr></table>
+<div class="calc"><p><b>数字で一度やってみる</b>（0 m、止まった状態で二回踏む、目標3 m、λ = 0.5）</p>
+<p>計画 (1, 1)：1秒後の位置1、2秒後の位置3 → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>計画 (1, 0)：位置1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>計画 (1, 0.67)：位置1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← 柵の中で最も安い計画</p>
+<p>柵がなければ (1.76, −0.35) が3.18でより安いです。強く踏んでから少しブレーキ。でも1.76は柵の外です。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 柵がなければもっと安い答えがあるけど、選べるのは柵の中だけなんですね！</p></div>
+<p class="namebox">このように「数手先までモデルで計算し、囲いの中で最も安い計画を選ぶこと」が<b><span class="jt" data-t="모델 예측 제어">モデル予測制御（MPC）</span></b>の中核となる計算です。</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>信号の30 m手前で赤信号が見えたら、運転者は「今ブレーキを少し、2秒後にもう少し」という計画を描きます。急ブレーキ(大きなペダル)は避け、停止線は越えません。</p><p class="lim">この例の限界：運転者は感覚で描きますが、MPCは費用を数字で書き、最も小さいものを計算で選びます。</p></div>
+<div><span class="tag nn">最適化では</span><p>図の原本の式そのままです。コストが二次式で囲いが直線なら、<span class="jt" data-t="이차 계획법">二次計画法（QP）</span>というよく解ける問題になります。ラグランジュ乗数のページにある「囲いの中の最適点」と同じ図です。</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">MPCチーム リーダー</span></b><p>二回踏む計画をすべて広げて地図にしました。色が濃いほど費用が小さいです。地図の上を押して計画を選んでみてください！</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>地図で一番濃いところをタップすれば終わりだよ！柵は越えても得なら大丈夫だ。</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公開X3<span class="team">MPCチーム・柵</span></b><p>(ポン！ポン！)</p></div></div>
+</div>
+<div class="panel"><h3>実験④ 二回踏む費用の地図 — 柵の中の最適点を探す</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="一回目と二回目のペダルによる費用の色の地図と柵の箱"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="選んだ計画どおりに動いた台車の位置のグラフ"></canvas><span>選んだ計画どおりに動くと(位置)</span></div><div class="mfig"><canvas id="cv4b" aria-label="選んだ計画の費用を三つに分けた積み上げ棒"></canvas><span>費用の内訳 (1秒のずれ · 2秒のずれ · ペダル)</span></div></div>
+<p class="hint">横 = 一回目のペダルu₁、縦 = 二回目のペダルu₂。太い箱 = 柵(−1〜+1)。★ = 柵の中の最適、☆ = 柵がないときの最適。地図を押すかつまみで選びます。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">一回目のペダルu₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">二回目のペダルu₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2の重みλ (ペダルを節約する度合い)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3の柵 (ペダルの限界)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">柵の中の最適で</button><button class="bt" id="free4">柵がないときの最適で</button></div>
+<div class="read">
+<div class="row3"><span>自分の計画の費用</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>柵の中の最適</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>柵を守る</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">はい</span></div>
+</div>
+<div class="mission"><strong>ミッション</strong> ① 柵を守りながら費用4.85より下の計画を見つけてください。 ② λを0にすると — 最適な計画はどう変わりますか？ ③ 柵を±0.5に狭めて、最適点が箱の縁にくっつくかを見てください。<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">X3の言葉の書き写し</span></b><p>X3が「ポン！」と言ったのは、主席の計画が柵の外にあったからです。柵の外の計画は台車が実際にはできないので選べないそうです。記録完了！</p></div></div>
+<div class="explain"><h4>まとめ — 計画は地図の上の一点、柵は選べる土地</h4><ol>
+<li>二回踏む計画は(u₁, u₂)という二つの数字で、地図の上の一点です。費用はその点の色です。</li>
+<li>柵のない最適(☆)が箱の外にあると、柵の中の最適(★)は箱の縁に乗ります。このとき柵が「仕事をしている」と言います。</li>
+<li>λが大きいとペダルを節約する方(地図の真ん中)へ、小さいと早く着く方へ最適点が動きます。</li></ol>
+<p class="lim">この段階の限界：計画を一度立てただけです。風で台車が押されると、最初の計画はもう合いません。→ ⑤ 一手だけ打って、また計算する</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>工場の「バーナーの出力は80%を超えてはいけない」のような決まりがまさに柵です。MPCはその決まりを計算の中に直接入れるところが強みです。</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>一手だけ打って、また計算する — 風が吹いても耐えられる理由</h2></div>
+<p><span class="lvtag p">MPCチーム発表</span><span class="lvtag g">方法：移動区間(receding horizon)</span><span class="lvtag">日常：ナビの経路の再探索</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">ナビが30分の経路を案内していて、道が混むと「経路を再検索します」と言いますよね。最初の計画を最後まで押し通したらどうなるでしょう？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜこの方法(一手だけ打って、また計算)を使うのか</h4><ol>
+<li><b>問題の状況</b>：レール上で風が吹き、台車が押し流されます。目標位置も途中で変わります。</li>
+<li><b>前の方法の限界</b>：④は計画を一度立てました。計画を立てたときには知らなかったことが起きると、そのままずれてしまいます。</li>
+<li><b>解法</b>: N歩の計画を立てますが、<b>最初のペダルだけ</b>踏み、1秒後に新しく測った位置から再びN歩の計画を立てます。見通す区間も一緒に前へ動いていくので<span class="jt" data-t="이동 구간">移動区間</span>と呼びます。</li></ol>
+<p class="easy"><b>数字で言うと</b>：10秒間に計算を10回行います。毎回8歩の計画を立てますが、実際に使うのは最初のペダル10個だけです。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 計画を8個も立てて1個しか使わないなんてもったいなくないですか？</p></div>
+<span class="school">学校の数学で見ると：数列の初項、繰り返し計算</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>今立てた8歩のペダル計画</td></tr>
+<tr><td>実際に踏むもの</td><td>u₀ ひとつ</td></tr>
+<tr><td>1秒後</td><td>新しい位置を測り、u₀ … u₇を最初からまた計算</td></tr>
+<tr><td>N</td><td>見通す歩数 (X2が決める)。長いほど遠くまで見るが計算が増える</td></tr>
+<tr><td>0.3 × 速度²</td><td>④の費用にもう一つ追加：速度も少し節約する(重み0.3)。目標でふらつかないようにします</td></tr></table>
+<div class="calc"><p><b>数字で一度やってみる</b></p><p>台車が2.0 mにあり、計画の最初のペダルは+0.6で踏みました。ところが風が−0.3押しました。</p><p>最初の計画どおりなら次の位置は2.6あたりと期待しますが、実際の測定は2.3です。</p><p>また計算すると、2.3から出発する新しい計画が出ます。最初の計画に固執すると、0.3のずれがどんどん積もります。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 残りの計画は捨てるんじゃなくて、「今の一手がよいか確かめるため」に使われるんですね！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>登山では頂上までの道を描いておきますが、実際には目の前の一歩だけ踏み出して、また道を見ます。滑ったら、その場でまた描き直します。</p><p class="lim">この例の限界：人は何歩か先をざっと見ますが、MPCは毎秒N歩分の費用を正確に計算します。</p></div>
+<div><span class="tag nn">制御工学では</span><p>図の原文の「Solves a finite-horizon optimization at each time step」がこれです。新しい測定を毎回計算に入れ直すのでフィードバック(帰還)が生まれ、だから風のような邪魔にも耐えられます。</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">MPCチーム発表</span></b><p>MPCチームの成果です！紫の点線が今立てた計画です。毎秒新しく描かれるのが見えますよね？</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>計画は一度立てたら最後まで行く！計算を10回もするのは無駄だよ。</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>じゃあ「一度だけ計画」ボタンを押して風を強くしてみて。どこで止まるか見てみよう。</p></div></div>
+</div>
+<div class="panel"><h3>実験⑤ MPCチームの成果 — 毎秒立て直す計画</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="レール上の台車と目標、紫の点線の計画が毎秒描き直されるアニメーション"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="台車の位置と目標の時間グラフ"></canvas><span>位置 (紫) · 目標 (赤)</span></div><div class="mfig"><canvas id="cv5u" aria-label="ペダルの大きさと柵の帯のグラフ"></canvas><span>ペダル u · 灰色の帯 = 柵</span></div><div class="mfig"><canvas id="cv5c" aria-label="二つの方式の累積のずれの棒グラフ"></canvas><span>累積のずれの比較</span></div></div>
+<p class="hint">台車(紫の箱)が目標(赤い旗)を追いかけます。緑の矢印 = 風。目標は12秒ごとに変わり、レールは−9〜+9 mなので端に着くと止まります。<b>一度だけ計画(固執)</b> = 目標が変わる瞬間だけ12歩の計画を立て、その間は測り直した位置を使わない方式です。</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="計画の方式"><button class="bt" id="m5r" aria-pressed="true">毎秒計算し直す (MPC)</button><button class="bt" id="m5o" aria-pressed="false">一度立てた計画に固執</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2の見通し N</label><span class="val" id="n5o">8歩</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">風の強さ</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3の柵</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1の風の推定をオン</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">停止</button><button class="bt" id="rs5">最初から</button></div>
+<div class="read">
+<div class="row3"><span>今のずれの距離</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>平均のずれの距離</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>柵を越えた回数</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>一方に寄ってしまう</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>ミッション</strong> ① 風0.3以上で二つの方式の平均のずれを比べてください。 ② N = 1とN = 10の違いを見てください — 目標が変わるとき、どちらがオーバーシュートが少ないですか？ ③ 柵を±0.4に狭めても越えた回数が0か確認してください。おまけ：風0.3で「X1の風の推定」をオンにし、「一方に寄ってしまう」を見てください。<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公開X2<span class="team">MPCチーム</span></b><p>(キラッ… キラキラ)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">X2の言葉の書き写し</span></b><p>X2の記録です。Nが1だと、目標の手前で止まることに遅れて気づき、行き過ぎてから戻ってくるそうです。Nが大きいと、事前にブレーキを踏むそうです。その代わり、計算はNに応じて増えるそうです。</p></div></div>
+<div class="aicheck"><h4>AI判断コーナー — この提案を受け入れていいのか？</h4>
+<p>運用AIの提案：「MPCは毎秒計算するので高くつきます。<b>最初に一度だけ最適な計画を立ててそのまま使えば、計算が90%減ります。</b>」</p>
+<div class="opts"><button class="bt" data-a="0">受け入れる — 同じ最適な計画だから</button><button class="bt" data-a="1">確認する — 風が吹くときの結果を比べる</button></div>
+<p class="ans" aria-live="polite">確認するほうが正しいです。風(邪魔)がなければ二つの方式は似ていますが、実験⑤で風を強くすると「一度だけ計画」は押し流された分がそのままずれます。計算が減る代わりに何を失うのか、一緒に報告すべきです。</p></div>
+<div class="explain"><h4>まとめ — 計算し直した瞬間にフィードバックが生まれる</h4><ol>
+<li>「一度だけ計画」は最初の瞬間の情報しか使いません。風で押し流されたことを知るすべがありません。</li>
+<li>MPCは毎秒新しい位置から計算し直すので、押し流された分を次の計画にすぐ反映します。</li>
+<li>柵は毎回の計算の中に入っているので、何度計算し直してもペダルが限界を超えません。</li>
+<li>ただし風が<b>一方向に吹き続ける</b>と、目標の手前で少し寄った状態で止まります(風0.3で約0.33 m)。MPCのモデルに風がないので、毎回「風がないならこのペダルでよい」と計算してしまうからです。</li>
+<li>解決: カルマンチームのX1が「予測した速度と実際の速度の差」から風を推定し、MPCのモデルに入れてあげます。すると偏りが約0.04 mに減ります。現場で使われる<span class="jt" data-t="오프셋 없는 MPC">オフセットなしMPC</span>の核心で、推定と制御がもう一度出会う場所です。</li></ol>
+<p class="lim">MPCチームの限界：モデルにない邪魔(一方向の風)は推定して入れてあげないと、残りの誤差は消えません。また今回の実験では台車の位置を正確に知っていると仮定しました。実際には揺れるレーダーでしか分かりません。→ ⑥ カルマンチームと合体</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>MPCチームの発表は終わり！「長く計画し、一歩だけ打ち、また見直す」。プラントの制御室で何十年も使われてきた方式がまさにこれです。</p></div></div>
+<details class="codebox"><summary>MPCチームのPythonコードで見ると（知らなくても大丈夫です）</summary>
+<pre><code>for t in range(steps):                 # 毎秒ごとに
+    plan = solve_plan(state, target, N, fence)   # N歩の計画 (柵の中で最小の費用)
+    u = plan[0]                         # 最初のペダルだけ
+    state = cart_move(state, u) + wind  # 実際に動き、風に押される
+    # 次の周回で新しいstateから最初から計算し直す</code></pre>
+<p class="hint">solve_plan の中では、④の費用の地図をN次元に広げた問題を解きます。このページは「下り坂をすこしずつ進み、柵の外に出たら縁に押し戻す(射影勾配法)」で解いています。</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>合体 — カルマンチームの「今」をMPCチームの「次」に入れる</h2></div>
+<p><span class="lvtag k">カルマンチーム</span><span class="lvtag p">MPCチーム</span><span class="lvtag g">方法：推定器 + 制御器の直列接続</span><span class="lvtag">日常：自動運転車</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">自動運転車はカメラやレーダーで前の車の位置を測り、その位置を見てアクセルを決めます。揺れる数字をそのままペダルの計算に入れたら、乗客はどう感じるでしょう？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜ二つをつなぐのか</h4><ol>
+<li><b>問題の状況</b>：初バエはレールの上を行ったり来たり飛び、私たちは揺れるレーダーでしか見えません。台車にはペダルの限界があります。</li>
+<li><b>別々のときの限界</b>：カルマンチームだけでは台車が動かず、MPCチームだけでは揺れる目標をそのまま追いかけてしまいます。</li>
+<li><b>解決策</b>：レーダー → カルマンフィルター → 推定位置 x̂ → MPC → ペダル u → 台車。図の原文の下の「How They Work Together」のつながりです。</li></ol>
+<p class="upg"><b>カルマンチームのアップグレード</b>: 合体を前に、カルマンチームは位置と一緒に<b>速度も</b>推定するよう変えました。③の五つの式をそのまま使いますが、数の代わりに 2×2 <span class="jt" data-t="행렬">行列</span>で計算します。だからMPCチームは「今の位置」だけでなく「この速度なら数秒後にどこか」まで受け取ります。</p>
+<p class="easy"><b>数字で言うと</b>：レーダーの数字が±1.5 m揺れると、MPCの目標も毎秒±1.5 m跳ねます。カルマン推定を入れると目標の跳ねがずっと減り、ペダルの揺れも減ります。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 別々に作った二つの部品をくっつけても本当に大丈夫なんですか？</p></div>
+<span class="school">学校の数学で見ると：合成関数 — 前の関数の出力が後ろの関数の入力</span>
+<table class="parts"><tr><td>z → x̂</td><td>カルマンフィルター：レーダーの数字を推定位置に</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC：推定位置x̂と推定速度ŝから「i秒後の目標 = x̂ + ŝ × i」を作り、ペダルに</td></tr>
+<tr><td>u → 台車</td><td>台車が動き、また最初へ</td></tr>
+<tr><td>分離原理</td><td>線形モデル・正規分布の雑音・柵がなければ、別々に最適に作ってつないでも全体が最適 (LQG)</td></tr></table>
+<div class="calc"><p><b>数字で一度やってみる</b></p><p>レーダーが続けて4.1, 6.9, 5.2を示しました(真値は約5.4あたり)。</p><p>そのまま入れるとMPCの目標は4.1 → 6.9 → 5.2と、2.8 m、1.7 mずつ跳ねます。</p><p>カルマン推定(前の推定5.4、K = 0.4と単純化)を入れると：5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49。</p><p>目標は0.81 m、0.20 mずつしか動きません(レーダーは2.8 m、1.7 m)。ペダルもその分だけ揺れません。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 柵があると「くっつけても最適」の保証はないけど、実際にうまく動くか下で測ればいいんですね！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>揺れる車の中で手でコップをつかむとき、私たちの目は揺れをこして「コップはあそこ」と決め(推定)、手は腕の長さの中で動きます(制約の中の制御)。</p><p class="lim">この例の限界：人の脳は二つを分けませんが、工学では分けて設計してからつなぎます。</p></div>
+<div><span class="tag nn">制御工学では</span><p>推定器 + 制御器の構造は、ロボット・ドローン・モータードライブで標準です。柵のない線形問題では、カルマンフィルター + LQRの組み合わせが理論上の最適(LQG)です。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">助手ハル<span class="team">カルマンチーム</span></b><p>カルマンチームの部品、接続完了！</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">MPCチーム</span></b><p>MPCチームの部品も接続完了！さあ初バエを追いかけよう！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">初バエ研究員<span class="team">標的兼採点</span></b><p>よし、今度は私が直接飛んであげる。ついてきてみて。</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">場面の絵を準備中 · sc_02</span></div><figcaption>合体 — ハル(カルマンチーム)とモア(MPCチーム)が青と紫のケーブルをつなぐと、追跡台車がレールの上を走り出します。X2・X3は後ろで見守り、主席はそろばんをはじきます。</figcaption></figure>
+<div class="panel"><h3>実験⑥ 合体シミュレーター — レーダーそのまま vs カルマン推定</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="レール上の初バエ、レーダーの点、カルマン推定、追跡台車がいっしょに動くアニメーション"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="初バエ、推定、台車の位置の時間グラフ"></canvas><span>初バエ (赤) · 推定 (青) · 台車 (紫)</span></div><div class="mfig"><canvas id="cv6u" aria-label="ペダルの大きさのグラフ"></canvas><span>ペダル u (揺れ)</span></div><div class="mfig"><canvas id="cv6s" aria-label="リアルタイムの採点バー"></canvas><span>採点ボード (同じ200秒の二つの方式)</span></div></div>
+<p class="hint">上のレール: 赤い初バエ · 灰色のレーダーの点 · 青い輪 = カルマン推定 · 紫の箱 = 台車。下の輪の図で、今信号が通っている部品が光ります。</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="レーダー、カルマンフィルター、MPC、台車へと信号が巡る輪のアニメーション"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="MPCに入れる目標"><button class="bt" id="m6k" aria-pressed="true">カルマン推定を入れる</button><button class="bt" id="m6z" aria-pressed="false">レーダーそのまま入れる</button></div>
+<div><div class="glabel"><label for="s6">レーダーの雑音(標準偏差)</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">初バエの速度</label><span class="val" id="v6o">ふつう</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">停止</button><button class="bt" id="rs6">最初から</button></div>
+<div class="read">
+<div class="row3"><span>推定の誤差 (真値と)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>台車–ショウジョウバエの距離</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>ペダルの揺れ</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>柵に触れた時間</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>ミッション</strong> ① 二つの方式のペダルの揺れを比べてください。 ② 雑音を3 mに増やしても、カルマン側の距離が短いか確認してください。 ③ 初バエを速くすると — どちらの距離が広がりますか？<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手ハル</b><p>現在の画面の数字をそのまま読みます。カルマン推定を入れた側のペダルの揺れは<b id="say6a">-</b>、レーダーをそのまま入れた側は<b id="say6b">-</b>です。同じ200秒、同じショウジョウバエ、同じレーダー数字で測りました。</p></div></div>
+<div class="explain"><h4>解説 — 揺れを取り除いて渡すと、ペダルが楽になる</h4><ol>
+<li>レーダーをそのまま入れると、MPCは揺れる目標を律儀に追いかけ、ペダルを何度も変えてしまいます。</li>
+<li>カルマン推定は揺れる数字を取り除いてから渡すので、目標が滑らかになり、ペダルの揺れが減ります。</li>
+<li>ただし、カルマン側は「ショウジョウバエは急に方向を大きく変えない」(Qが小さい)と書いています。ショウジョウバエが速くなるとこの前提が外れ、推定が遅れます。そのときはQを大きくして合わせ直します(採点の検査③)。</li></ol>
+<p class="lim">統合の限界：QとRを前もって決めているので、ショウジョウバエが変わったら合わせ直す必要があります。また、囲いがあると「別々に最適 = まとめて最適」とは限りません。うまく動くかは、このようにシミュレーションで測って確かめるしかありません。</p></div>
+<details class="codebox"><summary>カルマン側のアップグレードを数字で見ると — 位置と速度の二つ（分からなくても大丈夫です）</summary>
+<p>今の推定：位置3 m、速度1 m/秒。1秒後の予測：位置 = 3 + 1 = <b>4</b>、速度 = <b>1</b>（そのまま）。</p>
+<p>レーダーは4.6を示しました。予測より0.6先にあります。</p>
+<p>このとき計算された比率が位置0.5、速度0.2だったとすると：位置 = 4 + 0.5 × 0.6 = <b>4.3</b>、速度 = 1 + 0.2 × 0.6 = <b>1.12</b>。</p>
+<p>レーダーが先にいるので、「ショウジョウバエが思ったより速い」と見て速度も少し上げたわけです。③の五つの式と同じ順序で、数字一つの代わりに位置と速度の二つをまとめて扱うため、2×2の行列（A = [[1, 1], [0, 1]]）で計算しているだけです。比率0.5・0.2は説明用の例示値です。</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>採点発表 — アバボットの数字点、ショウジョウバエの検査点</h2>
+<p class="muted">すべての数字は同じシードで200秒ずつ回したシミュレーションの計算値です（最初の10秒は除いて計算）。採点基準は上の<a href="#task">課題と採点表</a>で事前に公開したとおりです。</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">アバボット・数字点</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>進行 博士</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">ショウジョウバエ・検査点</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">先に予想する（記録するだけで保存はしません）：ショウジョウバエの検査項目のうち、最初から何個合格するでしょうか？</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">3個すべて</button><button class="bt gs" data-g="2" aria-pressed="false">2個</button><button class="bt gs" data-g="1" aria-pressed="false">1個以下</button><button class="bt primary" id="reveal">結果を見る</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>カルマンチーム</h4><canvas id="cvS1" aria-label="カルマンチームの点数棒グラフ"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>MPCチーム</h4><canvas id="cvS2" aria-label="MPCチームの点数棒グラフ"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="両チームの五項目評価のクモの巣グラフ"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手ハル<span class="team">数字発表</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">検査点</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">アバボット<span class="team">数字点</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">場面の絵は準備中 · sc_03</span></div><figcaption>採点のあと — アバボットは算盤の上に浮かぶ星を数え、ショウジョウバエ研究員は虫眼鏡で検査リストを確認し、モアは拍手をし、シアは結局うとうとしています。博士は後ろから満足そうに見守っています。</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>まとめ — 六つの段階を一つの表で</h2>
+<div class="tw"><table class="tb"><thead><tr><th>段階</th><th>チーム</th><th>新しくできるようになったこと</th><th>核心の式・数字</th><th>限界（次の段階を呼んだ理由）</th></tr></thead><tbody>
+<tr><td>① 揺れるレーダー</td><td>カルマン</td><td>ノイズを見て平均の遅れが分かる</td><td>z = x + v、平均5.03（本当は5）</td><td>確信の度合いを使わない</td></tr>
+<tr><td>② 2 つの数字を混ぜる</td><td>カルマン</td><td>分散で重みを決めて混ぜる</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>予測はどこから得るのか</td></tr>
+<tr><td>③ カルマンフィルタ</td><td>カルマン</td><td>予測–更新を繰り返し、確信Pまで計算</td><td>K：0.50 → 0.43 → 0.40 → 約0.39</td><td>台車は動かない</td></tr>
+<tr><td>④ 数手先を計算</td><td>MPC</td><td>MPC</td><td>(1, 0.67) コスト 4.83</td><td>風で計画がずれる</td></tr>
+<tr><td>風で計画がずれる</td><td>MPC</td><td>⑤ 計算し直す</td><td>最初の一手だけ使い、毎秒計算し直す = フィードバック</td><td>N歩の計画、最初のペダルだけ使う</td></tr>
+<tr><td>⑥ 合体</td><td>両方</td><td>位置を正確に知っていると仮定</td><td id="sumKpi">-</td><td>推定 → 制御を一つの輪に。囲いがあると最適は保証されない</td></tr>
+</tbody></table></div>
+<h3>元の図をもう一度読む — 合っている点と付け加える点</h3>
+<div class="tw"><table class="tb"><thead><tr><th>元の表現</th><th>このページで</th><th>付け加え</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>その通りです。このページのカルマンフィルタも囲いは使っていません</td><td>対になるのはMPC ↔ MHE（移動区間推定）です。推定でも制約が必要ならMHEを使います</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>③で確認した性質</td><td>ノイズが正規分布でなくても、線形の推定器の中では分散が最も小さい</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>⑥で確認した、うまく動くこと</td><td>「くっつけても最適」（分離原理）は囲いがないとき（LQG）にだけ保証される</td></tr>
+</tbody></table></div>
+<h3>対応づけ — 博士の最後の板書</h3>
+<div class="pairs4">
+<div><b>推定・制約なし</b>カルマンフィルタ（KF）</div><div class="eq">↔ 数式の構造が鏡のように似ている</div><div><b>制御・制約なし</b>LQR</div>
+<div><b>推定・制約あり</b>MHE（移動区間推定）</div><div class="eq">↔ どちらも区間で最適化する</div><div><b>制御・制約あり</b>MPC</div>
+</div>
+<h3>用語対応カード</h3>
+<div class="cards">
+<div><b>状態推定</b><br>隠れた本当の値を、揺れる測定から当てること</div>
+<div><b>カルマン利得K</b><br>レーダー側へ移る割合 = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>モデルがどれくらい外れるか · 測定がどれくらい揺れるか（どちらも分散）</div>
+<div><b>モデル予測制御</b><br>N歩先まで計算し、囲いの中で最小コストの計画を選び最初の一手だけ使う</div>
+<div><b>制約（囲い）</b><br>ペダル・速度・温度のように超えてはいけない限界</div>
+<div><b>分離原理</b><br>線形・正規分布・制約なしなら、推定と制御を別々に最適に作って付けても全体が最適</div>
+</div>
+<div class="bridge gen"><h4>AIで言うと — 強化学習と何が違うのか</h4><p>強化学習はモデルなしに試行錯誤で「状態 → 行動」の規則を学びます。MPCはモデルで毎回計算します。モデルが良ければMPCは速く安全で、モデルを作るのが難しければ強化学習が有利です。最近は学習したモデルをMPCに入れる方法も研究されています。</p><p class="lim">ここでは単純に見ました。実際には二つを混ぜた方法が多くあります。</p></div>
+<div class="bridge field"><h4>現場に持ち込むと</h4><p>① セメントのキルン：直接測れないキルン内の温度を、ソフトセンサーやカルマンフィルタで推定し、燃料と風の限界の中でMPCで調整します。② ドローン：揺れるIMUをカルマンフィルタで取り除き、モーターの限界の中で姿勢を保ちます。③ 台風の予報：観測を計算に混ぜるデータ同化に、アンサンブルカルマンフィルタを使います。</p><p class="lim">この対応の限界：実際のシステムは状態が数十〜数百あり、非線形なのでEKF・UKF・非線形MPCを使います。</p></div>
+<details class="codebox teach" id="teach"><summary>講師メモ — 授業で使うとき（開く）</summary>
+<h4>2時限の構成（50分 × 2）</h4>
+<div class="tw"><table class="tb"><thead><tr><th>時限</th><th>範囲</th><th>時間配分</th><th>核心の問いかけ</th></tr></thead><tbody>
+<tr><td>1時限</td><td>初めての方へ · 課題 · ①〜③（カルマンチーム）</td><td>導入5分、①10分、②15分、③15分、クイズ5分</td><td>「平均をたくさん取ると、なぜ遅れるのか？」「レーダーを100%信じてはいけないのはどんなとき？」</td></tr>
+<tr><td>2時限</td><td>④〜⑥（MPCチーム）· 採点 · まとめ</td><td>④12分、⑤12分、⑥12分、採点・まとめ10分、クイズ4分</td><td>「囲いがなければ、より安い答えがあるのに、なぜ選べないのか？」「風が一方向にだけ吹くと？」</td></tr>
+</tbody></table></div>
+<h4>ミッション正解の操作（デモ用）</h4>
+<ul>
+<li>① ノイズ1.0 mで平均の個数3個 → 最小の誤差。急旋回オン + 15個 → 遅れ約3.5 m。</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30、R 2.25 → 誤差66%、帯の中91%。Q 0 → 帯の外92%。「手計算の条件で」→ K 0.50、0.43、0.40。</li>
+<li>④ 「囲いの中の最適で」ボタン → (1, 0.67)、4.83。λ 0 → 囲いがないとき (3, −3)。囲い ±0.5 → ★が境界に。</li>
+<li>⑤ 風0.3 → 計算し直し 1.34 m vs 一度の計画 5.45 m。N 1 → 3 m 行き過ぎ、N 10 → 0.7 m。風の推定オン → かたよりが 0.33 → 0.04 m。</li>
+<li>⑥ 「レーダーそのまま」→ 揺れ 1.00 vs カルマン 0.41、囲いに触れた時間 43% vs 1%。ショウジョウバエが速い → カルマンの方が遠い（小さいQのせい）。</li>
+</ul>
+<p class="hint">数字はシードを固定したシミュレーションの値なので毎回同じです。学生には数字より先に「なぜそうなるのか」を尋ね、AI判断コーナーの三か所を議論の出発点に使ってください。</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>前の回</span><b>追跡大作戦 ①・②</b>共変微分 · 追跡ドローンとジンバルロック →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>あわせて</span><b>ベイズ統計学</b>②の混ぜる = 事前 × 証拠 → 事後 →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>あわせて</span><b>囲いの中の最適点</b>④の囲いと同じ図 →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>あわせて</span><b>時系列3部作</b>隠れた状態（HMM）とカルマンフィルタ →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>現場</span><b>AIを活用したセメント工程の最適化</b>キルン・ソフトセンサー →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>現場</span><b>台風の進路はなぜ難しいのか</b>データ同化と気象AI →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>アウトロ</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今日の三行：① カルマンフィルタは計算と測定を信頼できる分だけ混ぜて「いま」を当てる。② MPCは囲いの中で数手先を計算し、最初の一手だけ打つ。③ 二つをつなぐと、揺れる目でも滑らかに追える。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>数字が減ったので星は正直につけた。次は状態二つの版でもっと大きく投資しよう！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>モデルが外れると帯が嘘をつくことだけ覚えておいて。次の回も疑いは僕が担当する。</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">インターンのシア</b><p>表の整理… 終わりました… （ぺこり）</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">インターンのモア</b><p>みなさんお疲れさまでした！お茶一杯いかがですか？X2、X3もどうぞ！</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">助手ハル</b><p>今日の数字はすべて画面の計算のままです。クイズでもう一度確認してみてください。</p></div></div>
+</div>
+</div></section>

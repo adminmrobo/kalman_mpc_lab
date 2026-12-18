@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "uz", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>Tebranayotgan radar — nega faqat o‘rtachalash kechikadi</h2></div>
+<p><span class="lvtag k">Kalman jamoasi</span><span class="lvtag g">usul: o‘lchov shovqinini ko‘rish · harakatlanuvchi o‘rtacha</span><span class="lvtag">kundalik: tarozida uch marta tortish</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Zavod termometri har soniyada 24.8, 25.3, 24.6, 25.9 daraja ko‘rsatadi. Haqiqiy harorat necha daraja? Harorat to‘satdan ko‘tarila boshlasa-chi?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega avval bu usul (shovqinni ko‘rish)</h4><ol>
+<li><b>Muammo</b>: radar raqamlari haqiqiy joy atrofida yuqoriga-pastga tebranadi. Bu tebranishni <span class="jt" data-t="측정 잡음">o‘lchov shovqini</span> deb ataymiz.</li>
+<li><b>Birinchi o‘ylagan usul</b>: oxirgi bir necha raqamning o‘rtacha qiymatini olsak, tebranish kamayadi. Bu <span class="jt" data-t="이동 평균">harakatlanuvchi o‘rtacha</span>.</li>
+<li><b>Qolgan muammo</b>: mayiz pashshasi yo‘nalishni o‘zgartirsa, o‘rtacha eski sonlarni sudrab kechikadi. Ko‘p sonni olsak, kechikish ham ortadi.</li></ol>
+<p class="easy"><b>Raqamda</b>: 1, 2, 3, 4, 5 deb bir qadam yurgan pashshani oxirgi 5 ta o‘rtacha bilan ko‘rsak, 3 chiqadi. Haqiqiy 5, demak 2 ga orqada.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> z = x + v … radar raqami ikkita narsaning yig‘indisimi?</p></div>
+<span class="school">Maktab matematikasi bo‘yicha: o‘rtacha va dispersiya (statistika), normal taqsimot</span>
+<table class="parts"><tr><td>x</td><td>Mayiz pashshasining haqiqiy joyi. Biz bilmaymiz</td></tr>
+<tr><td>v</td><td>Radar shovqini. Har safar boshqacha +, − bilan sakraydi. O‘rtachasi 0</td></tr>
+<tr><td>z</td><td>Radar bergan raqam = haqiqiy + shovqin</td></tr>
+<tr><td>R</td><td>Shovqin v ning dispersiyasi. Shovqin qanchalik tarqalganligi</td></tr></table>
+<div class="calc"><p><b>Raqam bilan bir marta sinab ko‘raylik</b></p><p>Haqiqiy joy x = 5 ga shovqin +0.8, −1.1, +0.4 qo‘shilsa, radar 5.8, 3.9, 5.4 ko‘rsatadi.</p><p>Uch sonning o‘rtachasi = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03.</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Turib tursa o‘rtacha eng yaxshi ekan, harakatlansa esa o‘rtacha kechikar ekan!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Tarozida uch marta tortib o‘rtacha olsak, ishonchli bo‘ladi. Lekin bir oy davomida tortilgan vaznning hammasini o‘rtachalasak, yaqinda tushgan 2 kg ko‘rinmaydi.</p><p class="lim">Bu misolning chegarasi: vazn sekin o‘zgaradi, mayiz pashshasi esa 1 soniyada yo‘nalishni o‘zgartiradi.</p></div>
+<div><span class="tag nn">taxmin nazariyasida</span><p>z o‘lchovini to‘g‘ridan-to‘g‘ri ishonchli deb olmaymiz, haqiqiy holat x ni “yashirin qiymat” deb qaraymiz. Yashirin qiymatni tebranuvchi o‘lchovlar bilan taxmin qilishni <span class="jt" data-t="상태 추정">holatni baholash</span> deymiz.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Stajyor Sia<span class="team">Kalman jamoasi · radar o‘qish</span></b><p>Radar raqamlarini ketma-ket o‘qib beraman. Kulrang nuqta — radar, qizil nuqta — haqiqiy mayiz pashshasi.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash</span></b><p>O‘rtacha qancha ko‘p olinsa, shuncha yaxshi! 15 ta o‘rtacha bilan boraylik. Raqam katta bo‘lsa, ishonchli.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Mayiz pashshasi tadqiqotchisi<span class="team">baholash</span></b><p>Rostdanmi? Men yo‘nalishni o‘zgartirganda o‘sha o‘rtacha chiziq qayerda ekanini ko‘r. Pastdagi tugmani burab ko‘r.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">sahna rasmi tayyorlanmoqda · sc_01</span></div><figcaption>Radar ekrani oldidagi Kalman jamoasi — Sia raqamlarni o‘qiydi, Haru yozib oladi, X1 shovqin tugmasi bilan o‘ynaydi.</figcaption></figure>
+<div class="panel"><h3>Tajriba ① Tebranayotgan radar — o‘rtacha uchun nechta son yaxshi</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="Relsdagi mayiz pashshasining haqiqiy joyi, radar nuqtalari va harakatlanuvchi o‘rtacha chizig‘i vaqt bo‘yicha chizilgan grafik"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="Radar xatolarining ustunli taqsimoti"></canvas><span>Radar xatolari taqsimoti (ustunlar) · haqiqiydan farqi</span></div><div class="mfig"><canvas id="cv1b" aria-label="Radar va harakatlanuvchi o‘rtacha o‘rtacha xatolarining ustunli taqqoslash"></canvas><span>O‘rtacha xatolar taqqoslash (kichik bo‘lsa yaxshi)</span></div></div>
+<p class="hint">Qizil chiziq = haqiqiy joy, kulrang nuqta = radar, yashil chiziq = harakatlanuvchi o‘rtacha. Ekran 40 soniyalik ma’lumotni uzluksiz ko‘rsatadi.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Radar shovqin kuchi (standart og‘ish)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">O‘rtacha olinadigan sonlar soni</label><span class="val" id="nw1o">5 ta</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">To‘xtatish</button><button class="bt" id="tw1" aria-pressed="false">Mayiz pashshasi keskin burilishini yoqish</button></div>
+<div class="read">
+<div class="row3"><span>Radar o‘rtacha xatosi</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>Harakatlanuvchi o‘rtacha xatosi</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>Yo‘nalish o‘zgarganda kechikish</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>Vazifa</strong> ① o‘rtacha xato eng kichik bo‘ladigan sonni toping. ② Keskin burilishni yoqib, 15 ta o‘rtachaning kechikishini tekshiring.<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Noma’lum X1<span class="team">Kalman jamoasi</span></b><p>(pi… pi‑pi)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">Stajyor Sia<span class="team">X1 gapini tarjima qilish</span></b><p>X1 yozib yuboribdi: “sonni oshirsak tebranish kamayadi, lekin keskin burilishda kechikish ortadi”. Tekshirdim.</p></div></div>
+<div class="aicheck"><h4>AI qaror burchagi — bu hisobotga ishonsa bo‘ladimi?</h4>
+<p>Joylashuv tahlili AI hisoboti: “oxirgi 15 ta o‘rtachaga o‘tgach <b>tebranish 60% kamaydi</b>. Bundan keyin doim 15 ta o‘rtachadan foydalaning”.</p>
+<div class="opts"><button class="bt" data-a="0">Ishonaman — tebranish ancha kamaydi</button><button class="bt" data-a="1">Tekshiraman — yo‘nalishni o‘zgartirganda ham o‘lchayman</button></div>
+<p class="ans" aria-live="polite">Tekshirgan ma’qul. Tebranish (dispersiya) kamaydi, lekin ① tajribasida keskin burilish yoqilganda 15 ta o‘rtacha haqiqiy joydan katta kechikadi. “Tebranish kamayishi”ni va “kechikish”ni birga aytmagan hisobot — yarim gap.</p></div>
+<div class="explain"><h4>Izoh — tebranish va kechikish bir-birini almashtiradi</h4><ol>
+<li>Sonni oshirsak shovqinlar bir-birini bekor qiladi va tebranish kamayadi.</li>
+<li>Lekin eski sonlar ham bir xil og‘irlikda qo‘shiladi, shuning uchun pashsha harakatlansa o‘rtacha orqada qoladi.</li>
+<li>Harakatlanuvchi o‘rtacha radar qanchalik ishonchli ekanini ham, pashsha qanchalik tez harakatlanishini ham hisobga olmaydi. Faqat sonni tanlaydi.</li></ol>
+<p class="lim">Bu bosqichning chegarasi: radar qanchalik ishonchli va mayiz pashshasi qanday harakatlanishi haqidagi ma’lumotni tashlab yuboramiz. → ② Ishonchga qarab aralashtirish</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>Ishda “o‘rtacha olgach barqaror bo‘ldi” degan hisobotni eshitsangiz, o‘zgarish bo‘lganda necha soniya kechikishini ham so‘rang. Boshida hammamiz faqat tebranishga qaraymiz. Bu odatiy.</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>Ikki sonni aralashtirish — ishonchliroq tomonga ko‘proq siljish</h2></div>
+<p><span class="lvtag k">Kalman jamoasi</span><span class="lvtag g">usul: dispersiya bilan og‘irlik belgilash</span><span class="lvtag">kundalik: ikkita soat boshqa vaqtni ko‘rsatganda</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Navigator “hozir 20 m nuqtada” deb hisoblaydi, GPS esa “22 m” deydi. Qaysiga ishonish kerak? Ikkisiga ham ozgina ishonsak, qanchadan?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega bu usul (dispersiya bilan og‘irlik) kerak</h4><ol>
+<li><b>Muammo</b>: qo‘limizda ikkita son bor. Hisob-kitob bilan olingan son (bashorat) va radar soni (o‘lchov).</li>
+<li><b>Oldingi usulning chegarasi</b>: harakatlanuvchi o‘rtacha barcha sonlarga bir xil og‘irlik beradi. Qaysi biri ishonchliroqligini hisobga olmaydi.</li>
+<li><b>Yechim</b>: noaniqligi (dispersiyasi) kichikroq tomonga katta og‘irlik beramiz. Ikki dispersiya teng bo‘lsa, aynan o‘rtada bo‘ladi.</li></ol>
+<p class="easy"><b>Raqamda</b>: hisob 20 (dispersiya 4) va radar 22 (dispersiya 4) bo‘lsa 21 chiqadi; radar dispersiyasi 1 bo‘lsa, 21.6 ga aralashtiramiz.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Aralashgan qiymat = bashorat + nisbat × (radar − bashorat) … nisbatni qanday topamiz?</p></div>
+<span class="school">Maktab matematikasi bo‘yicha: ichki bo‘linish nuqtasi, kasr nisbati</span>
+<table class="parts"><tr><td>x̂⁻</td><td>Bashorat qiymati (hisob-kitob bilan olingan joy). Bu yerda 20</td></tr>
+<tr><td>P⁻</td><td>Bashorat dispersiyasi (hisob qanchalik noaniq). Bu yerda 4</td></tr>
+<tr><td>z, R</td><td>Radar raqami 22 va uning dispersiyasi 4</td></tr>
+<tr><td>Nisbat</td><td>P⁻ ÷ (P⁻ + R) — mening noaniqligim umumiy noaniqlikdagi ulushi</td></tr></table>
+<div class="calc"><p><b>Raqam bilan bir marta sinab ko‘raylik</b></p><p>Nisbat = 4 ÷ (4 + 4) = 0.5</p><p>Aralashgan qiymat = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>Aralashgandan keyingi dispersiya = (1 − 0.5) × 4 = <b>2</b> → boshidagi 4 ning yarmi</p><p>Radar dispersiyasi 1 bo‘lsa: nisbat = 4 ÷ 5 = 0.8, aralashgan qiymat = 20 + 0.8 × 2 = <b>21.6</b>, dispersiya = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Radar qanchalik aniq bo‘lsa, nisbat 1 ga yaqinlashadi, aralashgandan keyingi dispersiya esa ikkala tomondan ham kichik bo‘ladi!</p></div>
+<p class="namebox">Bu nisbatga berilgan nom <b><span class="jt" data-t="칼만 이득">Kalman kuchaytirgichi</span> K</b>. Nomi oxirida qo‘yilgan, aslida yuqoridagi bitta bo‘linish amali.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Devor soati 3:10 ni, telefon 3:12 ni ko‘rsatadi. Telefon tarmoqdan sozlanadi, shuning uchun ishonchliroq. Unda “3:11” o‘rniga telefonga yaqin “3:12 ga yaqin” deb belgilaymiz.</p><p class="lim">Bu misolning chegarasi: soat ishonchliligini raqam bilan yozmaydi, Kalman filtri esa dispersiya degan raqam bilan yozadi.</p></div>
+<div><span class="tag nn">statistikada</span><p>Ikki normal taqsimotni ko‘paytirsak, yana normal taqsimot chiqadi; uning markazi yuqoridagi aralashgan qiymat, dispersiyasi aralashgandan keyingi dispersiya. Bu Bayes statistikasining “oldingi × dalil → keyingi” ni normal taqsimot bilan ifodalashidir.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru<span class="team">Kalman jamoasi boshlig‘i</span></b><p>Quyida ikki dispersiya tugmasini suring. Aralashgan qiymat qay tomonga tortilishini qo‘ng‘iroq shaklidagi grafikda ko‘rasiz.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash</span></b><p>Radar raqam beradi, nega aralashtiramiz? Radarga 100% ishonsak bo‘lmaydimi!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Mayiz pashshasi tadqiqotchisi<span class="team">baholash</span></b><p>Unda radar dispersiyasini katta qiling. 100% ishonish hali ham yaxshimi?</p></div></div>
+</div>
+<div class="panel"><h3>Tajriba ② Ikki sonni aralashtirish — qo‘ng‘iroq shaklida Kalman kuchaytirgani</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="Bashorat, radar va aralashgan qiymatning uch qo‘ng‘iroq shaklidagi taqsimot grafigi"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="Kalman kuchaytirganini ko‘rsatuvchi yarim doira o‘lchagich"></canvas><span>Kalman kuchaytirgani K o‘lchagich (0 = faqat bashorat, 1 = faqat radar)</span></div><div class="mfig"><canvas id="cv2b" aria-label="Bashorat, radar va aralashgan qiymatning dispersiya ustunlari"></canvas><span>Dispersiyalarni solishtirish (kichik bo‘lsa aniqroq)</span></div></div>
+<p class="hint">Ko‘k qo‘ng‘iroq = bashorat 20, kulrang qo‘ng‘iroq = radar, yashil qo‘ng‘iroq = aralashgan qiymat. Qo‘ng‘iroq qanchalik tor bo‘lsa, shuncha aniq.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">Bashorat dispersiyasi P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">Radar dispersiyasi R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">Radar raqami z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>Kalman kuchaytirgani K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>Aralashgan qiymat x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>Aralashgandan keyingi dispersiya P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>Vazifa</strong> ① aralashgan qiymat aniq 21.6 bo‘lsin (z = 22). ② K 0.2 dan pastga tushsin — qanday radar bilan?<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru</b><p>Radar dispersiyasi katta bo‘lsa K 0 tomon, bashorat dispersiyasi katta bo‘lsa 1 tomon boradi. Aralashgandan keyingi dispersiya esa ikkalasidan ham doim kichik.</p></div></div>
+<div class="explain"><h4>Izoh — ishonchli darajada siljiymiz</h4><ol>
+<li>Nisbat K = P⁻ ÷ (P⁻ + R). Bashorat qanchalik noaniq bo‘lsa (P⁻ katta), radar tomon shuncha ko‘p siljiymiz.</li>
+<li>Aralashgan qiymat = bashorat + K × (radar − bashorat). Qavs ichi — radar bashoratdan qanchaga farq qilishi.</li>
+<li>Aralashgandan keyingi dispersiya = (1 − K) × P⁻. Yana bir ma’lumot kelgani uchun u doim kamayadi.</li></ol>
+<p class="lim">Bu bosqichning chegarasi: bir marta aralashtirdik. Mayiz pashshasi harakatlanishda davom etadi, radar esa har soniyada yangi son beradi. Keyingi bashorat qanday tuziladi? → ③ Bashorat va yangilanishning takrorlanishi</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>K = 0.8 degani: “bu safar radarga 80% ishondik”. Bitta raqam bilan qaror asosi qoladi — bu usulning kuchi.</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>Kalman filtrini yakunlash — bashorat qilamiz, aralashtiramiz, yana bashorat qilamiz</h2></div>
+<p><span class="lvtag k">Kalman jamoasi taqdimoti</span><span class="lvtag g">usul: bashorat–yangilanish takrorlanishi (rekursiv taxmin)</span><span class="lvtag">kundalik: zulmat xonada qadamlarni sanab yurish</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p class="situ">Tunnelga kirgan mashina navigatori GPS uzilganda ham joyni harakatlantirib ko‘rsatadi. Nima bilan hisoblaydi? Tunneldan chiqqanda esa nima qiladi?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Nega bu usul (bashorat–yangilanish takrorlanishi) kerak</h4><ol>
+<li><b>Muammo</b>: har soniyada yangi radar raqami keladi. Har safar aralashtirish uchun “bashorat qilingan qiymat” kerak.</li>
+<li><b>Oldingi usulning chegarasi</b>: ② bashorat 20 ni tayyor berilgan deb olgan edi. Bu bashorat qayerdan olinishi aniqlanmagan edi.</li>
+<li><b>Yechim</b>: oldingi aralashgan qiymatdan “mayiz pashshasi 1 soniyada taxminan 1 m yuradi” modeli bilan keyingi joyni hisoblaymiz (bashorat), radar kelganda aralashtiramiz (yangilanish). Buni doim takrorlaymiz.</li></ol>
+<p class="easy"><b>Raqamda</b>: oldingi joy 1.5 → bashorat 2.5 → radar 3.2 bilan aralashtiramiz, 2.8 → bashorat 3.8 → … ko‘rinishida ikki qadam almashinib boradi.</p></div>
+<div class="mathbox"><h4>Formulani yoqtirmaydigan yordamchi o‘rniga so‘raydi</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Formulalar besh qator ekan! P⁻ = P + Q ni nega qo‘shamiz?</p></div>
+<span class="school">Maktab matematikasi bo‘yicha: rekurrent ketma‑ketlik, chiziqli funksiya</span>
+<table class="parts"><tr><td>Bashorat ①</td><td>x̂⁻ = x̂ + 1 — oldingi joyga 1 soniyada bosib o‘tilgan 1 m qo‘shiladi</td></tr>
+<tr><td>Bashorat ②</td><td>P⁻ = P + Q — hisob shamol tufayli xato bo‘lishi mumkin, shuning uchun noaniqlik Q ga ortadi</td></tr>
+<tr><td>Yangilanish ①</td><td>K = P⁻ ÷ (P⁻ + R) — ② dagi nisbat</td></tr>
+<tr><td>Yangilanish ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — aralashgan qiymat</td></tr>
+<tr><td>Yangilanish ③</td><td>P = (1 − K) × P⁻ — aralashgandan keyingi dispersiya</td></tr></table>
+<div class="calc"><p><b>Raqam bilan bir marta sinab ko‘raylik</b> (boshida x̂ = 0, P = 3, Q = 1, R = 4)</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>M</th><th>Bashorat x̂⁻</th><th>P⁻</th><th>K</th><th>Radar z</th><th>Aralashgan qiymat x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P 4 → 3 → 2.71 ga kamayadi, K ham 0.50 → 0.43 → 0.40 bo‘lib barqarorlashadi. Davom ettirsak, K taxminan 0.39 da to‘xtaydi.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Besh qator aslida “ikki marta qo‘shish, ② dagi aralashtirishning uch qatori” ekan!</p></div>
+<p class="namebox">Butun bu takrorlashga berilgan nom <b><span class="jt" data-t="칼만 필터">Kalman filtri</span></b>. Rasm asl nusxasidagi x̂⁻ = Ax̂ + Bu formulasini bu yerda A = 1, Bu = 1 m, H = 1 deb soddalashtirdik.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">kundalik hayotda</span><p>Qorong‘i xonada “bir qadam taxminan 70 sm” deb sanab yurasiz (bashorat), qo‘lingiz devorga tegsa, o‘rningizni darrov tuzatasiz (yangilash). Qadamlar ko‘paygan sari o‘zingizga ishonchingiz kamayishi — bu P⁻ = P + Q.</p><p class="lim">Bu misolning chegarasi: odam uni his-tuyg‘u bilan tuzatadi, Kalman filtri esa qancha tuzatishni K bilan hisoblaydi.</p></div>
+<div><span class="tag nn">Boshqaruv muhandisligida</span><p>Rasm asl nusxasidagi besh formula aynan shu. Holatlar bir nechta (o‘rin va tezlik) bo‘lsa, raqam o‘rniga <span class="jt" data-t="행렬">matritsa</span> bilan xuddi shu hisob qilinadi. Shovqin normal taqsimotli va model chiziqli bo‘lsa, bu usul xatolar dispersiyasini eng kichik qiladi.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Yordamchi Haru<span class="team">Kalman guruhi taqdimoti</span></b><p>Kalman guruhi natijasi! Pastdagi halqa rasmida hozir qaysi qatorni hisoblayotganimiz yonadi. Sia jadvalga qatorma-qator yozib boradi.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">baholash</span></b><p>Q ham, R ham 0 qilsak-chi, eng ishonchli bo‘lmaydimi? Noaniqlik 0 bo‘lgani yaxshi!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Mayiz pashshasi tadqiqotchisi<span class="team">baholash</span></b><p>Bu dastak — “bilmagan narsani bilmayman deb yozadigan joy”. Haqiqiydan kichik yozsangiz nima bo‘lishini ko‘ring.</p></div></div>
+</div>
+<div class="panel"><h3>Tajriba ③ Kalman guruhi natijasi — bashorat–yangilash halqasi qadamma-qadam</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="Haqiqiy o‘rin, radar, Kalman bahosi va noaniqlik tasmasi chiziladigan vaqt grafigi"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="Bashorat va yangilash bosqichlari ketma-ket yonadigan halqa rasmi"></canvas><span>Hozir hisoblanayotgan qator (bashorat → yangilash halqasi)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="Kalman kuchaytirishi K va dispersiya P vaqt o‘tishi bilan joylashadigan chiziq grafigi"></canvas><span>K (pushti) va P (to‘q sariq) joylashish ko‘rinishi</span></div></div>
+<p class="hint">Qizil chiziq = haqiqat, kulrang nuqta = radar, ko‘k chiziq = Kalman bahosi, ko‘k tasma = baho ± 2√P (taxminan 95%).</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1 dastagi Q — model adashishi mumkin bo‘lgan darajasi</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1 dastagi R — radar tebranishi (guruh yozgan qiymat)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">To‘xtatish</button><button class="bt" id="st3">Bir qadam</button><button class="bt" id="rs3">Boshidan</button><button class="bt" id="hand3">Qo‘lda hisob shartlari bilan (Q 1, R 4)</button></div>
+<p class="note">Standart qiymat (Q 0.15, R 2.25) yuqoridagi qo‘lda hisob jadvali (Q 1, R 4) bilan farq qiladi. “Qo‘lda hisob shartlari bilan” tugmasini bossangiz, jadvaldagi K ustuni 0.58 → 0.50, 0.43, 0.40 bo‘lib, qo‘lda hisob bilan bir xil bo‘ladi. Radar raqamlari simulyatsiya qiymati bo‘lgani uchun x̂ ustuni boshqacha.</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>M</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>Radar xatosi</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>Kalman baho xatosi</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>Tasma ichiga tushgan ulush</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>Missiya</strong> ① Kalman baho xatosini radar xatosining 70% dan pastiga tushiring. ② Q ni 0 qiling — baho qanday o‘zgaradi? ③ Tasma ichidagi ulushni 90–98% bo‘lguncha sozlang.<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Noma’lum X1<span class="team">Kalman jamoasi</span></b><p>(Pip! Pip-pip… yonadi)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Stajyor Sia<span class="team">X1 gapini tarjima qilish</span></b><p>X1 hisobotini ketma-ket aytaman. Q ni 0 qilsangiz, baho faqat modelga ishonib o‘jarlik qiladi va haqiqatdan uzoqlashadi; tasma tor bo‘lsa-da, haqiqat tasmadan tashqarida qolar ekan. “O‘zini ishonch bilan adashtirish” deb yozilgan.</p></div></div>
+<div class="aicheck"><h4>AI hukm burchagi — bu grafikka ishonsa bo‘ladimi?</h4>
+<p>Baho AI hisoboti: “Noaniqlik tasmasi ±0.1 m gacha juda tor. <b>Joylashuv aniqligini ±0.1 m ga kafolatlaymiz</b>.”</p>
+<div class="opts"><button class="bt" data-a="0">Ishonaman — tasma tor, demak aniq</button><button class="bt" data-a="1">Tekshiraman — avval haqiqat tasma ichiga tushgan ulushni ko‘raman</button></div>
+<p class="ans" aria-live="polite">Tekshirish to‘g‘ri. P — guruh kiritgan Q va R bilan hisoblangan “o‘zi bergan ishonch”. Tajriba ③ da Q ni 0 qilsangiz tasma torayadi, lekin haqiqat tasmadan chiqib ketadi. Tasma ichiga tushgan ulush haqiqiy yozuvlarda taxminan 95% ekanini tekshirish kerak.</p></div>
+<div class="explain"><h4>Yechim — Kalman filtri “ishonchni ham birga hisoblaydigan takrorlash”</h4><ol>
+<li>Bashorat: model bilan keyingi o‘rinni hisoblaymiz va noma’lum ulush Q qadar ishonchni pasaytiramiz.</li>
+<li>Yangilash: radar kelsa K qadar siljiymiz va ishonchni oshiramiz.</li>
+<li>Q va R ni haqiqiydan kichik yozsangiz tasma torayadi, lekin adashasiz. Katta yozsangiz tasma kengayib, sekinlashadi. Haqiqiy yozuvlar bilan to‘g‘rilashni tyuning deyiladi.</li></ol>
+<p class="lim">Kalman guruhining chegarasi: o‘rinni yaxshi topdi, lekin aravani harakatga keltirmadi. Aravaning pedalida ham chegara bor. → MPC guruhi ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doktor</b><p>Kalman guruhi taqdimoti tugadi! Xulosa: Kalman filtri bitta raqam emas, balki “raqam va unga qanchalik ishonish”ni birga beradi. Shu yerga yetdingiz — yarmidan oshdi. Bir oz dam olsangiz ham bo‘ladi.</p></div></div>
+<details class="codebox"><summary>Kalman guruhining Python kodi bilan (bilmasangiz ham bo‘ladi)</summary>
+<pre><code>x, P = 0.0, 3.0            # boshlang‘ich baho va noaniqlik
+for z in radar:             # har safar radar raqami kelganda
+    x, P = x + 1.0, P + Q   # bashorat: 1 m yuradi, noaniqlik Q qadar oshadi
+    K = P / (P + R)         # nisbat = Kalman kuchaytirishi
+    x = x + K * (z - x)     # yangilash: radar tomon K qadar
+    P = (1 - K) * P         # aralashtirgach noaniqlik</code></pre>
+<p class="hint">Qatorma-qator: boshlang‘ich qiymat → har raqam kelganda → bashorat ikki qator → yangilash uch qator. Yuqoridagi qo‘lda hisob jadvali bilan bir xil tartib.</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

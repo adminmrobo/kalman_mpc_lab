@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "zh", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>预先计算几步 — 在围栏内选最便宜的计划</h2></div>
+<p><span class="lvtag p">MPC组</span><span class="lvtag g">方法：有限时域优化 + 约束</span><span class="lvtag">日常：红绿灯前调节踏板</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">公交司机在离站3 m的地方，会先在脑中规划怎么踩油门。猛踩猛刹乘客会摔倒，太轻又会迟到。最好的踩法怎么选？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么用这种方法（预先计算几步）</h4><ol>
+<li><b>问题情境</b>：小车只能通过踏板（加速）u来移动。踏板只能在 −1 到 +1 之间踩。这个限制就是<span class="jt" data-t="제약">约束</span>，也就是本页的围栏。</li>
+<li><b>前一方法的局限</b>：卡尔曼组只告诉“现在在哪里”，并不决定小车怎么动。</li>
+<li><b>解法</b>：用小车的运动规则（模型）预测几步之后的结果，在围栏内选出“偏离² + 踏板大小² × 权重”最小的计划。</li></ol>
+<p class="easy"><b>用数字说</b>：从0 m在两次踩踏板后到达3 m时，(1, 1) 的代价是 5.0，(1, 0.67) 是 4.83。选更便宜的那个。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … 茉雅，这个能读懂吗？</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">茉雅</b> 我一开始也读不懂。我把符号一个一个记下来了！</p></div>
+<span class="school">用中学数学看：二次函数的最小值，不等式的区域</span>
+<table class="parts"><tr><td>速度·位置规则</td><td>新速度 = 速度 + u，新位置 = 位置 + 新速度（每秒）</td></tr>
+<tr><td>r</td><td>目标位置（这里为3 m）</td></tr>
+<tr><td>(x − r)²</td><td>偏离目标距离的平方 — 每秒累加</td></tr>
+<tr><td>λ u²</td><td>踩踏板的力度。λ（lambda）是X2决定的权重 = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>围栏 — X3守护的踏板限制</td></tr>
+<tr><td>min</td><td>意思是“选出使其最小的计划”</td></tr></table>
+<div class="calc"><p><b>用数字试算一次</b>（0 m，静止，踩两次，目标3 m，λ = 0.5）</p>
+<p>计划 (1, 1)：1秒后位置1，2秒后位置3 → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>计划 (1, 0)：位置 1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>计划 (1, 0.67)：位置 1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← 围栏内最便宜的计划</p>
+<p>如果没有围栏，(1.76, −0.35) 为 3.18 更便宜。猛踩然后稍微刹车。但 1.76 在围栏外。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 没有围栏的话有更便宜的答案，但我们只能在围栏内选！</p></div>
+<p class="namebox">这种“用模型向前计算几步，在围栏内选出最省的方案”的做法，正是<b><span class="jt" data-t="모델 예측 제어">模型预测控制（MPC）</span></b>的核心计算。</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>在距离红绿灯30 m处看到红灯，驾驶员会规划“现在轻刹，2秒后再加一点”。避免急刹（大踏板），也不会冲过停止线。</p><p class="lim">这个例子的局限：驾驶员凭感觉规划，而MPC把代价写成数字，用计算选出最小的那个。</p></div>
+<div><span class="tag nn">在最优化中</span><p>这是图中原本的公式。若代价是二次式、围栏是直线，就成为容易求解的<span class="jt" data-t="이차 계획법">二次规划（QP）</span>问题。这与拉格朗日乘数页面中的“围栏内的最优点”是同一幅图。</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">MPC 队队长</span></b><p>把两次踩踏板的所有计划画成了地图。颜色越深代价越小。在地图上点选计划试试！</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分</span></b><p>点地图上颜色最深的地方就结束了！只要好处大，越过围栏也可以。</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公开 X3<span class="team">MPC组 · 围栏</span></b><p>（嘟！嘟！）</p></div></div>
+</div>
+<div class="panel"><h3>实验④ 两次踩踏板的代价地图 — 寻找围栏内的最优点</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="第一次与第二次踩踏板对应的代价颜色地图与围栏方框"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="按所选计划移动的小车位置图"></canvas><span>按所选计划移动（位置）</span></div><div class="mfig"><canvas id="cv4b" aria-label="把所选计划的代价分成三部分的堆叠柱状图"></canvas><span>拆分代价（1秒偏离 · 2秒偏离 · 踏板）</span></div></div>
+<p class="hint">横轴 = 第一次踩踏板 u₁，纵轴 = 第二次踩踏板 u₂。粗方框 = 围栏（−1~+1）。★ = 围栏内最优，☆ = 无围栏时最优。点击地图或拖动滑块选择。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">第一次踩踏板 u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">第二次踩踏板 u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2的权重 λ（节省踏板的程度）</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3的围栏（踏板限制）</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">围栏内最优</button><button class="bt" id="free4">无围栏时最优</button></div>
+<div class="read">
+<div class="row3"><span>我的计划代价</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>围栏内最优</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>遵守围栏</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">是</span></div>
+</div>
+<div class="mission"><strong>任务</strong> ① 在遵守围栏的同时，找出代价低于 4.85 的计划。② 把λ设为0——最优计划会怎样变化？③ 把围栏缩到 ±0.5，看看最优点是否贴在方框边缘。<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">转述X3的话</span></b><p>X3发出“嘟！”是因为主计划的小车在围栏外。围栏外的计划小车实际做不到，所以无法选择。记录完成！</p></div></div>
+<div class="explain"><h4>解析 — 计划是地图上的一个点，围栏是可以选择的范围</h4><ol>
+<li>两次踩踏板的计划是 (u₁, u₂) 两个数，是地图上的一个点。代价就是该点的颜色。</li>
+<li>无围栏的最优（☆）若在方框外，围栏内的最优（★）就会贴在方框边缘上。这时可以说围栏“在起作用”。</li>
+<li>λ大时，最优点会移向中间（节省踏板的一侧）；λ小时，会移向快速到达的一侧。</li></ol>
+<p class="lim">这一步的局限：只是做了一次计划。风吹得小车偏移后，原来的计划就不再适用了。→ ⑤ 只走一步后重新计算</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>工厂里“燃烧器输出不能超过80%”之类的规定就是围栏。MPC的优点在于把这种规定直接放进计算里。</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>只走一步后重新计算 — 为什么即使有风也能扛住</h2></div>
+<p><span class="lvtag p">MPC组汇报</span><span class="lvtag g">方法：滚动时域（receding horizon）</span><span class="lvtag">日常：导航路线重新规划</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">导航正在引导你走30分钟的路线，遇到堵车会说“重新规划路线”。如果一直坚持原来的计划会怎样？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么用这种方法（只走一步后重新计算）</h4><ol>
+<li><b>问题情境</b>：轨道上有风把小车吹偏。目标位置也会中途改变。</li>
+<li><b>前一方法的局限</b>：④只做了一次计划。计划时没料到的事情发生后，就会偏离。</li>
+<li><b>解法</b>：规划 N 步计划，但<b>只踩第一步的踏板</b>；1 秒后在新测得的位置上重新规划 N 步。向前看的区间也随之向前移动，因此称为<span class="jt" data-t="이동 구간">滚动时域</span>。</li></ol>
+<p class="easy"><b>用数字说</b>：10秒内要算10次。每次规划8步的计划，但实际只用到10个第一步踏板。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 规划了8个计划却只用1个，不觉得浪费吗？</p></div>
+<span class="school">用中学数学看：数列的首项，重复计算</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>当前规划的8步踏板计划</td></tr>
+<tr><td>实际踩的踏板</td><td>u₀ 一个</td></tr>
+<tr><td>1秒后</td><td>测量新位置，并从头重新计算 u₀ … u₇</td></tr>
+<tr><td>N</td><td>向前预测的步数（由X2决定）。越长看得越远，但计算量也越大</td></tr>
+<tr><td>0.3 × 速度²</td><td>在④的代价上再加一项：也节省速度（权重0.3）。使其在目标附近不发生晃动</td></tr></table>
+<div class="calc"><p><b>用数字试一次</b></p><p>小车在2.0 m，计划的第一个踏板是 +0.6，所以踩了。但风把它推了 −0.3。</p><p>按原计划，下一位置应该约为2.6，但实际测量是2.3。</p><p>重新计算后，从2.3出发得到新计划。若坚持原计划，0.3的差距会不断累积。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 剩下的计划不是扔掉，而是用来“检查当前这一步是否合适”，对吧！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>爬山时画好通向山顶的路线，但实际上只迈出眼前一步，再重新看路。如果滑倒了，就在那个位置重新规划。</p><p class="lim">这个例子的局限：人大致看几步之后，而MPC会精确计算每秒的N步代价。</p></div>
+<div><span class="tag nn">在控制工程中</span><p>图中原文的“Solves a finite-horizon optimization at each time step”正是这件事。每次都把新测量值放进计算，就产生了反馈，因此能扛住风之类的干扰。</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">MPC组汇报</span></b><p>这是MPC组的成果！紫色虚线是当前的计划。能看到它每秒都重新画出来吧？</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分</span></b><p>计划一旦定下就一直走到底！算10次太浪费了。</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">评分</span></b><p>那就按“一次计划”按钮，把风调大看看在哪里停下。</p></div></div>
+</div>
+<div class="panel"><h3>实验⑤ MPC组成果 — 每秒重新规划的计划</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="轨道上的小车和目标，紫色虚线计划每秒重新绘制的动画"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="小车位置与目标的时间图"></canvas><span>位置（紫）· 目标（红）</span></div><div class="mfig"><canvas id="cv5u" aria-label="踏板大小与围栏带图"></canvas><span>踏板 u · 灰带 = 围栏</span></div><div class="mfig"><canvas id="cv5c" aria-label="两种方式累计偏离的柱状图"></canvas><span>累计偏离比较</span></div></div>
+<p class="hint">小车（紫色方块）跟随目标（红色旗子）。绿色箭头 = 风。目标每12秒变化一次，轨道为 −9~+9 m，碰到边缘就停。<b>一次计划坚持</b> = 只在目标变化的瞬间规划12步计划，之后不使用新测量位置的方式。</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="规划方式"><button class="bt" id="m5r" aria-pressed="true">每秒重新计算（MPC）</button><button class="bt" id="m5o" aria-pressed="false">坚持一次计划</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2的预测步数 N</label><span class="val" id="n5o">8步</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">风的强度</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3的围栏</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">开启 X1 风估计</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">暂停</button><button class="bt" id="rs5">从头开始</button></div>
+<div class="read">
+<div class="row3"><span>当前偏离距离</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>平均偏离距离</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>越过围栏的次数</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>向一侧偏移</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>任务</strong> ① 风为0.3以上时，比较两种方式的平均偏离。② 比较 N = 1 与 N = 10——目标变化时哪一个更少冲过头？③ 把围栏缩到 ±0.4，确认越界次数仍为0。加分题：风为0.3时开启“X1的风估计”，观察“向一侧偏移”。<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公开 X2<span class="team">MPC组</span></b><p>（闪烁… 闪烁闪烁）</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">转述X2的话</span></b><p>这是X2的记录。N为1时，它较晚才察觉到目标前要停，于是冲过去再折回；N大时会提前刹车。不过计算量会随N增加。</p></div></div>
+<div class="aicheck"><h4>AI判断角 — 能接受这个建议吗？</h4>
+<p>运营AI建议：“MPC每秒计算，成本很高。<b>一开始算一次最优计划、之后一直用，计算量可减少90%。</b>”</p>
+<div class="opts"><button class="bt" data-a="0">接受——同样是最优计划嘛</button><button class="bt" data-a="1">确认——风吹时比较结果</button></div>
+<p class="ans" aria-live="polite">应该确认。没有风（干扰）时两种方式差不多，但在实验⑤中把风调大，“一次计划”就会随着被吹偏的量一起偏离。计算量减少的同时，必须一并报告损失了什么。</p></div>
+<div class="explain"><h4>解析 — 一旦重新计算，就产生了反馈</h4><ol>
+<li>“一次计划”只用了开始那一刻的信息，无从得知被风吹偏了多少。</li>
+<li>MPC每秒在新位置重新计算，因此会把被吹偏的量立即反映到下一个计划中。</li>
+<li>围栏包含在每次计算之中，所以无论重算多少次，踏板都不会超过限制。</li>
+<li>不过如果风<b>一直朝同一侧</b>吹，它会停在目标前稍微偏向一侧的位置（风0.3时约0.33 m）。这是因为MPC的模型里没有风，每次都按“没有风时这个踏板就够了”来计算。</li>
+<li>解决：卡尔曼团队的 X1 通过“预测速度与实际速度之差”估计风力，并将其输入 MPC 模型。这样偏差降到约 0.04 m。这是现场使用的<span class="jt" data-t="오프셋 없는 MPC">无偏移 MPC</span>的关键，也是估计与控制再次相遇的地方。</li></ol>
+<p class="lim">MPC组的局限：模型中没有的干扰（单侧风）必须估计后放进去，剩余误差才会消失。另外，本次实验假设知道小车的准确位置，实际上只能通过抖动的雷达得知。→ ⑥ 与卡尔曼组合体</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>MPC组汇报结束！“长远计划，只走一步，然后再看。”这正是在过程控制室里用了几十年的方法。</p></div></div>
+<details class="codebox"><summary>用MPC组的 Python 代码看（不懂也没关系）</summary>
+<pre><code>for t in range(steps):                 # 每秒
+    plan = solve_plan(state, target, N, fence)   # N步计划（围栏内最小代价）
+    u = plan[0]                         # 只取第一个踏板
+    state = cart_move(state, u) + wind  # 实际移动，并被风吹偏
+    # 在下一轮用新的 state 从头重新计算</code></pre>
+<p class="hint">solve_plan 内部要解把④的代价地图扩展到N维的问题。本页用“沿下坡小步前进，若越出围栏就拉回边界（投影梯度法）”来求解。</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>合体 — 把卡尔曼组的“现在”放进MPC组的“接下来”</h2></div>
+<p><span class="lvtag k">卡尔曼组</span><span class="lvtag p">MPC组</span><span class="lvtag g">方法：估计器 + 控制器串联</span><span class="lvtag">日常：自动驾驶汽车</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">自动驾驶汽车用摄像头和雷达测量前车位置，再据此决定油门。如果把抖动的数字直接用于踏板计算，乘客会有什么感受？</p></div></div>
+<div class="duo">
+<div class="why"><h4>为什么要把两者连起来</h4><ol>
+<li><b>问题情境</b>：果蝇在轨道上来回飞，我们只能通过抖动的雷达看到它。小车的踏板有限度。</li>
+<li><b>分开时的局限</b>：只有卡尔曼组，小车不会动；只有MPC组，则会直接追逐抖动的目标。</li>
+<li><b>解法</b>：雷达 → 卡尔曼滤波 → 估计位置 x̂ → MPC → 踏板 u → 小车。与图中原文下方“How They Work Together”的连接一致。</li></ol>
+<p class="upg"><b>卡尔曼团队升级</b>：合体前，卡尔曼团队改为不仅估计位置，还估计<b>速度</b>。沿用③中的五行，但数字换成 2×2 <span class="jt" data-t="행렬">矩阵</span>来计算。这样 MPC 团队拿到的不只是“当前位置”，还有“按这个速度几秒后会到哪里”。</p>
+<p class="easy"><b>用数字说</b>：雷达数字抖动 ±1.5 m时，MPC的目标每秒也跳动 ±1.5 m。放入卡尔曼估计后，目标跳得少得多，踏板也就抖得少。</p></div>
+<div class="mathbox"><h4>不擅长数学公式的助手替你提问</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 把分别做好的两个部件连起来，真的没问题吗？</p></div>
+<span class="school">用中学数学看：复合函数——前一个函数的输出是后一个函数的输入</span>
+<table class="parts"><tr><td>z → x̂</td><td>卡尔曼滤波：把雷达数字变成估计位置</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC：用估计位置 x̂ 与估计速度 ŝ 造出“i秒后目标 = x̂ + ŝ × i”，并转化为踏板</td></tr>
+<tr><td>u → 小车</td><td>小车移动，再回到开头</td></tr>
+<tr><td>分离原理</td><td>在线性模型、正态噪声、无围栏的情况下，分别做最优再连接，整体也是最优（LQG）</td></tr></table>
+<div class="calc"><p><b>用数字试一次</b></p><p>雷达连续显示 4.1、6.9、5.2（真实值约在5.4附近）。</p><p>直接放进去的话，MPC目标会从 4.1 → 6.9 → 5.2，分别跳动 2.8 m、1.7 m。</p><p>放入卡尔曼估计（前一估计 5.4，K = 0.4 简单取值）：5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49。</p><p>目标只移动 0.81 m、0.20 m（雷达是 2.8 m、1.7 m）。踏板也随之抖得少了。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 有围栏的话，“连起来也是最优”并不保证，不过实际能不能正常运行，在下面测一下就知道了！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">用日常来比喻</span><p>在晃动的车里用手拿杯子时，我们的眼睛会滤掉晃动、判断“杯子在那里”（估计），手则在手臂长度内移动（约束内的控制）。</p><p class="lim">这个例子的局限：人的大脑不会把两者分开，但工程上会分开设计再连接起来。</p></div>
+<div><span class="tag nn">在控制工程中</span><p>估计器 + 控制器的结构是机器人、无人机、电机驱动器中的标准做法。在没有围栏的线性问题中，卡尔曼滤波 + LQR 的组合理论上是最优的（LQG）。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">助手 Haru<span class="team">卡尔曼组</span></b><p>卡尔曼组的部件，连接完成！</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">MPC组</span></b><p>MPC组的部件也连接完成了！现在去追果蝇吧！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">目标兼评分</span></b><p>好，这次我亲自飞给你们看。跟着我来。</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">场景图准备中 · sc_02</span></div><figcaption>合体 — Haru（卡尔曼组）与茉雅（MPC组）接上蓝色、紫色线缆后，追踪小车开始在轨道上奔跑。X2和X3在后面看着，算盘宝在计算器上敲打。</figcaption></figure>
+<div class="panel"><h3>实验⑥ 合体模拟器 — 雷达原样 vs 卡尔曼估计</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="果蝇、雷达点、卡尔曼估计、追踪小车一起移动的轨道动画"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="果蝇、估计、小车位置的时间图"></canvas><span>果蝇（红）· 估计（蓝）· 小车（紫）</span></div><div class="mfig"><canvas id="cv6u" aria-label="踏板大小图"></canvas><span>踏板 u（抖动）</span></div><div class="mfig"><canvas id="cv6s" aria-label="实时计分板柱状图"></canvas><span>计分板（同样200秒两种方式）</span></div></div>
+<p class="hint">上方轨道：红色果蝇 · 灰色雷达点 · 蓝色环 = 卡尔曼估计 · 紫色方块 = 小车。下方环形图中当前信号经过的部件会亮起。</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="雷达、卡尔曼滤波、MPC、小车之间信号循环的动画"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="放入MPC的目标"><button class="bt" id="m6k" aria-pressed="true">放入卡尔曼估计</button><button class="bt" id="m6z" aria-pressed="false">放入原始雷达</button></div>
+<div><div class="glabel"><label for="s6">雷达噪声（标准差）</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">果蝇速度</label><span class="val" id="v6o">普通</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">暂停</button><button class="bt" id="rs6">从头开始</button></div>
+<div class="read">
+<div class="row3"><span>估计误差（与真实值）</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>小车–果蝇距离</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>踏板抖动</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>触碰围栏的时间</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>任务</strong> ① 比较两种方式的踏板抖动。② 即使把噪声增大到3 m，确认卡尔曼一侧的距离仍更短。③ 让果蝇飞快一些——哪一侧的距离会增大？<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手 Haru</b><p>请直接读取当前画面上的数字。喂入卡尔曼估计的一侧,踏板抖动为 <b id="say6a">-</b>;喂入原始雷达的一侧为 <b id="say6b">-</b>。同样的 200 秒、同样的果蝇、同样的雷达数据测得。</p></div></div>
+<div class="explain"><h4>解析 — 滤掉抖动再交给控制器,踏板才轻松</h4><ol>
+<li>直接喂入雷达时,MPC 会认真追着跳动的目标走,踏板被不断来回修改。</li>
+<li>卡尔曼估计先滤掉跳动的数字再传递,目标平滑,踏板抖动随之减少。</li>
+<li>代价是卡尔曼一队假设了"果蝇不会突然大幅转向"(Q 较小)。果蝇加速后这一假设失效,估计会滞后。此时需要把 Q 调大重新校准(评分的检查 ③)。</li></ol>
+<p class="lim">耦合的局限:Q、R 事先设定,果蝇变化后需要重新校准。另外,有约束时"分开最优 = 合起来最优"并无保证。能否顺利运行,只能像这样用模拟来测。</p></div>
+<details class="codebox"><summary>用数字看卡尔曼一队的升级 — 位置与速度两个量(不懂也没关系)</summary>
+<p>当前估计:位置 3 m,速度 1 m/秒。1 秒后预测:位置 = 3 + 1 = <b>4</b>,速度 = <b>1</b>(不变)。</p>
+<p>雷达显示 4.6,比预测领先 0.6。</p>
+<p>若算出的比例为位置 0.5、速度 0.2:位置 = 4 + 0.5 × 0.6 = <b>4.3</b>,速度 = 1 + 0.2 × 0.6 = <b>1.12</b>。</p>
+<p>雷达领先,于是判断"果蝇比想象中快",速度也稍微上调。这与 ③ 的五行顺序相同,只是为了同时处理位置、速度两个量而用 2×2 矩阵(A = [[1, 1], [0, 1]])计算。比例 0.5、0.2 是说明用的示例值。</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>评分发布 — 算盘宝的数字得分,果蝇的检查得分</h2>
+<p class="muted">所有数字都是同一随机种子下各运行 200 秒的模拟计算值(前 10 秒不计入)。评分标准与上面<a href="#task">任务与评分表</a>中事先公开的完全一致。</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">算盘宝 · 数字得分</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>主持 博士</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">果蝇 · 检查得分</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">先猜一猜(只记录,不保存):果蝇的检查项中,有几项从一开始就能通过?</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">3 项全部</button><button class="bt gs" data-g="2" aria-pressed="false">2 项</button><button class="bt gs" data-g="1" aria-pressed="false">1 项及以下</button><button class="bt primary" id="reveal">查看评分结果</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>卡尔曼队</h4><canvas id="cvS1" aria-label="卡尔曼队得分条"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>MPC 队</h4><canvas id="cvS2" aria-label="MPC 队得分条"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="两队五项评价的蛛网图"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手 Haru<span class="team">数字发布</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">检查得分</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">算盘宝<span class="team">数字得分</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">场景插图准备中 · sc_03</span></div><figcaption>评分之后——算盘宝在算盘上数着冒出的星星,果蝇研究员拿着放大镜核对检查清单,茉雅拍手,西娅最终打起了瞌睡。博士在后面欣慰地看着。</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>总结 — 六步一张表</h2>
+<div class="tw"><table class="tb"><thead><tr><th>阶段</th><th>小组</th><th>新获得的能力</th><th>核心公式与数字</th><th>局限(引出下一步的原因)</th></tr></thead><tbody>
+<tr><td>① 抖动的雷达</td><td>卡尔曼</td><td>看出噪声,知道平均的滞后</td><td>z = x + v,平均 5.03(真值 5)</td><td>没有利用置信度</td></tr>
+<tr><td>② 混合两个数字</td><td>卡尔曼</td><td>用方差定权重进行混合</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>预测从哪里来?</td></tr>
+<tr><td>③ 卡尔曼滤波</td><td>卡尔曼</td><td>预测–更新循环,连同自信度 P 一起计算</td><td>K:0.50 → 0.43 → 0.40 → 约 0.39</td><td>小车不动</td></tr>
+<tr><td>④ 提前数步计算</td><td>MPC</td><td>围栏内的最小代价计划</td><td>(1, 0.67) 代价 4.83</td><td>风会打乱计划</td></tr>
+<tr><td>⑤ 重新计算</td><td>MPC</td><td>只保留第一步,每秒重算 = 反馈</td><td>N 步计划,只用第一个踏板</td><td>假设位置已准确知道</td></tr>
+<tr><td>⑥ 合体</td><td>两者都要</td><td>估计 → 控制 的一个闭环</td><td id="sumKpi">-</td><td>有围栏时不保证最优</td></tr>
+</tbody></table></div>
+<h3>重读原图 — 哪些正确、哪些需要补充</h3>
+<div class="tw"><table class="tb"><thead><tr><th>原图表述</th><th>本页中</th><th>补充</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>没错。本页的卡尔曼滤波同样没有使用围栏(约束)</td><td>对应的一对是 MPC ↔ MHE(移动时域估计)。如果估计也需要约束,就用 MHE</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>在 ③ 中确认的性质</td><td>即使噪声不是正态分布,在线性估计器中方差也最小</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>在 ⑥ 中确认能正常工作</td><td>"拼起来也最优"(分离原理)只有在没有围栏时(LQG)才有保证</td></tr>
+</tbody></table></div>
+<h3>配对练习 — 博士的最后板书</h3>
+<div class="pairs4">
+<div><b>估计 · 无约束</b>卡尔曼滤波 (KF)</div><div class="eq">↔ 公式结构像镜子一样相似</div><div><b>控制 · 无约束</b>LQR</div>
+<div><b>估计 · 有约束</b>MHE(移动时域估计)</div><div class="eq">↔ 两者都是区间优化</div><div><b>控制 · 有约束</b>MPC</div>
+</div>
+<h3>术语对照卡</h3>
+<div class="cards">
+<div><b>状态估计</b><br>用摇晃的测量值推算看不见的真实值</div>
+<div><b>卡尔曼增益 K</b><br>向雷达靠拢的比例 = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>模型出错的程度 · 测量抖动的程度(两者都是方差)</div>
+<div><b>模型预测控制</b><br>向前算 N 步,找出围栏内的最小代价计划,只执行第一步</div>
+<div><b>约束(围栏)</b><br>踏板、速度、温度等不能越过的界限</div>
+<div><b>分离原理</b><br>线性、正态噪声、无约束时,分别设计估计和控制再拼接,整体仍然最优</div>
+</div>
+<div class="bridge gen"><h4>用 AI 来比喻 — 强化学习有何不同</h4><p>强化学习在没有模型的情况下通过反复试错学习"状态 → 行动"的规则。MPC 则每次都借助模型进行计算。模型好时 MPC 快速且安全;难以建立模型时强化学习更有优势。近来也有人研究把学习到的模型放入 MPC 的方法。</p><p class="lim">这里是简化的说法:实际中两者混合的方法很多。</p></div>
+<div class="bridge field"><h4>搬到现场去</h4><p>① 水泥窑:用软测量或卡尔曼滤波估计无法直接测量的窑内温度,在燃料和风的限制内用 MPC 调节。② 无人机:用卡尔曼滤波滤掉抖动的 IMU 数据,在电机限制内保持姿态。③ 台风预报:同化观测数据到计算中时使用集合卡尔曼滤波。</p><p class="lim">这种连接的局限:实际系统有数十到数百个状态且是非线性的,因此会使用 EKF、UKF 或非线性 MPC。</p></div>
+<details class="codebox teach" id="teach"><summary>讲者备注 — 在课堂上使用时(展开)</summary>
+<h4>两节课的安排(50 分钟 × 2)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>课次</th><th>范围</th><th>时间分配</th><th>核心提问</th></tr></thead><tbody>
+<tr><td>第 1 课</td><td>面向初次接触的人 · 作业 · ①~③(卡尔曼队)</td><td>导入 5 分钟,① 10 分钟,② 15 分钟,③ 15 分钟,小测 5 分钟</td><td>"平均数取得多,为什么会滞后?" "什么时候不能 100% 相信雷达?"</td></tr>
+<tr><td>第 2 课</td><td>④~⑥(MPC 队)· 评分 · 总结</td><td>④ 12 分钟,⑤ 12 分钟,⑥ 12 分钟,评分与总结 10 分钟,小测 4 分钟</td><td>"没有围栏时明明有更便宜的答案,为什么选不了?" "风只朝一侧吹呢?"</td></tr>
+</tbody></table></div>
+<h4>任务答案调节(演示用)</h4>
+<ul>
+<li>① 噪声 1.0 m 时平均个数 3 个 → 误差最小。开启急转弯 + 15 个 → 滞后约 3.5 m。</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30、R 2.25 → 误差 66%,带内 91%。Q 0 → 带外 92%。"按手算条件" → K 0.50、0.43、0.40。</li>
+<li>④ "按围栏内最优"按钮 → (1, 0.67),4.83。λ 0 → 无围栏时 (3, −3)。围栏 ±0.5 → ★ 在边界上。</li>
+<li>⑤ 风 0.3 → 每秒重算 1.34 m vs 一次计划 5.45 m。N 1 → 超过 3 m,N 10 → 0.7 m。开启风估计 → 偏移 0.33 → 0.04 m。</li>
+<li>⑥ "原始雷达" → 抖动 1.00 vs 卡尔曼 0.41,碰到围栏的时间 43% vs 1%。果蝇快速 → 卡尔曼更远(因为 Q 小)。</li>
+</ul>
+<p class="hint">数字是固定种子的模拟值,每次都一样。请先问学生"为什么会这样",而不是先给数字,并把三处 AI 判断角落用作讨论的起点。</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>前一篇</span><b>追踪大作战 ①·②</b>协变导数 · 追踪无人机与万向节锁 →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>一起看</span><b>数据科学家的贝叶斯统计</b>②的混合 = 先验 × 证据 → 后验 →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>一起看</span><b>围栏内的最优点</b>④的围栏与同一幅图 →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>一起看</span><b>时间序列三部曲</b>隐状态(HMM)与卡尔曼滤波 →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>现场</span><b>用 AI 优化水泥生产工序</b>窑·软测量 →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>现场</span><b>台风路径为何难预测</b>数据同化与天气 AI →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>结语</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三句话:① 卡尔曼滤波只按可信程度混合计算与测量,从而算出"此刻"。② MPC 在围栏内向前算几步,只执行第一步。③ 把两者连起来,即使用摇晃的眼睛也能平稳地追踪。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>数字少了,星星就如实给了。下次用两个状态的更大投资再来!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>只要记住:模型出错时,误差带也会撒谎。下一局的怀疑由我负责。</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">实习生西娅</b><p>表格整理……完成了……(点头)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">实习生茉雅</b><p>大家辛苦了!要不要喝杯茶?X2、X3 也一起!</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">助手 Haru</b><p>今天的数字都是画面计算的原样。请再用小测验确认一次。</p></div></div>
+</div>
+</div></section>

@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "ja", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>揺れるレーダー — 平均だけ取ると、なぜ遅れるのか</h2></div>
+<p><span class="lvtag k">カルマンチーム</span><span class="lvtag g">方法：測定ノイズを見る · 移動平均</span><span class="lvtag">日常：体重計を三回量る</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">工場の温度計が1秒ごとに24.8、25.3、24.6、25.9度と示しています。本当の温度は何度でしょうか？ そして温度が急に上がり始めたらどうでしょう？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜこの方法（測定ノイズを見る）から始めるのか</h4><ol>
+<li><b>문제 상황</b>: 레이더 숫자는 진짜 위치 주변에서 위아래로 흔들립니다. 이 흔들림을 <span class="jt" data-t="측정 잡음">측정 잡음</span>이라고 부릅니다.</li>
+<li><b>먼저 떠오르는 방법</b>: 최근 숫자 몇 개의 평균을 내면 흔들림이 줄어듭니다. 이것이 <span class="jt" data-t="이동 평균">이동 평균</span>입니다.</li>
+<li><b>残る問題</b>：ショウジョウバエが向きを変えると、平均は古い数字を引きずるので遅れます。多く集めるほど、もっと遅れます。</li></ol>
+<p class="easy"><b>数字で言うと</b>：1、2、3、4、5と一歩ずつ進むショウジョウバエを、直近5個の平均で見ると3が出ます。本当は5なのに、2だけ遅れています。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> z = x + v … レーダーの数字は二つを足したものなんですか？</p></div>
+<span class="school">学校の数学で見ると：平均と分散（統計）、正規分布</span>
+<table class="parts"><tr><td>x</td><td>ショウジョウバエの本当の位置。わたしたちには分かりません</td></tr>
+<tr><td>v</td><td>レーダーのノイズ。毎回ちがって +、− に揺れます。平均は 0</td></tr>
+<tr><td>z</td><td>レーダーが示す数字 = 本当の値 + ノイズ</td></tr>
+<tr><td>R</td><td>ノイズ v の分散。ノイズの散らばり具合</td></tr></table>
+<div class="calc"><p><b>数字で一度やってみる</b></p><p>本当の位置 x = 5 にノイズ +0.8、−1.1、+0.4が乗ると、レーダーは5.8、3.9、5.4を示します。</p><p>三つの数字の平均 = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03。</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 止まっていれば平均が最強、動くと平均が遅れるんですね！</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>体重計を三回量って平均を取れば信用できます。でも一か月分の体重をすべて平均すると、最近落ちた2 kgが見えにくくなります。</p><p class="lim">この例の限界：体重はゆっくり変わりますが、ショウジョウバエは1秒で向きを変えます。</p></div>
+<div><span class="tag nn">推定理論では</span><p>측정값 z를 그대로 믿지 않고, 진짜 상태 x를 "숨은 값"으로 봅니다. 숨은 값을 흔들리는 측정으로 맞히는 일을 <span class="jt" data-t="상태 추정">상태 추정</span>이라고 합니다.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">インターンのシア<span class="team">カルマンチーム · レーダーの読み取り</span></b><p>レーダーの数字を順番に読み上げますね。灰色の点がレーダー、赤い点が本当のショウジョウバエです。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>平均は多く取るほどいいんだ！ 15個の平均でいこう。数字が大きいほど頼もしい。</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>ほんと？ わたしが向きを変えたとき、その平均線がどこにあるか見てごらん。下のつまみを回してみて。</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">場面の絵は準備中 · sc_01</span></div><figcaption>レーダー画面の前のカルマンチーム — シアが数字を読み、ハルが書き留め、X1がノイズのつまみをいじっています。</figcaption></figure>
+<div class="panel"><h3>実験① 揺れるレーダー — 平均はいくつ取るのがよいか</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="レール上のショウジョウバエの本当の位置、レーダーの点、移動平均の線が時間とともに描かれるグラフ"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="レーダー誤差の棒の分布"></canvas><span>レーダーの誤差の分布（棒）· 本当の値との差</span></div><div class="mfig"><canvas id="cv1b" aria-label="レーダーと移動平均の平均誤差の棒の比較"></canvas><span>平均誤差の比較（小さいほど良い）</span></div></div>
+<p class="hint">赤い線 = 本当の位置、灰色の点 = レーダー、緑の線 = 移動平均。画面は40秒分を流し続けて見せます。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">レーダーのノイズの大きさ（標準偏差）</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">平均する個数</label><span class="val" id="nw1o">5個</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">停止</button><button class="bt" id="tw1" aria-pressed="false">ショウジョウバエの急旋回をオン</button></div>
+<div class="read">
+<div class="row3"><span>レーダーの平均誤差</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>移動平均の誤差</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>向きを変えるときの遅れ</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>ミッション</strong> ① 平均誤差がいちばん小さくなる個数を見つけてください。② 急旋回をオンにして、15個の平均の遅れを確かめてください。<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公開 X1<span class="team">カルマンチーム</span></b><p>（ピッ… ピピッ）</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">インターンのシア<span class="team">X1の言葉を訳す</span></b><p>X1が「個数を増やすと揺れは減るけど、急旋回のときは遅れが大きくなる」と書いてきました。確認しました。</p></div></div>
+<div class="aicheck"><h4>AI判断コーナー — この報告を信じてよいか？</h4>
+<p>位置分析AIの報告：「直近15個の平均に変えると、<b>揺れが60%減りました</b>。今後は常に15個の平均を使ってください。」</p>
+<div class="opts"><button class="bt" data-a="0">信じる — 揺れが大きく減ったのだから</button><button class="bt" data-a="1">確かめる — 向きを変えるときも測ってみる</button></div>
+<p class="ans" aria-live="polite">確かめる方が正しいです。揺れ（分散）は減りましたが、実験①で急旋回をオンにすると、15個の平均は本当の位置より大きく遅れます。「揺れの減少」と「遅れ」を一緒に報告しない数字は、半分しか言っていないのです。</p></div>
+<div class="explain"><h4>解説 — 揺れと遅れは引き換えになる</h4><ol>
+<li>個数を増やすと、ノイズどうしが打ち消し合って揺れは減ります。</li>
+<li>しかし古い数字も同じ重みで混ざるので、ショウジョウバエが動くと平均は遅れます。</li>
+<li>移動平均は「レーダーがどれくらい揺れるか」「ショウジョウバエがどれくらい速く動くか」を使いません。ただ個数だけを決めています。</li></ol>
+<p class="lim">この段階の限界：レーダーがどれくらい信用できるか、ショウジョウバエがどう動くかという情報を捨てています。→ ② 信じられる分だけ混ぜる</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>仕事で「平均を取ったら安定した」という報告を受けたら、変化があったとき何秒遅れるかも一緒に聞いてください。最初はみんな揺れだけ見ます。大丈夫です。</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>二つの数字を混ぜる — 信じられる方へ少しずつ寄る</h2></div>
+<p><span class="lvtag k">カルマンチーム</span><span class="lvtag g">方法：分散で重みを決める</span><span class="lvtag">日常：二つの時計が違う時刻を指すとき</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">カーナビは「今20 m地点」と計算しましたが、GPSは「22 m」と言います。どちらを信じるべきでしょうか？ 両方を少しずつ信じるなら、それぞれどれくらいずつでしょう？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜこの方法（分散で重みを決める）を使うのか</h4><ol>
+<li><b>問題の状況</b>：手元に数字が二つあります。計算で得た数字（予測）とレーダーの数字（測定）です。</li>
+<li><b>前の方法の限界</b>：移動平均はすべての数字に同じ重みを与えました。どちらがより信じられるかは使いませんでした。</li>
+<li><b>解決策</b>：不確かさ（分散）が小さい方により大きな重みを与えます。二つの分散が同じなら、ちょうど真ん中です。</li></ol>
+<p class="easy"><b>数字で言うと</b>：計算の20（分散4）とレーダーの22（分散4）は21に混ぜ、レーダーが分散1で、より正確なら21.6に混ぜます。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 混ぜた値 = 予測 + 割合 ×（レーダー − 予測）… 割合はどう決めるんですか？</p></div>
+<span class="school">学校の数学で見ると：内分点、分数の比</span>
+<table class="parts"><tr><td>x̂⁻</td><td>予測値（計算で得た位置）。ここでは20</td></tr>
+<tr><td>P⁻</td><td>予測の分散（計算がどれくらい不確かか）。ここでは4</td></tr>
+<tr><td>z, R</td><td>レーダーの数字 22 とその分散 4</td></tr>
+<tr><td>割合</td><td>P⁻ ÷ (P⁻ + R) — 自分の不確かさが全体に占める割合</td></tr></table>
+<div class="calc"><p><b>数字で一度やってみる</b></p><p>割合 = 4 ÷ (4 + 4) = 0.5</p><p>混ぜた値 = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>混ぜた後の分散 = (1 − 0.5) × 4 = <b>2</b> → 最初の4の半分</p><p>レーダーの分散が1なら：割合 = 4 ÷ 5 = 0.8、混ぜた値 = 20 + 0.8 × 2 = <b>21.6</b>、分散 = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> レーダーが正確なほど割合は1に近づき、混ぜた後の分散はどちらよりも小さくなるんですね！</p></div>
+<p class="namebox">この比率につけられた名前が<b><span class="jt" data-t="칼만 이득">カルマンゲイン</span> K</b>です。名前は最後につけただけで、やっていることは上の割り算ひとつです。</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>壁の時計は3時10分、スマホは3時12分を指しています。スマホは通信で合わせているので、より信頼できますよね。それなら「3時11分」よりスマホ寄りの「3時12分近く」に決めます。</p><p class="lim">この例の限界：時計はどれくらい信用できるかを数字で書き残しませんが、カルマンフィルタは分散という数字で書き残します。</p></div>
+<div><span class="tag nn">統計では</span><p>二つの正規分布をかけ合わせると、また正規分布になります。その真ん中が上の混ぜた値、その分散が混ぜた後の分散です。ベイズ統計の「事前 × 証拠 → 事後」を正規分布で表したものです。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手ハル<span class="team">カルマンチーム リーダー</span></b><p>下の二つの分散のつまみを動かしてみてください。混ぜた値がどちらへ引っ張られるかが、釣り鐘型のグラフで見えます。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>レーダーが数字をくれるのに、なぜ混ぜるの？ レーダーを100%信じれば終わりじゃない？</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>では、レーダーの分散を大きくしてみて。それでも100%信じるのがいいか。</p></div></div>
+</div>
+<div class="panel"><h3>実験② 二つの数字を混ぜる — 釣り鐘型で見るカルマンゲイン</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="予測、レーダー、混ぜた値の三つの釣り鐘型分布のグラフ"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="カルマンゲインを表す半円のゲージ"></canvas><span>カルマンゲイン K のゲージ（0 = 予測だけ、1 = レーダーだけ）</span></div><div class="mfig"><canvas id="cv2b" aria-label="予測、レーダー、混ぜた値の分散の棒"></canvas><span>分散の比較（小さいほど確か）</span></div></div>
+<p class="hint">青い釣り鐘 = 予測20、灰色の釣り鐘 = レーダー、緑の釣り鐘 = 混ぜた値。釣り鐘が細いほど確かです。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">予測の分散 P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">レーダーの分散 R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">レーダーの数字 z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>カルマンゲイン K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>混ぜた値 x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>混ぜた後の分散 P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>ミッション</strong> ① 混ぜた値がちょうど21.6になるようにしてください（z = 22）。② Kを0.2未満にしてみてください。どんなレーダーのときでしょうか？<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手ハル</b><p>レーダーの分散が大きくなるとKは0のほうへ、予測の分散が大きくなるとKは1のほうへ動きます。そして混ぜた後の分散は、いつも二つのうち小さいほうよりもさらに小さくなります。</p></div></div>
+<div class="explain"><h4>解説 — 信じられる分だけ寄っていく</h4><ol>
+<li>割合 K = P⁻ ÷ (P⁻ + R)。予測が不確かなほど（P⁻ が大きい）、レーダーの方へ多く寄ります。</li>
+<li>混ぜた値 = 予測 + K ×（レーダー − 予測）。かっこの中は「レーダーが予測からどれくらい違うか」です。</li>
+<li>混ぜた後の分散 = (1 − K) × P⁻。情報が一つ増えたので、必ず減ります。</li></ol>
+<p class="lim">この段階の限界：一度しか混ぜていません。ショウジョウバエは動き続け、レーダーも1秒ごとに新しい数字をくれます。次の予測はどう作るのでしょうか？ → ③ 予測と更新のくり返し</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>K = 0.8という数字は「今回はレーダーを80%信じた」という意味です。数字一つで判断の根拠が残る、というのがこの方法の強みです。</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>カルマンフィルタ完成 — 予測し、混ぜ、また予測する</h2></div>
+<p><span class="lvtag k">カルマンチームの発表</span><span class="lvtag g">方法：予測–更新のくり返し（再帰推定）</span><span class="lvtag">日常：真っ暗な部屋で歩数を数えながら歩く</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">トンネルに入った車のカーナビは、GPSが切れても位置を動かして表示し続けます。何で計算するのでしょうか？ そしてトンネルを出たら何をするのでしょうか？</p></div></div>
+<div class="duo">
+<div class="why"><h4>なぜこの方法（予測–更新のくり返し）を使うのか</h4><ol>
+<li><b>問題の状況</b>：1秒ごとに新しいレーダーの数字が届きます。そのたびに「混ぜるための予測値」が必要です。</li>
+<li><b>前の方法の限界</b>：②では予測20を与えられた数字として受け取りました。その予測をどこから得るかは決めていませんでした。</li>
+<li><b>解決策</b>：前回混ぜた値から、「ショウジョウバエは1秒におよそ1 m進む」というモデルで次の位置を計算（予測）し、レーダーが来たら混ぜます（更新）。これを続けてくり返します。</li></ol>
+<p class="easy"><b>数字で言うと</b>：前の位置 1.5 → 予測 2.5 → レーダー 3.2 と混ぜて 2.8 → 予測 3.8 → … のように、二つの動作を交互に行います。</p></div>
+<div class="mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 式が五行もあります！ P⁻ = P + Q はなぜ足すんですか？</p></div>
+<span class="school">学校の数学で見ると：漸化式（数列）、一次関数</span>
+<table class="parts"><tr><td>予測 ①</td><td>x̂⁻ = x̂ + 1 — 前の位置に、1秒で進んだ距離 1 m を足す</td></tr>
+<tr><td>予測 ②</td><td>P⁻ = P + Q — 計算は風のせいで外れうるので、不確かさが Q ぶん増える</td></tr>
+<tr><td>更新 ①</td><td>K = P⁻ ÷ (P⁻ + R) — ②の割合</td></tr>
+<tr><td>更新 ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — 混ぜた値</td></tr>
+<tr><td>更新 ③</td><td>P = (1 − K) × P⁻ — 混ぜた後の分散</td></tr></table>
+<div class="calc"><p><b>数字で一度解いてみる</b>（最初 x̂ = 0、P = 3、Q = 1、R = 4）</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>蝿</th><th>予測 x̂⁻</th><th>P⁻</th><th>K</th><th>レーダー z</th><th>混ぜた値 x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P は 4 → 3 → 2.71 と減り、K も 0.50 → 0.43 → 0.40 と少しずつ落ち着いていきます。回し続けると、K はおよそ 0.39 に留まります。</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">ハル</b> 五行は、実は「足し算二回と、②の混ぜ三行」だったんですね！</p></div>
+<p class="namebox">この反復全体につけられた名前が<b><span class="jt" data-t="칼만 필터">カルマンフィルター</span></b>です。図の原本の式 x̂⁻ = Ax̂ + Bu を、ここでは A = 1、Bu = 1 m、H = 1 として単純に見ています。</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">日常で言えば</span><p>暗い部屋で「一歩およそ70 cm」と数えながら歩くと(予測)、手に壁が当たったとき位置を直します(更新)。歩数が増えるほど自信がなくなる、それがP⁻ = P + Qです。</p><p class="lim">この例の限界：人は感覚で直しますが、カルマンフィルターはどれだけ直すかをKで計算します。</p></div>
+<div><span class="tag nn">制御工学では</span><p>図の原本にある五つの式そのままです。状態が複数（位置・速度）あるときは、数の代わりに<span class="jt" data-t="행렬">行列</span>で同じ計算をします。ノイズが正規分布で、モデルが線形なら、この方法は誤差の分散を最も小さくします。</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">助手ハル<span class="team">カルマンチーム発表</span></b><p>カルマンチームの成果です！下の輪の図で、今どの行を計算しているかが光ります。シアが表に一行ずつ書き込みます。</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>QもRも0にすれば一番確実じゃない？不確かさは0が一番いいでしょ！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>その取っ手は「わからないことをわからないと書く場所」だよ。本当より小さく書くとどうなるか見てみて。</p></div></div>
+</div>
+<div class="panel"><h3>実験③ カルマンチームの成果 — 予測-更新の輪を一歩ずつ</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="真の位置、レーダー、カルマン推定と不確かさの帯が描かれる時系列グラフ"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="予測と更新の段階が順に光る輪の図"></canvas><span>今計算中の行 (予測 → 更新の輪)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="カルマンゲインKと分散Pが時間とともに落ち着く線グラフ"></canvas><span>K(ピンク)とP(オレンジ)が落ち着く様子</span></div></div>
+<p class="hint">赤い線 = 真値、灰色の点 = レーダー、青い線 = カルマン推定、青い帯 = 推定 ± 2√P (95%前後)。</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1の取っ手Q — モデルがどれだけ外れうるか</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1の取っ手R — レーダーのゆらぎ(チームが書いた値)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">停止</button><button class="bt" id="st3">一歩</button><button class="bt" id="rs3">最初から</button><button class="bt" id="hand3">手計算の条件で (Q 1, R 4)</button></div>
+<p class="note">既定値(Q 0.15, R 2.25)は上の手計算の表(Q 1, R 4)とは違います。「手計算の条件で」を押すと、表のK列が0.58 → 0.50, 0.43, 0.40となり手計算と一致します。レーダーの数値はシミュレーションの値なので、x̂の列は異なります。</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>蝿</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>レーダーの誤差</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>カルマン推定の誤差</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>帯の中に入った割合</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>ミッション</strong> ① カルマン推定の誤差をレーダーの誤差の70%より下に。 ② Qを0にすると — 推定はどうなる？ ③ 帯の中の割合が90〜98%になるよう合わせる。<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公開 X1<span class="team">カルマンチーム</span></b><p>(ピッ！ピピ… キラッ)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">インターンのシア<span class="team">X1の言葉を訳す</span></b><p>X1の報告を順に申し上げます。Qを0にすると、推定はモデルだけを信じて意地を張り、真値から離れていきます。帯は狭いのに、真値が帯の外にあるそうです。「自信満々に外す」と書かれています。</p></div></div>
+<div class="aicheck"><h4>AI判断コーナー — このグラフを信じていいのか？</h4>
+<p>推定AIの報告：「不確かさの帯が±0.1 mと非常に狭いです。<b>位置精度±0.1 mを保証</b>します。」</p>
+<div class="opts"><button class="bt" data-a="0">信じる — 帯が狭いから正確だ</button><button class="bt" data-a="1">確認する — 真値が帯に入る割合からみる</button></div>
+<p class="ans" aria-live="polite">確認するほうが正しいです。Pはチームが入れたQとRで計算した「自分で見積もった自信」です。実験③でQを0にすると帯は狭くなりますが、真値は帯の外に出ます。帯に入る割合が95%前後かどうかを、実際の記録で確かめる必要があります。</p></div>
+<div class="explain"><h4>まとめ — カルマンフィルターは「自信まで一緒に計算する繰り返し」</h4><ol>
+<li>予測：モデルで次の位置を計算し、わからない分Qだけ自信を下げます。</li>
+<li>更新：レーダーが来たら、Kの分だけ動き、自信を上げます。</li>
+<li>QやRを本当より小さく入れると帯は狭くなるのに外れます。大きく入れると帯は広く鈍くなります。実際の記録に合わせる作業をチューニングといいます。</li></ol>
+<p class="lim">カルマンチームの限界：位置はよく当てましたが、台車を動かす仕事はしていません。そして台車のペダルには限界があります。→ MPCチーム ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>カルマンチームの発表は終わり！まとめると、カルマンフィルターは数字ひとつではなく「数字と、その数字をどれだけ信じるか」を一緒に渡します。ここまで来たら半分以上です。少し休んでも大丈夫ですよ。</p></div></div>
+<details class="codebox"><summary>カルマンチームのPythonコードで見ると（知らなくても大丈夫です）</summary>
+<pre><code>x, P = 0.0, 3.0            # 最初の推定と不確かさ
+for z in radar:             # レーダーの数字が来るたびに
+    x, P = x + 1.0, P + Q   # 予測：1 m進む、不確かさはQだけ増える
+    K = P / (P + R)         # 割合 = カルマンゲイン
+    x = x + K * (z - x)     # 更新：レーダーの方へKだけ
+    P = (1 - K) * P         # 混ぜた後の不確かさ</code></pre>
+<p class="hint">一行ずつ：最初の値を決める → 数字が来るたびに → 予測の二行 → 更新の三行。上の手計算の表と同じ順番です。</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

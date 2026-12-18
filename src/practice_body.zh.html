@@ -1,0 +1,65 @@
+<body>
+<nav class="top" aria-label="章节快速导航"><div class="row"><a class="logo" href="../">追踪大作战③</a><div class="links"><a href="../#lv1">① 雷达</a><a href="../#lv3">③ 卡尔曼滤波器</a><a href="../#lv5">⑤ 重新计算</a><a href="../#lv6">⑥ 合体</a><a href="../#sum">总结</a><a href="#top">实战练习场</a></div></div></nav>
+<header class="hero" id="top"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice_body.html", "en": "practice_body.en.html", "zh": "practice_body.zh.html", "ja": "practice_body.ja.html", "uz": "practice_body.uz.html", "ru": "practice_body.ru.html", "vi": "practice_body.vi.html"}, "cur": "zh", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><div class="wrap">
+<span class="kicker">最后一章 · 实战练习场 · 在现场运用卡尔曼滤波器与MPC</span>
+<h1>实战练习场 — 在水泥窑、无人机、台风中亲自运营</h1>
+<p class="lead">正文中卡尔曼组与MPC组造出的两个零件，被装到三个现场上。绿色把手是无法改变的现场条件，蓝色把手是你的决定。看着成绩单和两张图做出决定，并通过任务清单。</p>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">博士<span class="team">主持</span></b><p>今天你就是运营者。所有数字都是用于说明的模型，与真实现场数值不同。但“要权衡什么”与现场一样。</p></div></div>
+</div>
+<p class="prevlinks">返回正文：<a href="../">追踪大作战③ 现在在哪、下一步去哪</a></p>
+</div></header>
+<section class="blk"><div class="wrap">
+<div class="ptabs" role="tablist" aria-label="选择现场">
+<button class="bt" role="tab" id="tab_kiln" aria-controls="pane_kiln">🏭 水泥窑</button>
+<button class="bt" role="tab" id="tab_drone" aria-controls="pane_drone">🚁 无人机悬停</button>
+<button class="bt" role="tab" id="tab_typhoon" aria-controls="pane_typhoon">🌀 台风观测融合</button>
+</div>
+<div class="pane" id="pane_kiln" role="tabpanel" aria-labelledby="tab_kiln"></div>
+<div class="pane" id="pane_drone" role="tabpanel" aria-labelledby="tab_drone"></div>
+<div class="pane" id="pane_typhoon" role="tabpanel" aria-labelledby="tab_typhoon"></div>
+<div class="explain wrapup"><h4>总结 — 三个现场共同提出的问题</h4>
+<p>在水泥窑里决定“相信传感器多少”，在无人机上决定“看多远”，在台风中决定“对模型怀疑多少”。三者的答案都不在两端，而是在中间某处。过度相信或过度怀疑、过短或过长地看，成本都会上升。卡尔曼滤波器的 Q·R 与 MPC 的 N·λ，归根结底是用数字记录“我们对现场了解多少”的地方。</p>
+<p class="lim">模型的局限：三个现场都是只有一两个状态的非常简单的模型。真实的水泥窑、无人机与台风预报有数十到数百万个状态且是非线性的，因此会使用 EKF·UKF·集合卡尔曼滤波器与非线性 MPC。数字仅为教学示例，不能作为工艺操作、投资或安全判断的依据。</p></div>
+</div></section>
+<footer id="foot"><div class="wrap">
+<p>作者 · 安相善(<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>)· M-Robo 公司 CEO</p>
+<p>角色图：adminmrobo/fruitfly-lab-expressions @ 86d04ac。角色设定与图片未经版权所有者许可不得使用。</p>
+</div></footer>

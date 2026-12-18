@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "ru", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>Дрожащий радар — почему одно среднее отстаёт</h2></div>
+<p><span class="lvtag k">команда Калмана</span><span class="lvtag g">метод: смотрим на шум измерения · скользящее среднее</span><span class="lvtag">в быту: три взвешивания на весах</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Заводской термометр каждую секунду показывает 24.8, 25.3, 24.6, 25.9 градуса. Какова настоящая температура? А если она вдруг начнёт резко расти?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем начинать с этого метода (разбор шума измерения)</h4><ol>
+<li><b>Проблема</b>: показания радара колеблются вверх и вниз около истинного положения. Такое колебание называют <span class="jt" data-t="측정 잡음">шумом измерения</span>.</li>
+<li><b>Первый напрашивающийся способ</b>: усреднить несколько последних показаний, и колебание уменьшится. Это <span class="jt" data-t="이동 평균">скользящее среднее</span>.</li>
+<li><b>Остаётся проблема</b>: если муха резко меняет направление, среднее тянет за собой старые числа и отстаёт. Чем больше усредняем, тем сильнее отставание.</li></ol>
+<p class="easy"><b>На числах</b>: муха идёт шагами 1, 2, 3, 4, 5. Среднее последних пяти даёт 3, хотя настоящее 5 — отстаёт на 2.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> z = x + v… то есть число радара — это сумма двух вещей?</p></div>
+<span class="school">в школьной математике: среднее и дисперсия (статистика), нормальное распределение</span>
+<table class="parts"><tr><td>x</td><td>Настоящее положение мухи. Мы его не знаем</td></tr>
+<tr><td>v</td><td>Шум радара. Каждый раз прыгает с + или −. Среднее — 0</td></tr>
+<tr><td>z</td><td>число, которое показал радар = настоящее + шум</td></tr>
+<tr><td>R</td><td>дисперсия шума v. Насколько сильно разбросан шум</td></tr></table>
+<div class="calc"><p><b>Попробуем на числах</b></p><p>Если настоящее положение x = 5, а к нему добавляются шумы +0.8, −1.1, +0.4, радар покажет 5.8, 3.9, 5.4.</p><p>Среднее трёх: (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03.</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Если стоит — среднее лучше всего, а если движется — среднее опаздывает!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>Если взвешиться три раза и взять среднее, результат надёжен. Но если усреднить вес за месяц, пропадает из виду недавно сброшенный килограмм 2.</p><p class="lim">Ограничение этого примера: вес меняется медленно, а муха за секунду может развернуться.</p></div>
+<div><span class="tag nn">в теории оценивания</span><p>Не доверяя измерению z напрямую, считаем истинное состояние x "скрытым" значением. Восстановление скрытого значения по колеблющимся измерениям называют <span class="jt" data-t="상태 추정">оценкой состояния</span>.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">стажёрка Сия<span class="team">команда Калмана · считывание радара</span></b><p>Сейчас по порядку прочитаю числа радара. Серые точки — радар, красная точка — настоящая муха.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка</span></b><p>Чем больше усредняем, тем лучше! Давайте по 15. Чем больше число, тем надёжнее.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">оценка</span></b><p>Правда? Посмотри, где окажется эта линия среднего, когда я поменяю направление. Крути ручку внизу.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">иллюстрация сцены в работе · sc_01</span></div><figcaption>Команда Калмана перед экраном радара: Сия читает числа, Хару записывает, а X1 крутит ручку шума.</figcaption></figure>
+<div class="panel"><h3>Опыт ① Дрожащий радар — сколько точек усреднять</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="График, где во времени рисуются настоящее положение мухи, точки радара и линия скользящего среднего"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="столбчатое распределение ошибок радара"></canvas><span>распределение ошибок радара (столбцы) · разница с настоящим</span></div><div class="mfig"><canvas id="cv1b" aria-label="сравнение средних ошибок радара и скользящего среднего"></canvas><span>сравнение средней ошибки (меньше — лучше)</span></div></div>
+<p class="hint">Красная линия = настоящее положение, серые точки = радар, зелёная линия = скользящее среднее. Экран непрерывно показывает 40 секунд.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Сила шума радара (стандартное отклонение)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">Сколько точек усреднять</label><span class="val" id="nw1o">5 шт.</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">Пауза</button><button class="bt" id="tw1" aria-pressed="false">Включить резкий поворот мухи</button></div>
+<div class="read">
+<div class="row3"><span>средняя ошибка радара</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>средняя ошибка скользящего среднего</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>отставание при смене направления</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>Задание</strong> ① Найдите количество точек, при котором средняя ошибка минимальна. ② Включите резкий поворот и проверьте отставание при усреднении по 15.<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Неизвестный X1<span class="team">команда Калмана</span></b><p>(пи-пи… пи-пи-пи)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">стажёрка Сия<span class="team">перевод слов X1</span></b><p>X1 написал, что при увеличении числа точек дрожание уменьшается, но при резком повороте отставание растёт. Проверено.</p></div></div>
+<div class="aicheck"><h4>Угол ИИ-суждения — можно ли верить этому отчёту?</h4>
+<p>Отчёт ИИ по положению: «при переходе на среднее по 15 <b>дрожание снизилось на 60%</b>. Впредь всегда используйте среднее по 15».</p>
+<div class="opts"><button class="bt" data-a="0">Верю — дрожание сильно снизилось</button><button class="bt" data-a="1">Проверяю — смотрю и при смене направления</button></div>
+<p class="ans" aria-live="polite">Проверять надо. Дрожание (дисперсия) снизилось, но в опыте ① при резком повороте среднее по 15 сильно отстаёт от настоящего положения. Отчёт, где не сказано и о снижении дрожания, и об отставании, — это полуправда.</p></div>
+<div class="explain"><h4>Разбор — дрожание и отставание меняются местами</h4><ol>
+<li>Если увеличивать число точек, шумы взаимно гасятся и дрожание падает.</li>
+<li>Но старые числа тоже входят с тем же весом, поэтому при движении мухи среднее отстаёт.</li>
+<li>Скользящее среднее не учитывает, насколько радар надёжен и как движется муха. Оно выбирает только количество точек.</li></ol>
+<p class="lim">Ограничение этого шага: выбрасываются сведения о том, насколько радар надёжен и как движется муха. → ② Смешивание по доверию</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>Получив отчёт «среднее стабилизировало», спросите и о задержке при изменениях. Поначалу все смотрят только на дрожание. Это нормально.</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>Смешивание двух чисел — сдвиг в сторону того, кому больше доверяем</h2></div>
+<p><span class="lvtag k">команда Калмана</span><span class="lvtag g">метод: вес по дисперсии</span><span class="lvtag">в быту: когда два часа показывают разное время</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Навигатор считает «вы на отметке 20 м», а GPS говорит «22 м». Какому верить? А если верить обоим, то насколько каждому?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем использовать этот метод (вес по дисперсии)</h4><ol>
+<li><b>Проблема</b>: в руках два числа — расчёт (прогноз) и число радара (измерение).</li>
+<li><b>Ограничение прежнего метода</b>: скользящее среднее давало всем числам одинаковый вес и не говорило, кому больше верить.</li>
+<li><b>Решение</b>: чем меньше неопределённость (дисперсия), тем больший вес. Если дисперсии равны, получится точно середина.</li></ol>
+<p class="easy"><b>На числах</b>: расчёт 20 (дисперсия 4) и радар 22 (дисперсия 4) дают 21. Если радар точнее, с дисперсией 1, смешивание даст 21.6.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Смешанное = прогноз + доля × (радар − прогноз)… как же выбирается доля?</p></div>
+<span class="school">в школьной математике: внутреннее деление отрезка, отношение дробей</span>
+<table class="parts"><tr><td>x̂⁻</td><td>прогноз (положение, полученное расчётом). Здесь 20</td></tr>
+<tr><td>P⁻</td><td>дисперсия прогноза (насколько неопределён расчёт). Здесь 4</td></tr>
+<tr><td>z, R</td><td>число радара 22 и его дисперсия 4</td></tr>
+<tr><td>доля</td><td>P⁻ ÷ (P⁻ + R) — доля моей неопределённости в общей</td></tr></table>
+<div class="calc"><p><b>Попробуем на числах</b></p><p>доля = 4 ÷ (4 + 4) = 0.5</p><p>смешанное = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>дисперсия после смешивания = (1 − 0.5) × 4 = <b>2</b> → половина от начальных 4</p><p>если дисперсия радара 1: доля = 4 ÷ 5 = 0.8, смешанное = 20 + 0.8 × 2 = <b>21.6</b>, дисперсия = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Чем точнее радар, тем ближе доля к 1, и дисперсия после смешивания становится меньше, чем у каждого из двух!</p></div>
+<p class="namebox">Эту долю называют <b><span class="jt" data-t="칼만 이득">коэффициентом Калмана</span> K</b>. Название дано в конце: по сути это одно деление, описанное выше.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>На часах 3:10, на телефоне 3:12. Телефон синхронизируется по сети, ему больше веры. Значит, назовём время «около 3:12», а не «3:11».</p><p class="lim">Ограничение этого примера: часы не записывают, насколько им можно верить, а фильтр Калмана записывает это числом — дисперсией.</p></div>
+<div><span class="tag nn">в статистике</span><p>Перемножив два нормальных распределения, получим снова нормальное: его центр — смешанное значение выше, а дисперсия — дисперсия после смешивания. Это «априорное × свидетельство → апостериорное» из байесовской статистики, записанное через нормальное распределение.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">ассистент Хару<span class="team">капитан команды Калмана</span></b><p>Ниже сдвигайте две ручки дисперсий. Видно, в какую сторону тянется смешанное значение, — по колоколообразным графикам.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка</span></b><p>Зачем смешивать? Если радару верить на 100%, и всё!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">оценка</span></b><p>Тогда увеличь дисперсию радара. Всё ещё хорошо верить ему на 100%?</p></div></div>
+</div>
+<div class="panel"><h3>Опыт ② Смешивание двух чисел — коэффициент Калмана по колоколам</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="график трёх колоколообразных распределений: прогноз, радар и смешанное"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="полукруглый датчик коэффициента Калмана"></canvas><span>датчик коэффициента Калмана K (0 = только прогноз, 1 = только радар)</span></div><div class="mfig"><canvas id="cv2b" aria-label="столбцы дисперсий: прогноза, радара и смешанного"></canvas><span>сравнение дисперсий (меньше — увереннее)</span></div></div>
+<p class="hint">синий колокол = прогноз 20, серый = радар, зелёный = смешанное. Чем уже колокол, тем увереннее.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">дисперсия прогноза P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">дисперсия радара R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">число радара z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>коэффициент Калмана K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>смешанное значение x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>дисперсия после смешивания P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>Задание</strong> ① Добейтесь, чтобы смешанное значение было ровно 21.6 (z = 22). ② Сделайте K ниже 0.2 — при каком радаре это случается?<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">ассистент Хару</b><p>Если дисперсия радара растёт, K уходит к 0, а если растёт дисперсия прогноза, K уходит к 1. И дисперсия после смешивания всегда меньше меньшей из двух.</p></div></div>
+<div class="explain"><h4>Разбор — сдвигаемся ровно настолько, насколько доверяем</h4><ol>
+<li>коэффициент K = P⁻ ÷ (P⁻ + R). Чем неувереннее прогноз (большое P⁻), тем сильнее сдвиг к радару.</li>
+<li>смешанное значение = прогноз + K × (радар − прогноз). В скобке — насколько радар отличается от прогноза.</li>
+<li>дисперсия после смешивания = (1 − K) × P⁻. Получена ещё одна порция информации, поэтому она всегда уменьшается.</li></ol>
+<p class="lim">Ограничение этого шага: смешивали один раз. Муха продолжает двигаться, а радар присылает новое число каждую секунду. Как строить следующий прогноз? → ③ Повтор прогноза и обновления</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>Число K = 0.8 значит «на этот раз радару поверили на 80%». Одно число хранит основание для решения — в этом сила метода.</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>Фильтр Калмана целиком — прогноз, смешивание, снова прогноз</h2></div>
+<p><span class="lvtag k">защита команды Калмана</span><span class="lvtag g">метод: повтор прогноза и обновления (рекурсивная оценка)</span><span class="lvtag">в быту: идти в темноте, считая шаги</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p class="situ">Навигатор в машине, въехавшей в тоннель, без GPS всё равно двигает точку по карте. По чему он считает? И что делает, когда тоннель кончается?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Зачем использовать этот метод (повтор прогноза и обновления)</h4><ol>
+<li><b>Проблема</b>: каждую секунду приходит новое число радара. Каждый раз нужен «прогноз, с которым смешивать».</li>
+<li><b>Ограничение прежнего шага</b>: в ② прогноз 20 был дан готовым. Откуда он берётся, не сказано.</li>
+<li><b>Решение</b>: из прошлого смешанного значения по модели «муха за 1 секунду проходит около 1 м» вычисляем следующее положение (прогноз), а когда приходит радар — смешиваем (обновление). Повторяем это непрерывно.</li></ol>
+<p class="easy"><b>На числах</b>: прошлое положение 1.5 → прогноз 2.5 → с радаром 3.2 смешиваем до 2.8 → прогноз 3.8 → … два действия чередуются.</p></div>
+<div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за читателя</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Тут пять строк! Зачем P⁻ = P + Q — почему складываем?</p></div>
+<span class="school">в школьной математике: рекуррентные последовательности, линейные функции</span>
+<table class="parts"><tr><td>прогноз ①</td><td>x̂⁻ = x̂ + 1 — к прошлому положению прибавляем 1 м, которые муха проходит за секунду</td></tr>
+<tr><td>прогноз ②</td><td>P⁻ = P + Q — расчёт может ошибаться из-за ветра, поэтому неопределённость растёт на Q</td></tr>
+<tr><td>обновление ①</td><td>K = P⁻ ÷ (P⁻ + R) — доля из ②</td></tr>
+<tr><td>обновление ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — смешанное значение</td></tr>
+<tr><td>обновление ③</td><td>P = (1 − K) × P⁻ — дисперсия после смешивания</td></tr></table>
+<div class="calc"><p><b>Попробуем на числах</b> (начало x̂ = 0, P = 3, Q = 1, R = 4)</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>И</th><th>прогноз x̂⁻</th><th>P⁻</th><th>K</th><th>радар z</th><th>смешанное x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P уменьшается 4 → 3 → 2.71, а K постепенно устаканивается: 0.50 → 0.43 → 0.40. Если продолжать, K останется около 0.39.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Хару</b> Эти пять строк на деле были «два сложения и три шага смешивания из ②»!</p></div>
+<p class="namebox">Весь этот повторяющийся цикл называют <b><span class="jt" data-t="칼만 필터">фильтром Калмана</span></b>. В формуле исходного рисунка x̂⁻ = Ax̂ + Bu здесь упрощено: A = 1, Bu = 1 m, H = 1.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">в быту</span><p>Вы в тёмной комнате считаете шаги «примерно 70 см на шаг» (прогноз), а когда касаетесь стены — сразу поправляете положение (обновление). Чем больше шагов, тем меньше уверенности: это P⁻ = P + Q.</p><p class="lim">Ограничение этого примера: человек поправляет на глаз, а фильтр Калмана считает, насколько поправлять, через K.</p></div>
+<div><span class="tag nn">В теории управления</span><p>Это те же пять формул с оригинального рисунка. Если состояний несколько (положение и скорость), вместо чисел используется <span class="jt" data-t="행렬">матрица</span>, и расчёт тот же. Если шум нормальный и модель линейная, этот метод даёт наименьшую дисперсию ошибки.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Ассистент Хару<span class="team">доклад команды Калмана</span></b><p>Результат команды Калмана! В кольцевой схеме ниже подсвечивается строка, которую сейчас считаем. Сия записывает строки в таблицу.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">АбаБот<span class="team">оценка</span></b><p>Если и Q, и R поставить в 0, разве не будет самой надёжной картины? Неопределённость 0 — это же хорошо!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Исследователь-дрозофила<span class="team">оценка</span></b><p>Этот ползунок — «место, где записываем, что не знаем». Посмотрим, что будет, если записать меньше, чем на самом деле.</p></div></div>
+</div>
+<div class="panel"><h3>Эксперимент ③ Результат команды Калмана — кольцо прогноз–обновление шаг за шагом</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="График временного ряда: истинное положение, радар, оценка Калмана и полоса неопределённости"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="Кольцевая схема, в которой по очереди подсвечиваются шаги прогноза и обновления"></canvas><span>Строка, которую считаем сейчас (кольцо прогноз → обновление)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="График, на котором коэффициент Калмана K и дисперсия P стабилизируются со временем"></canvas><span>Как K (розовый) и P (оранжевый) устанавливаются</span></div></div>
+<p class="hint">Красная линия = истина, серые точки = радар, синяя линия = оценка Калмана, синяя полоса = оценка ± 2√P (примерно 95%).</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Ручка Q для X1 — насколько модель может ошибаться</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Ручка R для X1 — дрожание радара (значение, которое задала команда)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">Пауза</button><button class="bt" id="st3">Один шаг</button><button class="bt" id="rs3">Сначала</button><button class="bt" id="hand3">Условия для расчёта вручную (Q 1, R 4)</button></div>
+<p class="note">Значения по умолчанию (Q 0.15, R 2.25) отличаются от таблицы расчёта вручную выше (Q 1, R 4). Если нажать «Условия для расчёта вручную», столбец K в таблице станет 0.58 → 0.50, 0.43, 0.40, как при ручном расчёте. Значения радара — результаты симуляции, поэтому столбец x̂ отличается.</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>И</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>Ошибка радара</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>Ошибка оценки Калмана</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>Доля попаданий в полосу</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>Миссия</strong> ① Сделать ошибку оценки Калмана меньше 70% от ошибки радара. ② Поставить Q равным 0 — что станет с оценкой? ③ Подобрать так, чтобы доля попаданий в полосу была 90–98%.<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Неизвестный X1<span class="team">команда Калмана</span></b><p>(пип! пип-пип… мигание)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">стажёрка Сия<span class="team">перевод слов X1</span></b><p>Отчёт X1 по порядку: при Q = 0 оценка упрямо верит только модели и уходит от истины; полоса становится узкой, но истина оказывается за её пределами. Там написано: «уверенно ошибается».</p></div></div>
+<div class="aicheck"><h4>Угол ИИ-суждений — можно ли верить этому графику?</h4>
+<p>Отчёт ИИ-оценщика: «Полоса неопределённости очень узкая, ±0.1 м. <b>Гарантирую точность положения ±0.1 м.</b>»</p>
+<div class="opts"><button class="bt" data-a="0">Верю — полоса узкая, значит точно</button><button class="bt" data-a="1">Проверю — сначала посмотрю долю истинных значений, попавших в полосу</button></div>
+<p class="ans" aria-live="polite">Правильно проверять. P — это «собственная уверенность», посчитанная по Q и R, которые команда записала сама. В эксперименте ③ при Q = 0 полоса сужается, но истина выходит за её пределы. Нужно проверить по реальным записям, что доля попаданий в полосу около 95%.</p></div>
+<div class="explain"><h4>Разбор — фильтр Калмана это «повторение, в котором считается и уверенность»</h4><ol>
+<li>Прогноз: по модели считаем следующее положение и снижаем уверенность на Q — неизвестную долю.</li>
+<li>Обновление: когда приходит радар, сдвигаемся на K и повышаем уверенность.</li>
+<li>Если записать Q и R меньше истинных, полоса сузится, но будет ошибаться. Если больше — полоса станет широкой и инерционной. Подбор по реальным записям называется настройкой (тьюнингом).</li></ol>
+<p class="lim">Ограничение команды Калмана: положение угадано хорошо, но тележку она не двигает. К тому же у педали тележки есть предел. → Команда MPC ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Доктор</b><p>Доклад команды Калмана окончен! Итог: фильтр Калмана передаёт не одно число, а «число и то, насколько ему верят». Если вы дошли досюда, уже больше половины пути. Можно немного передохнуть.</p></div></div>
+<details class="codebox"><summary>Код команды Калмана на Python (знать необязательно)</summary>
+<pre><code>x, P = 0.0, 3.0            # начальная оценка и неопределённость
+for z in radar:             # каждый раз, когда приходит число радара
+    x, P = x + 1.0, P + Q   # прогноз: едем на 1 м, неопределённость растёт на Q
+    K = P / (P + R)         # доля = коэффициент Калмана
+    x = x + K * (z - x)     # обновление: сдвиг к радару на K
+    P = (1 - K) * P         # неопределённость после смешивания</code></pre>
+<p class="hint">Построчно: задаём начальные значения → когда приходит число → две строки прогноза → три строки обновления. Порядок такой же, как в таблице ручного расчёта выше.</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

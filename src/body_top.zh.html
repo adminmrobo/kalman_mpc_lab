@@ -1,0 +1,165 @@
+<body>
+<div id="prog"></div>
+<nav class="top" aria-label="章节快速导航"><div class="row"><a class="logo" href="#top">追踪大作战 ③</a><div class="links">
+<a href="#start">初次阅读</a><a href="#cast">两队</a><a href="#task">任务·评分表</a><a href="#map">全景</a><a href="#lv1">① 晃动的雷达</a><a href="#lv2">② 两个数字混合</a><a href="#lv3">③ 完成卡尔曼滤波</a><a href="#lv4">④ 提前计算</a><a href="#lv5">⑤ 重新计算</a><a href="#lv6">⑥ 合体</a><a href="#score">评分</a><a href="#sum">总结</a><a href="practice/">实战练习场</a><a href="#kg">知识索引</a>
+</div></div></nav>
+
+<header class="cover" id="cover" data-img="cover_01"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_top.html", "en": "body_top.en.html", "zh": "body_top.zh.html", "ja": "body_top.ja.html", "uz": "body_top.uz.html", "ru": "body_top.ru.html", "vi": "body_top.vi.html"}, "cur": "zh", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<div class="fallback" aria-hidden="true">
+<svg viewBox="0 0 64 36" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" id="pxcover"></svg>
+<div class="comic" aria-hidden="true">
+<img class="c-x c-x1" data-who="x1" data-mood="hint" alt=""><img class="c-x c-x2" data-who="x2" data-mood="hint" alt=""><img class="c-x c-x3" data-who="x3" data-mood="hint" alt="">
+<img class="c-doc" data-who="doc" data-mood="board" alt=""><img class="c-asst" data-who="asst" data-mood="report" alt="">
+<img class="c-robo" data-who="robo" data-mood="calc" alt="">
+<img class="c-sia" data-who="sia" data-mood="explain" alt=""><img class="c-moa" data-who="moa" data-mood="cheer" alt="">
+<span class="c-dash"></span><img class="c-fly" data-who="fly" data-mood="magnify" alt="">
+</div>
+</div>
+<span class="cover-chip">算盘宝的果蝇追踪大作战 · 第③篇 · 团队项目</span><span class="cover-badge">封面插画准备中</span>
+</header>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="kicker">第③篇 · 卡尔曼滤波与模型预测控制（MPC）· 控制工程 + 人工智能</span>
+<h1>周判宝的果蝇追踪大作战③ — 现在在哪，下一步去哪</h1>
+<p class="q">核心问题：如何根据晃动的雷达知道果蝇<b>现在在哪</b>？又如何为有速度上限的追踪小车决定<b>下一步怎么动</b>？</p>
+<p class="lead">本篇不是对决，而是<b>团队项目发表会</b>。Haru、Sena、X1 的卡尔曼队负责“现在在哪？”，茉雅、X2、X3 的 MPC 队负责“下一步去哪？”。请跟着两队亲手运行他们做的东西。评分由算盘宝和果蝇研究员负责，主持是博士。</p>
+<div class="kpis">
+<div class="kpi g"><b>模拟器 6 个</b><span>雷达·混合·估计·规划·重新计算·合体</span></div>
+<div class="kpi m"><b>20 + 22 → 21</b><span>两个数字混合的第一个手算 (例)</span></div>
+<div class="kpi a"><b>4.83</b><span>围栏内最优规划的代价 (例)</span></div>
+<div class="kpi r"><b id="kpiCut">-</b><span>合体后相对雷达的位置误差下降 (模型)</span></div>
+<div class="kpi i"><b>3 + 3 + 2 + 1</b><span>卡尔曼队 · MPC 队 · 评分 · 主持</span></div>
+</div>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士<span class="team">主持</span></b><p>今天是发表会！第1篇我们讲了弯曲坐标中“只量真正弯过的部分”，第2篇讲了追踪无人机的姿态（万向节锁）。这次我们把两个问题分给两队：“现在在哪？”和“下一步去哪？”。</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">助手 Haru<span class="team">卡尔曼队队长</span></b><p>卡尔曼队会把晃动的雷达数字和计算值混合，猜出真实位置。</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">实习生茉雅<span class="team">MPC 队队长</span></b><p>MPC 队会向前算好几步，让小车平稳地移动。大家加油！</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">算盘宝<span class="team">评分 · 数字分</span></b><p>评分用数字说话：误差减少了多少，就只看这个！</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">果蝇研究员<span class="team">评分 · 检查分</span></b><p>我不看数字，我看弱点。噪声变大时、模型出错时，它能撑住吗？</p></div></div>
+</div>
+<p class="prevlinks">上一篇：<a href="https://adminmrobo.github.io/covariant_chase_lab/">① 只量真正弯过的部分</a> · <a href="https://adminmrobo.github.io/covariant_chase_lab/part2/">② 追踪无人机与万向节锁</a> · 最后一章：<a href="practice/">实战练习场</a></p>
+<p class="byline">撰文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a>）· M-Robo 公司 CEO · 2026-12-17 · v1.1</p>
+</div></header>
+
+<section class="blk" id="start"><div class="wrap"><div class="three">
+<h2>初次阅读 —— 用三句话看懂本页</h2>
+<ul>
+<li><b>做什么</b>：用卡尔曼滤波根据晃动的测量值猜出“现在的状态”，再用模型预测控制（MPC）在限制（速度、力）内选出“下一步的动作”，亲手做一遍。</li>
+<li><b>为什么重要</b>：传感器总是晃动，机器总有限制（速度、力）。如果两者不能一起处理，机器人、汽车、无人机就会抖动或乱动。</li>
+<li><b>在工作中</b>：自动驾驶的位置估计、无人机悬停、工厂窑炉温度控制、电动车电机控制，都会把这两种方法搭配使用。</li>
+</ul>
+<p>不需要懂代码或公式。公式由 Haru 替你提问，并用数字算一遍。每个图表都可以亲手拨动旋钮。</p>
+<details><summary>原文与符号解释（展开）</summary><dl class="abbr">
+<dt>KF (Kalman Filter)</dt><dd>卡尔曼滤波 —— 把预测值和测量值按可信程度混合，猜出现在状态的方法</dd>
+<dt>MPC (Model Predictive Control)</dt><dd>模型预测控制 —— 提前向前计算好几步，选出最佳的第一个动作的方法</dd>
+<dt>x̂（x 帽）</dt><dd>估计值 —— 因为不知道真实的 x，就给“猜的 x”戴上帽子来表示</dd>
+<dt>P</dt><dd>估计的不确定程度（方差）。越大表示越没把握</dd>
+<dt>Q · R</dt><dd>Q = 计算（模型）可能出错的程度，R = 雷达（测量）晃动的程度</dd>
+<dt>K</dt><dd>卡尔曼增益 —— 决定向雷达方向移动多少的 0~1 之间的比例</dd>
+<dt>u</dt><dd>控制输入 —— 这次踩下的踏板（加速）大小</dd>
+<dt>N</dt><dd>MPC 提前计算的步数（向前看的长度）</dd>
+<dt>LQR · MHE</dt><dd>LQR = 无约束最优控制，MHE = 移动窗口估计。总结中会以配对题出现</dd>
+</dl></details>
+</div></div></section>
+
+<section class="blk" id="cast"><div class="wrap">
+<h2>登场人物 —— 两队、两位评分者、一位主持人</h2>
+<p class="muted">这一篇不是胜负对决。两队各自做的零件最后会接在一起，两位评分者用不同的眼光给分。</p>
+<div class="teams">
+<div class="team-card k"><h3>卡尔曼队 —— “现在在哪？”</h3>
+<div class="who-row"><img data-who="asst" data-mood="report" alt=""><span><b>助手 Haru（队长）</b>负责计算混合比例。替公式感到困难的读者提问，并诚实地发表数字</span></div>
+<div class="who-row"><img data-who="sia" data-mood="explain" alt=""><span><b>实习生西娅</b>负责读取雷达并记录。会把顺序整理得清清楚楚。偶尔会打瞌睡</span></div>
+<div class="who-row xteam"><img data-who="x1" data-mood="hint" alt="未公开 X1"><span><b>未公开 X1</b>负责雷达噪声旋钮（R·Q）的实验。只用声音说话，由西娅翻译</span></div>
+</div>
+<div class="team-card p"><h3>MPC 队 —— “下一步去哪？”</h3>
+<div class="who-row"><img data-who="moa" data-mood="report" alt=""><span><b>实习生茉雅（队长）</b>负责记录计划表和计算代价。加油的声音也最大</span></div>
+<div class="who-row xteam"><img data-who="x2" data-mood="hint" alt="未公开 X2"><span><b>未公开 X2</b>负责代价权重（λ）。决定是快跑还是轻踩</span></div>
+<div class="who-row xteam"><img data-who="x3" data-mood="hint" alt="未公开 X3"><span><b>未公开 X3</b>负责围栏（约束）。守住踏板的限制，不让它超出</span></div>
+</div>
+<div class="team-card r"><h3>评分席</h3>
+<div class="who-row"><img data-who="robo" data-mood="coin" alt=""><span><b>算盘宝 —— 数字分</b>误差减少了百分之几、平均距离、晃动程度。喜欢大数字，但只按定好的标准打分</span></div>
+<div class="who-row"><img data-who="fly" data-mood="clip" alt=""><span><b>果蝇研究员 —— 检查分</b>加大噪声、让模型出错、缩小围栏，找出弱点</span></div>
+</div>
+<div class="team-card f"><h3>主持</h3>
+<div class="who-row"><img data-who="doc" data-mood="board" alt=""><span><b>博士</b>每个阶段用现场提问开场，用一句解读收尾。最后把两队的零件接起来</span></div>
+<p class="muted" style="margin:6px 0 0;font-size:14px">X1·X2·X3 还没有公开身份，所以只以剪影出现。用“(嘶)”、“(闪)”之类的声音说话时，同队的实习生会翻译其意思。</p>
+</div>
+</div>
+<p class="calm">点击带下划线的词可以看到解释。可以在右下角的小助手中开关下划线。</p>
+</div></section>
+
+<section class="blk" id="task"><div class="wrap">
+<h2>任务与评分表 —— 发表前提前公开</h2>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">果蝇在长轨道上来回飞。雷达每秒告诉我们果蝇的位置，但数字在晃动。要让轨道上的追踪小车正好停在果蝇正下方，需要什么？</p></div></div>
+<div class="task-grid">
+<div class="task k"><span class="tag">卡尔曼队任务</span><b>用晃动的雷达数字，猜出果蝇的真实位置</b><p>输入：雷达数字（每秒一次）· 输出：位置估计值 x̂ 及其不确定性 P</p></div>
+<div class="task p"><span class="tag">MPC 队任务</span><b>接收估计位置，把小车送到果蝇下方</b><p>输入：目标位置 · 输出：这一次的踏板 u · 条件：踏板在 −1~+1 之间（围栏）</p></div>
+</div>
+<div class="tw"><table class="tb"><thead><tr><th>评分者</th><th>看什么</th><th>标准（事先定好）</th></tr></thead><tbody>
+<tr><td><img class="mini" data-who="robo" data-mood="calc" alt="" aria-hidden="true"> 算盘宝 · 数字</td><td>① 相对雷达的位置误差减少了百分之几 ② 小车与果蝇的平均距离 ③ 踏板晃动</td><td>误差减少 40% 以上满分（★5），每少 10 个百分点扣 ★1</td></tr>
+<tr><td><img class="mini" data-who="fly" data-mood="point" alt="" aria-hidden="true"> 果蝇 · 检查</td><td>① 噪声加倍时是否仍优于雷达 ② 围栏缩小一半是否仍能跟上 ③ 模型出错时是否仍能撑住</td><td>每通过一项检查 ★1，修正后通过记 ★½</td></tr>
+</tbody></table></div>
+<p class="hint">先公开标准的原因：如果看了结果再改标准，那就不是评分，而是迎合了。</p>
+</div></section>
+
+<section class="blk" id="map"><div class="wrap">
+<h2>全景 —— 前一阶段的限制，就是下一阶段的理由</h2>
+<div class="route">
+<a href="#lv1"><b>① 晃动的雷达</b>卡尔曼队 · 只求平均会变慢</a>
+<a href="#lv2"><b>② 两个数字混合</b>卡尔曼队 · 只混合到值得信任的程度</a>
+<a href="#lv3"><b>③ 完成卡尔曼滤波</b>卡尔曼队 · 预测与更新反复进行</a>
+<a href="#lv4"><b>④ 提前几步计算</b>MPC 队 · 围栏内的最优规划</a>
+<a href="#lv5"><b>⑤ 只走一步再重新计算</b>MPC 队 · 风吹也能撑住</a>
+<a href="#lv6" class="next"><b>⑥ 合体</b>估计 → 操控，连成一个环</a>
+<a href="#score"><b>评分发表</b>算盘宝数字分 · 果蝇检查分</a>
+<a href="practice/" class="last"><b>最后一章 · 实战练习场</b>水泥窑 · 无人机 · 台风观测</a>
+</div>
+<div class="loopfig" aria-label="传感器、卡尔曼滤波、MPC、小车连成一个环的示意图">
+<div class="lf s">雷达<small>晃动的数字 z</small></div><span class="la">→</span>
+<div class="lf k">卡尔曼滤波<small>现在在哪？ x̂</small></div><span class="la">→</span>
+<div class="lf p">MPC<small>下一步？ u</small></div><span class="la">→</span>
+<div class="lf c">小车<small>移动</small></div><span class="la back">↺ 回到雷达</span>
+</div>
+<div class="review"><h4>30 秒复习 —— 只要懂这些就可以开始</h4><ul>
+<li><b>平均</b>：把多个数字相加再除以个数。22 和 20 的平均是 21。</li>
+<li><b>方差</b>：数字离平均值散布的程度。越大越杂乱。本页的 P·Q·R 都是方差。</li>
+<li><b>平方</b>：把偏离的距离平方后，左边（−）和右边（+）的偏离都变成正数，偏得越远增加得越多。(−2)² = 4，3² = 9。</li>
+</ul></div>
+</div></section>

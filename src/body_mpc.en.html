@@ -1,0 +1,336 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_mpc.html", "en": "body_mpc.en.html", "zh": "body_mpc.zh.html", "ja": "body_mpc.ja.html", "uz": "body_mpc.uz.html", "ru": "body_mpc.ru.html", "vi": "body_mpc.vi.html"}, "cur": "en", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ④ -->
+<section class="level" id="lv4"><div class="wrap">
+<div class="lvhead"><div class="hexno p">4</div><h2>Calculating several steps ahead — the cheapest plan inside the fence</h2></div>
+<p><span class="lvtag p">MPC team</span><span class="lvtag g">Method: finite-horizon optimization + constraints</span><span class="lvtag">Everyday: adjusting the pedal at a traffic light</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">A bus driver, 3 m before a stop, mentally plans how to press the pedal in advance. Press hard and stop suddenly, and passengers fall; press too gently and you're late. How do you choose the best way to press?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why use this method (calculating several steps ahead)</h4><ol>
+<li><b>Problem</b>: the cart moves only by the pedal (acceleration) u. The pedal can only be pressed between −1 and +1. This limit is a <span class="jt" data-t="제약">constraint</span>, the fence of this page.</li>
+<li><b>Limit of the previous method</b>: the Kalman team tells you "where we are now." It does not decide how to move the cart.</li>
+<li><b>Solution</b>: use the cart's motion rule (the model) to compute results several steps ahead, and inside the fence pick the plan where "squared distance off target + squared pedal size × weight" is smallest.</li></ol>
+<p class="easy"><b>In numbers</b>: pressing twice to go from 0 m to 3 m, (1, 1) costs 5.0 and (1, 0.67) costs 4.83. You pick the cheaper one.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> min Σ (x − r)ᵀQ(x − r) + uᵀRu … Moa, can you read this?</p></div>
+<div class="ask"><img data-who="moa" data-mood="report" alt="" aria-hidden="true"><p><b style="color:var(--c-moa)">Moa</b> I couldn't read it at first either. I wrote down the symbols one by one!</p></div>
+<span class="school">In school math: the minimum of a quadratic function, the region of an inequality</span>
+<table class="parts"><tr><td>Speed and position rule</td><td>New speed = speed + u, new position = position + new speed (every second)</td></tr>
+<tr><td>r</td><td>Target position (here 3 m)</td></tr>
+<tr><td>(x − r)²</td><td>The squared distance off the target — added every second</td></tr>
+<tr><td>λ u²</td><td>How hard the pedal is pressed. λ (lambda) is the weight set by X2 = 0.5</td></tr>
+<tr><td>|u| ≤ 1</td><td>The fence — the pedal limit that X3 guards</td></tr>
+<tr><td>min</td><td>Means "pick the plan that makes this as small as possible"</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b> (0 m, pressing twice from rest, target 3 m, λ = 0.5)</p>
+<p>Plan (1, 1): position 1 after 1 s, 3 after 2 s → (1 − 3)² + (3 − 3)² + 0.5 × (1² + 1²) = 4 + 0 + 1 = <b>5.0</b></p>
+<p>Plan (1, 0): positions 1, 2 → 4 + 1 + 0.5 × 1 = <b>5.5</b></p>
+<p>Plan (1, 0.67): positions 1, 2.67 → 4 + 0.11 + 0.5 × 1.44 = <b>4.83</b> ← the cheapest plan inside the fence</p>
+<p>Without the fence, (1.76, −0.35) would be cheaper at 3.18. Press hard, then brake a little. But 1.76 is outside the fence.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Without the fence there's a cheaper answer, but we can only pick from inside the fence!</p></div>
+<p class="namebox">"Calculate with the model several steps ahead and pick the cheapest plan inside the fence" is the core calculation of <b><span class="jt" data-t="모델 예측 제어">Model Predictive Control (MPC)</span></b>.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>30 m before a traffic light, when you see the red light, the driver plans "brake lightly now, a little more in 2 seconds." They avoid a sudden stop (a large pedal press) and don't cross the stop line.</p><p class="lim">Limit of this example: a driver plans by feel, but MPC writes the cost down as a number and computes the smallest one.</p></div>
+<div><span class="tag nn">In optimization</span><p>Exactly the equations from the original figure. When the cost is quadratic and the fence is a straight line, it becomes a well-solved problem called <span class="jt" data-t="이차 계획법">quadratic programming (QP)</span>. It is the same picture as the "optimum inside a fence" on the Lagrange multiplier page.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">MPC team leader</span></b><p>I've laid out every plan for pressing twice as a map. The darker the color, the lower the cost. Tap on the map to choose a plan!</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring</span></b><p>Just tap the darkest spot on the map and you're done! If crossing the fence is still a gain, it's fine.</p></div></div>
+<div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Secret X3<span class="team">MPC team · fence</span></b><p>(ding! ding!)</p></div></div>
+</div>
+<div class="panel"><h3>Experiment ④ Two-press cost map — finding the optimum inside the fence</h3>
+<div class="pgrid"><div><div class="fig sq"><canvas id="cv4" aria-label="A colored cost map of the first and second pedal press with the fence box"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv4t" aria-label="A graph of the cart's position when it moves along the chosen plan"></canvas><span>Position when moving along the chosen plan</span></div><div class="mfig"><canvas id="cv4b" aria-label="A stacked bar chart splitting the cost of the chosen plan into three parts"></canvas><span>Splitting the cost (1-s miss · 2-s miss · pedal)</span></div></div>
+<p class="hint">Horizontal = first pedal u₁, vertical = second pedal u₂. Thick box = fence (−1 to +1). ★ = optimum inside the fence, ☆ = optimum without the fence. Tap the map or use the sliders to choose.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="u41">First pedal u₁</label><span class="val" id="u41o">1.00</span></div><input type="range" id="u41" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="u42">Second pedal u₂</label><span class="val" id="u42o">1.00</span></div><input type="range" id="u42" min="-200" max="200" value="100"></div>
+<div><div class="glabel"><label for="lm4"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2's weight λ (how much the pedal is saved)</label><span class="val" id="lm4o">0.50</span></div><input type="range" id="lm4" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="fn4"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3's fence (pedal limit)</label><span class="val" id="fn4o">±1.00</span></div><input type="range" id="fn4" min="20" max="200" value="100"></div>
+<div class="bts"><button class="bt" id="best4">Optimum inside the fence</button><button class="bt" id="free4">Optimum without the fence</button></div>
+<div class="read">
+<div class="row3"><span>My plan's cost</span><div class="bar"><i id="b4a"></i></div><span id="n4a">5.00</span></div>
+<div class="row3"><span>Optimum inside the fence</span><div class="bar m"><i id="b4b"></i></div><span id="n4b">4.83</span></div>
+<div class="row3"><span>Stayed within the fence</span><div class="bar a"><i id="b4c"></i></div><span id="n4c">Yes</span></div>
+</div>
+<div class="mission"><strong>Mission</strong> ① Find a plan that stays within the fence and costs less than 4.85. ② Set λ to 0 — how does the optimal plan change? ③ Narrow the fence to ±0.5 and check whether the optimum sticks to the edge of the box.<div class="mlist" id="ms4"></div><p class="insight" id="msg4" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="ok" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">Relaying X3's words</span></b><p>X3 said "ding!" because Abacus Bot's plan was outside the fence. A plan outside the fence is one the cart cannot actually carry out, so it can't be chosen. Recorded!</p></div></div>
+<div class="explain"><h4>Explanation — a plan is a point on the map, and the fence is the ground you can choose from</h4><ol>
+<li>A plan of pressing twice is two numbers (u₁, u₂), a single point on the map. The cost is the color of that point.</li>
+<li>If the unfenced optimum (☆) lies outside the box, the optimum inside the fence (★) sticks to the edge of the box. At that point we say the fence is "at work."</li>
+<li>When λ is large, the optimum moves toward the middle of the map (saving pedal); when it is small, it moves toward the side that arrives quickly.</li></ol>
+<p class="lim">Limit of this stage: you have only made a plan once. If wind pushes the cart off course, the first plan no longer fits. → ⑤ Re-plan after one step</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>Rules like "the burner output must not exceed 80%" in a factory are exactly fences. MPC's strength is that it builds such rules directly into the calculation.</p></div></div>
+<div class="quiz" data-quiz="lv4"></div>
+</div></section>
+
+<!-- ⑤ -->
+<section class="level" id="lv5"><div class="wrap">
+<div class="lvhead"><div class="hexno p">5</div><h2>Replanning after just one step — why it holds up even in wind</h2></div>
+<p><span class="lvtag p">MPC team presentation</span><span class="lvtag g">Method: receding horizon</span><span class="lvtag">Everyday: navigation rerouting</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">When navigation is guiding a 30-minute route and the road gets blocked, it says "recalculating the route." What would happen if you stuck to the first plan to the end?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why use this method (commit to one step, then replan)</h4><ol>
+<li><b>Problem</b>: the wind pushes the cart along the rail, and the target position also changes midway.</li>
+<li><b>Limit of the previous method</b>: ④ made the plan once. If something unexpected happens after planning, the plan drifts off target.</li>
+<li><b>Solution</b>: plan an N-step plan but <b>press only the first pedal</b>, then after 1 second re-plan an N-step plan from the newly measured position. Because the looked-ahead window slides forward with you, it is called a <span class="jt" data-t="이동 구간">receding horizon</span>.</li></ol>
+<p class="easy"><b>In numbers</b>: over 10 seconds you do 10 calculations. Each time you plan 8 steps, but you actually use only 10 first pedal presses.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Isn't it wasteful to plan 8 steps and use only 1?</p></div>
+<span class="school">In school math: the first term of a sequence, repeated calculation</span>
+<table class="parts"><tr><td>u₀, u₁, …, u₇</td><td>The 8-step pedal plan you just made</td></tr>
+<tr><td>What you actually press</td><td>Just u₀</td></tr>
+<tr><td>After 1 s</td><td>Measure the new position and recompute u₀ … u₇ from scratch</td></tr>
+<tr><td>N</td><td>Number of steps to look ahead (set by X2). The longer, the farther you see, but the more calculation it takes</td></tr>
+<tr><td>0.3 × speed²</td><td>Added to the cost of ④: also save a little speed (weight 0.3). It keeps you from wobbling around the target</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b></p><p>The cart is at 2.0 m and the plan's first pedal press is +0.6, so you press it. But the wind pushes it back by −0.3.</p><p>If you keep the original plan, you expect the next position around 2.6, but the actual measurement is 2.3.</p><p>If you recompute, a new plan starting from 2.3 appears. If you stick to the original plan, the 0.3 difference keeps piling up.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> So the remaining plan isn't thrown away — it's used to check whether the current step is still good!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>When hiking, you sketch a route to the summit, but in practice you take only the step in front of you and look again. If you slip, you redraw the route right there.</p><p class="lim">Limit of this example: people look only roughly a few steps ahead, but MPC computes the cost of N steps exactly every second.</p></div>
+<div><span class="tag nn">In control engineering</span><p>This is the "Solves a finite-horizon optimization at each time step" in the original figure. Feeding each new measurement back into the calculation creates feedback, which is why it holds up against disturbances like wind.</p></div></div>
+<div class="talk">
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">MPC team presentation</span></b><p>Here is the MPC team's output! The purple dashed line is the plan made right now. You can see it being redrawn every second, right?</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring</span></b><p>Once you've made a plan, follow it to the end! Calculating ten times is wasteful.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Scoring</span></b><p>Then press the "plan once" button and set the wind high. Let's see where it stops.</p></div></div>
+</div>
+<div class="panel"><h3>Experiment ⑤ MPC team output — a plan redrawn every second</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv5" aria-label="An animation of the cart and target on the rail, with the purple dashed plan redrawn every second"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv5p" aria-label="A time graph of the cart's position and the target"></canvas><span>Position (purple) · target (red)</span></div><div class="mfig"><canvas id="cv5u" aria-label="A graph of the pedal size and the fence band"></canvas><span>Pedal u · gray band = fence</span></div><div class="mfig"><canvas id="cv5c" aria-label="Bars comparing the cumulative miss of the two methods"></canvas><span>Comparison of cumulative miss</span></div></div>
+<p class="hint">The cart (purple box) follows the target (red flag). Green arrow = wind. The target changes every 12 seconds, and the rail runs from −9 to +9 m, so it stops when it reaches the end. <b>Plan once and stick to it</b> = plan a 12-step plan only at the moment the target changes, and during the gap use no newly measured position.</p></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Planning method"><button class="bt" id="m5r" aria-pressed="true">Recompute every second (MPC)</button><button class="bt" id="m5o" aria-pressed="false">Plan once and stick to it</button></div>
+<div><div class="glabel"><label for="n5"><img class="mini" data-who="x2" data-mood="hint" alt="" aria-hidden="true">X2's look-ahead N</label><span class="val" id="n5o">8 steps</span></div><input type="range" id="n5" min="1" max="15" value="8"></div>
+<div><div class="glabel"><label for="w5">Wind strength</label><span class="val" id="w5o">0.10</span></div><input type="range" id="w5" min="0" max="40" value="10"></div>
+<div><div class="glabel"><label for="f5"><img class="mini" data-who="x3" data-mood="hint" alt="" aria-hidden="true">X3's fence</label><span class="val" id="f5o">±1.00</span></div><input type="range" id="f5" min="20" max="150" value="100"></div>
+<div class="bts"><button class="bt" id="we5" aria-pressed="false"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Turn on X1's wind estimate</button></div>
+<div class="bts"><button class="bt" id="pl5" aria-pressed="true">Pause</button><button class="bt" id="rs5">From start</button></div>
+<div class="read">
+<div class="row3"><span>Current miss</span><div class="bar"><i id="b5a"></i></div><span id="n5a">-</span></div>
+<div class="row3"><span>Average miss</span><div class="bar m"><i id="b5b"></i></div><span id="n5b">-</span></div>
+<div class="row3"><span>Times crossing the fence</span><div class="bar a"><i id="b5c"></i></div><span id="n5c">0</span></div>
+<div class="row3"><span>Drifted to one side</span><div class="bar"><i id="b5d"></i></div><span id="n5d">-</span></div>
+</div>
+<div class="mission"><strong>Mission</strong> ① At wind 0.3 or higher, compare the average miss of the two methods. ② Compare N = 1 and N = 10 — when the target changes, which overshoots less? ③ Narrow the fence to ±0.4 and check whether the number of crossings is still 0. Bonus: at wind 0.3, turn on "X1's wind estimate" and watch "drifted to one side."<div class="mlist" id="ms5"></div><p class="insight" id="msg5" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x2"><img class="who" data-who="x2" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Secret X2<span class="team">MPC team</span></b><p>(sparkle… sparkle-sparkle)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">Relaying X2's words</span></b><p>Here are X2's records. With N = 1, it notices the target too late, overshoots, and comes back; with a large N, it starts braking in advance. But the calculation grows with N.</p></div></div>
+<div class="aicheck"><h4>AI judgment corner — should we accept this suggestion?</h4>
+<p>Operations AI suggestion: "MPC is expensive because it calculates every second. <b>If you compute the optimal plan once at the start and use it as is, the calculation drops by 90%.</b>"</p>
+<div class="opts"><button class="bt" data-a="0">Accept it — it's still the optimal plan</button><button class="bt" data-a="1">Verify it — compare results when the wind blows</button></div>
+<p class="ans" aria-live="polite">Verifying is the right move. Without wind (disturbance), the two methods are similar, but in experiment ⑤, when the wind grows, the "plan once" method keeps missing by exactly the amount it was pushed. Reduced calculation comes at a cost, and that cost must be reported together.</p></div>
+<div class="explain"><h4>Explanation — feedback arises the moment you recompute</h4><ol>
+<li>The "plan once" method uses only the information from the first instant. It has no way of knowing it has been pushed off course by the wind.</li>
+<li>MPC recomputes from the new position every second, so it reflects the amount it was pushed right into the next plan.</li>
+<li>The fence sits inside every calculation, so no matter how many times you recompute, the pedal never exceeds its limit.</li>
+<li>But if the wind blows <b>steadily to one side</b>, it stops slightly off to the side in front of the target (about 0.33 m at wind 0.3). Because the MPC model has no wind, each time it computes "if there were no wind, this pedal would be enough."</li>
+<li>Fix: the Kalman team's X1 estimates the wind from the "difference between predicted and actual speed" and feeds it into the MPC model. Then the offset drops to about 0.04 m. This is the core of <span class="jt" data-t="오프셋 없는 MPC">offset-free MPC</span> used in the field, and the place where estimation and control meet once more.</li></ol>
+<p class="lim">Limit of the MPC team: a disturbance not in the model (a steady wind to one side) must be estimated and fed in to remove the remaining error. Also, in this experiment we assumed we knew the cart's position exactly; in reality we only know it through the jittery radar. → ⑥ Joining with the Kalman team</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>End of the MPC team presentation! "Plan far ahead, commit to one step, and look again." This is the method that process control rooms have used for decades.</p></div></div>
+<details class="codebox"><summary>Python code from the MPC team (you don't need to know it)</summary>
+<pre><code>for t in range(steps):                 # every second
+    plan = solve_plan(state, target, N, fence)   # N-step plan (minimum cost inside the fence)
+    u = plan[0]                         # press only the first pedal
+    state = cart_move(state, u) + wind  # actually move, pushed by the wind
+    # next loop: recompute from scratch with the new state</code></pre>
+<p class="hint">Inside solve_plan, we solve the cost map from ④ extended to N dimensions. This page solves it with "gradient descent going down a little at a time, and if you leave the fence, return to the edge (projected gradient)."</p></details>
+<div class="quiz" data-quiz="lv5"></div>
+</div></section>
+
+<!-- ⑥ -->
+<section class="level" id="lv6"><div class="wrap">
+<div class="lvhead"><div class="hexno j">6</div><h2>Joining — putting the Kalman team's "now" into the MPC team's "next"</h2></div>
+<p><span class="lvtag k">Kalman team</span><span class="lvtag p">MPC team</span><span class="lvtag g">Method: estimator + controller in series</span><span class="lvtag">Everyday: self-driving car</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">A self-driving car uses cameras and radar to measure the position of the car ahead, then sets its accelerator based on that position. If you feed the jittery numbers straight into the pedal calculation, how would the passengers feel?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why join the two</h4><ol>
+<li><b>Problem</b>: the fruit fly flies around the rail, and we only see it through the jittery radar. The cart has a pedal limit.</li>
+<li><b>Limit of using either alone</b>: the Kalman team alone doesn't move the cart, and the MPC team alone chases the jittery target as it is.</li>
+<li><b>Solution</b>: radar → Kalman filter → estimated position x̂ → MPC → pedal u → cart. This is the connection shown under "How They Work Together" in the lower part of the original figure.</li></ol>
+<p class="upg"><b>Upgrade to the Kalman team</b>: ahead of the joining, the Kalman team changed it to estimate <b>speed as well</b> as position. They keep the five lines from ③ but compute with 2×2 <span class="jt" data-t="행렬">matrices</span> instead of numbers. So the MPC team gets not just "the current position" but also "where we'll be in a few seconds at this speed."</p>
+<p class="easy"><b>In numbers</b>: if the radar reading jitters ±1.5 m, the MPC target also jumps ±1.5 m every second. With the Kalman estimate in place, the target jumps much less, so the pedal also wobbles less.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Are we really fine attaching two separately built parts?</p></div>
+<span class="school">In school math: composite functions — the output of one function becomes the input of the next</span>
+<table class="parts"><tr><td>z → x̂</td><td>Kalman filter: turns radar numbers into an estimated position</td></tr>
+<tr><td>x̂, ŝ → u</td><td>MPC: uses the estimated position x̂ and estimated speed ŝ to build "target i seconds from now = x̂ + ŝ × i" and feeds it to the pedal</td></tr>
+<tr><td>u → cart</td><td>The cart moves and returns to the start</td></tr>
+<tr><td>Separation principle</td><td>With linear model, Gaussian noise, and no fence, building the two parts separately and joining them still gives an overall optimum (LQG)</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b></p><p>The radar showed 4.1, 6.9, 5.2 in a row (the truth is near 5.4).</p><p>If you feed them in as is, the MPC target jumps 4.1 → 6.9 → 5.2, by 2.8 m and then 1.7 m.</p><p>Feeding in the Kalman estimate (previous estimate 5.4, K = 0.4 for simplicity): 5.4 + 0.4 × (4.1 − 5.4) = 4.88 → 4.88 + 0.4 × (6.9 − 4.88) = 5.69 → 5.69 + 0.4 × (5.2 − 5.69) = 5.49.</p><p>The target only moves 0.81 m and then 0.20 m (the radar moved 2.8 m and 1.7 m). The pedal wobbles less by that much.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> With a fence, there's no guarantee that attaching them is still optimal, but we can measure below whether it actually works well!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>When holding a cup in a moving car, our eyes filter out the shaking to decide "the cup is there" (estimation), and the hand moves within arm's reach (control within constraints).</p><p class="lim">Limit of this example: the human brain doesn't separate the two, but engineering designs them separately and connects them.</p></div>
+<div><span class="tag nn">In control engineering</span><p>The estimator + controller structure is standard in robots, drones, and motor drives. For linear problems without a fence, the combination of a Kalman filter and LQR is theoretically optimal (LQG).</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Assistant Haru<span class="team">Kalman team</span></b><p>Kalman team parts connected!</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">Intern Moa<span class="team">MPC team</span></b><p>The MPC team parts are connected too! Now we chase the fruit fly!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Target and grader</span></b><p>Alright, this time I'll fly myself. Follow me.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_02"><div class="frame"><div class="scfb"><img data-who="asst" data-mood="firm" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Scene art in progress · sc_02</span></div><figcaption>Joining — as Haru (Kalman team) and Moa (MPC team) connect the blue and purple cables, the tracking cart starts running along the rail. X2 and X3 watch from behind, and Abacus Bot taps away at a calculator.</figcaption></figure>
+<div class="panel"><h3>Experiment ⑥ Joined simulator — raw radar vs Kalman estimate</h3>
+<div class="pgrid"><div><div class="fig rail"><canvas id="cv6" aria-label="An animation of the fruit fly, radar dots, Kalman estimate, and tracking cart moving together on the rail"></canvas></div>
+<div class="minis m3"><div class="mfig"><canvas id="cv6p" aria-label="A time graph of the fruit fly, the estimate, and the cart's position"></canvas><span>Fruit fly (red) · estimate (blue) · cart (purple)</span></div><div class="mfig"><canvas id="cv6u" aria-label="A graph of the pedal size"></canvas><span>Pedal u (wobble)</span></div><div class="mfig"><canvas id="cv6s" aria-label="A live scoreboard bar"></canvas><span>Scoreboard (both methods over the same 200 s)</span></div></div>
+<p class="hint">Upper rail: red fruit fly · gray radar dot · blue ring = Kalman estimate · purple box = cart. In the loop diagram below, the part the signal is currently passing through lights up.</p>
+<div class="fig flow"><canvas id="cv6f" aria-label="An animation of the signal circulating through the radar, Kalman filter, MPC, and cart"></canvas></div></div>
+<div class="ctrl">
+<div class="bts" role="group" aria-label="Target fed to MPC"><button class="bt" id="m6k" aria-pressed="true">Feed in the Kalman estimate</button><button class="bt" id="m6z" aria-pressed="false">Feed in the raw radar</button></div>
+<div><div class="glabel"><label for="s6">Radar noise (standard deviation)</label><span class="val" id="s6o">1.5 m</span></div><input type="range" id="s6" min="3" max="40" value="15"></div>
+<div><div class="glabel"><label for="v6">Fruit fly speed</label><span class="val" id="v6o">Normal</span></div><input type="range" id="v6" min="1" max="3" value="2"></div>
+<div class="bts"><button class="bt" id="pl6" aria-pressed="true">Pause</button><button class="bt" id="rs6">From start</button></div>
+<div class="read">
+<div class="row3"><span>Estimation error (vs truth)</span><div class="bar"><i id="b6a"></i></div><span id="n6a">-</span></div>
+<div class="row3"><span>Cart–fruit fly distance</span><div class="bar m"><i id="b6b"></i></div><span id="n6b">-</span></div>
+<div class="row3"><span>Pedal wobble</span><div class="bar a"><i id="b6c"></i></div><span id="n6c">-</span></div>
+<div class="row3"><span>Time touching the fence</span><div class="bar"><i id="b6d"></i></div><span id="n6d">-</span></div>
+</div>
+<div class="mission"><strong>Mission</strong> ① Compare the pedal wobble of the two methods. ② Raise the noise to 3 m and check whether the Kalman-side distance is still shorter. ③ Make the fruit fly faster — which distance grows?<div class="mlist" id="ms6"></div><p class="insight" id="msg6" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Assistant Haru</b><p>Read the numbers straight off the screen. Pedal jitter with the Kalman estimate fed in: <b id="say6a">-</b>. With the raw radar fed in: <b id="say6b">-</b>. Same 200 seconds, same fruit fly, same radar noise.</p></div></div>
+<div class="explain"><h4>Explanation: filter out the jitter and pass the smooth value on — the pedal has an easier time</h4><ol>
+<li>If you feed the raw radar in, MPC dutifully chases each jumpy target and keeps changing the pedal.</li>
+<li>The Kalman estimate filters out the jumps before passing them on, so the target is smooth and the pedal jitter drops.</li>
+<li>The catch: the Kalman team assumed "the fruit fly doesn't change direction suddenly" (Q is small). If the fly speeds up, that assumption breaks and the estimate lags. Then you raise Q and re-tune (checklist ③ in the grading).</li></ol>
+<p class="lim">Limits of combining: Q and R are set in advance, so if the fly changes you have to re-tune. And with constraints, "separately optimal = jointly optimal" is not guaranteed. Whether it works well has to be checked by simulation like this.</p></div>
+<details class="codebox"><summary>The Kalman team's upgrade in numbers — position and velocity (you don't need to follow this)</summary>
+<p>Current estimate: position 3 m, velocity 1 m/s. Prediction 1 s later: position = 3 + 1 = <b>4</b>, velocity = <b>1</b> (unchanged).</p>
+<p>The radar shows 4.6, which is 0.6 ahead of the prediction.</p>
+<p>If the computed gains were position 0.5 and velocity 0.2: position = 4 + 0.5 × 0.6 = <b>4.3</b>, velocity = 1 + 0.2 × 0.6 = <b>1.12</b>.</p>
+<p>The radar is ahead, so the filter concludes "the fruit fly is faster than expected" and nudges the velocity up too. It's the same order as the five lines in ③, but to handle two numbers (position and velocity) at once we use a 2×2 matrix (A = [[1, 1], [0, 1]]). The gains 0.5 and 0.2 are illustrative example values.</p></details>
+<div class="quiz" data-quiz="lv6"></div>
+</div></section>
+
+<!-- 채점 -->
+<section class="blk" id="score" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Grading results — AbaBot's number score, the fruit fly's checklist score</h2>
+<p class="muted">All numbers are computed by simulation with the same seed over 200 seconds each (first 10 seconds excluded). The grading criteria are exactly as published in the <a href="#task">Task and grading sheet</a> above.</p>
+<div class="duel" id="scorebox">
+<div class="duel-head">
+<div class="side"><img class="big" data-who="robo" data-mood="calc" alt="" aria-hidden="true" id="srobo"><b style="color:var(--c-robo)">AbaBot · number score</b></div>
+<div class="vs"><img data-who="doc" data-mood="board" alt="" aria-hidden="true" id="sdoc" style="width:72px"><small>Presenting: the Doctor</small></div>
+<div class="side"><img class="big" data-who="fly" data-mood="magnify" alt="" aria-hidden="true" id="sfly" style="transform:scaleX(-1)"><b style="color:var(--c-fly)">Fruit fly · checklist score</b></div>
+</div>
+<p class="muted" style="margin:0 0 8px">Make a guess first (nothing is saved): how many of the fruit fly's checklist items will pass on the first try?</p>
+<div class="bts"><button class="bt gs" data-g="3" aria-pressed="false">All 3</button><button class="bt gs" data-g="2" aria-pressed="false">2</button><button class="bt gs" data-g="1" aria-pressed="false">1 or fewer</button><button class="bt primary" id="reveal">Show result</button></div>
+<div class="after" id="scoreAfter">
+<div class="scgrid">
+<div class="sccard k"><h4>Kalman team</h4><canvas id="cvS1" aria-label="Kalman team score bars"></canvas><div id="sk"></div></div>
+<div class="sccard p"><h4>MPC team</h4><canvas id="cvS2" aria-label="MPC team score bars"></canvas><div id="sp"></div></div>
+</div>
+<div class="checks" id="checks"></div>
+<div class="fig radar"><canvas id="cvS3" aria-label="Spider chart of both teams' five-item ratings"></canvas></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Assistant Haru<span class="team">Number presentation</span></b><p id="sayA"></p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Checklist score</span></b><p id="sayF"></p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true" id="sayRimg"><div><b class="name">AbaBot<span class="team">Number score</span></b><p id="sayR"></p></div></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="hint" id="sguess"></p>
+</div>
+</div>
+<figure class="scene" data-img="sc_03"><div class="frame"><div class="scfb"><img data-who="robo" data-mood="happy" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"><img data-who="sia" data-mood="doze" alt="" aria-hidden="true"><img data-who="moa" data-mood="sparkle" alt="" aria-hidden="true"></div><span class="chip">Scene art in preparation · sc_03</span></div><figcaption>After grading — AbaBot counts stars floating above its abacus, the Fruit Fly Researcher checks the list with a magnifying glass, Moa claps, and Sia has dozed off. The Doctor watches from behind with quiet satisfaction.</figcaption></figure>
+</div></section>
+
+<!-- 정리 -->
+<section class="blk" id="sum" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Summary — the six steps in one table</h2>
+<div class="tw"><table class="tb"><thead><tr><th>Step</th><th>Team</th><th>New ability</th><th>Key formula / number</th><th>Limit (why the next step was needed)</th></tr></thead><tbody>
+<tr><td>① Jittery radar</td><td>Kalman</td><td>Sees the noise and knows the average lags</td><td>z = x + v, average 5.03 (true 5)</td><td>Doesn't use a sense of confidence</td></tr>
+<tr><td>② Blending two numbers</td><td>Kalman</td><td>Blends with weights set by variance</td><td>K = P⁻ ÷ (P⁻ + R), 20·22 → 21</td><td>Where does the prediction come from?</td></tr>
+<tr><td>③ Kalman filter</td><td>Kalman</td><td>Predict–update loop, computes confidence P too</td><td>K: 0.50 → 0.43 → 0.40 → about 0.39</td><td>The cart doesn't move</td></tr>
+<tr><td>④ Calculating several moves ahead</td><td>MPC</td><td>Minimum-cost plan inside the fence</td><td>(1, 0.67), cost 4.83</td><td>The plan breaks when the wind shifts it</td></tr>
+<tr><td>⑤ Recompute</td><td>MPC</td><td>Keep only the first move, recompute every second = feedback</td><td>Plan N steps, use only the first pedal input</td><td>Assumes position is known exactly</td></tr>
+<tr><td>⑥ Combining</td><td>Both</td><td>Estimate → control in one loop</td><td id="sumKpi">-</td><td>With a fence, no guarantee of optimality</td></tr>
+</tbody></table></div>
+<h3>Re-reading the original figure — what's right and what to add</h3>
+<div class="tw"><table class="tb"><thead><tr><th>Original wording</th><th>On this page</th><th>Addition</th></tr></thead><tbody>
+<tr><td>KF: "Handles constraints — No"</td><td>Correct. The Kalman filter on this page also doesn't use a fence</td><td>The fair pair is MPC ↔ MHE (moving-horizon estimation). If constraints are needed in estimation too, use MHE</td></tr>
+<tr><td>"Optimal (minimum variance) for linear-Gaussian systems"</td><td>Property confirmed in ③</td><td>Even if the noise isn't Gaussian, among linear estimators its variance is the smallest</td></tr>
+<tr><td>"Together: estimate accurately and control optimally"</td><td>Confirmed working in ⑥</td><td>"Joining them is optimal" (separation principle) is guaranteed only without a fence (LQG)</td></tr>
+</tbody></table></div>
+<h3>Matching pairs — the Doctor's final board notes</h3>
+<div class="pairs4">
+<div><b>Estimation · no constraints</b>Kalman filter (KF)</div><div class="eq">↔ the formula structure mirrors it</div><div><b>Control · no constraints</b>LQR</div>
+<div><b>Estimation · with constraints</b>MHE (moving-horizon estimation)</div><div class="eq">↔ both are horizon optimization</div><div><b>Control · with constraints</b>MPC</div>
+</div>
+<h3>Term correspondence cards</h3>
+<div class="cards">
+<div><b>State estimation</b><br>Recover a hidden true value from jittery measurements</div>
+<div><b>Kalman gain K</b><br>Fraction moved toward the radar = P⁻ ÷ (P⁻ + R)</div>
+<div><b>Q · R</b><br>How much the model may be wrong · how much the measurement jitters (both are variances)</div>
+<div><b>Model predictive control</b><br>Compute N steps ahead, pick the minimum-cost plan inside the fence, keep only the first move</div>
+<div><b>Constraint (fence)</b><br>Limits that must not be exceeded, like pedal, speed, or temperature</div>
+<div><b>Separation principle</b><br>For linear, Gaussian, unconstrained systems, designing estimation and control separately and joining them is still optimal</div>
+</div>
+<div class="bridge gen"><h4>In AI terms — how does it differ from reinforcement learning?</h4><p>Reinforcement learning learns "state → action" rules by trial and error without a model. MPC calculates with a model every time. With a good model, MPC is fast and safe; when a model is hard to build, reinforcement learning has the edge. These days, methods that feed a learned model into MPC are also being studied.</p><p class="lim">Here it was simplified: in practice, many methods mix the two.</p></div>
+<div class="bridge field"><h4>Taking it to the field</h4><p>① Cement kiln: the temperature inside the kiln, which can't be measured directly, is estimated with a soft sensor or Kalman filter, and MPC adjusts it within fuel and airflow limits. ② Drone: a shaky IMU is cleaned with a Kalman filter, and attitude is held within motor limits. ③ Typhoon forecasting: the ensemble Kalman filter is used in data assimilation to blend observations into the calculation.</p><p class="lim">Limits of this connection: real systems have tens to hundreds of states and are nonlinear, so EKF, UKF, and nonlinear MPC are used.</p></div>
+<details class="codebox teach" id="teach"><summary>Instructor notes — if you use this in class (expand)</summary>
+<h4>Structure of the two sessions (50 min × 2)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>Session</th><th>Scope</th><th>Time allocation</th><th>Key prompts</th></tr></thead><tbody>
+<tr><td>Session 1</td><td>Welcome newcomers · assignment · ①–③ (Kalman team)</td><td>Intro 5 min, ① 10 min, ② 15 min, ③ 15 min, quiz 5 min</td><td>"Why does averaging many values lag?" "When shouldn't you trust the radar 100%?"</td></tr>
+<tr><td>Session 2</td><td>④–⑥ (MPC team) · grading · summary</td><td>④ 12 min, ⑤ 12 min, ⑥ 12 min, grading/summary 10 min, quiz 4 min</td><td>"Why not pick a cheaper answer if there's no fence?" "What if the wind blows only one way?"</td></tr>
+</tbody></table></div>
+<h4>Mission answer rigging (for demos)</h4>
+<ul>
+<li>① Noise 1.0 m, average count 3 → smallest error. Sharp turn on + 15 counts → lag about 3.5 m.</li>
+<li>② P⁻ 4, R 1, z 22 → 21.6. R 8, P⁻ 1 → K 0.11.</li>
+<li>③ Q 0.30, R 2.25 → error 66%, 91% inside the band. Q 0 → 92% outside the band. "With hand-calculation conditions" → K 0.50, 0.43, 0.40.</li>
+<li>④ "Optimal inside the fence" button → (1, 0.67), 4.83. λ 0 → (3, −3) without the fence. Fence ±0.5 → ★ on the edge.</li>
+<li>⑤ Wind 0.3 → recompute 1.34 m vs. one fixed plan 5.45 m. N 1 → overshoot 3 m, N 10 → 0.7 m. Wind estimation on → offset 0.33 → 0.04 m.</li>
+<li>⑥ "Raw radar" → jitter 1.00 vs Kalman 0.41, time touching the fence 43% vs 1%. Fast fruit fly → Kalman is farther (because of the small Q).</li>
+</ul>
+<p class="hint">The numbers are simulation values with a fixed seed, so they're the same every time. Ask students "why does it turn out that way?" before the numbers, and use the three AI judgment corners as starting points for discussion.</p>
+</details>
+<div class="links3">
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/"><span>Previous</span><b>Pursuit operations ①·②</b>Covariant derivative · tracking drone and gimbal lock →</a>
+<a class="appx" href="https://adminmrobo.github.io/bayesian-statistics-for-data-scientists/"><span>See also</span><b>Bayesian statistics</b>②'s blending = prior × evidence → posterior →</a>
+<a class="appx" href="https://adminmrobo.github.io/lagrange_multiplier_lab/"><span>See also</span><b>Optimum inside a fence</b>The same picture as the fence in ④ →</a>
+<a class="appx" href="https://adminmrobo.github.io/timeseries-trilogy/"><span>See also</span><b>Time series trilogy</b>Hidden states (HMM) and the Kalman filter →</a>
+<a class="appx" href="https://adminmrobo.github.io/AI_for_cement_produce/"><span>Field</span><b>Cement process optimization with AI</b>Kiln and soft sensor →</a>
+<a class="appx" href="https://adminmrobo.github.io/covariant_chase_lab/practice/typhoon.html"><span>Field</span><b>Why are typhoon tracks hard to predict</b>Data assimilation and weather AI →</a>
+</div>
+</div></section>
+
+<!-- 아웃트로 -->
+<section class="blk" id="outro" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Outro</h2>
+<div class="talk">
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>Three lines for today: ① The Kalman filter blends calculation and measurement only as much as you can trust each, to pin down "now." ② MPC calculates several steps ahead inside a fence and plays only the first move. ③ Join them and you can chase smoothly even with shaky eyes.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">AbaBot</b><p>The number went down, so I gave the stars honestly. Next time let's invest more in a two-state version!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher</b><p>Just remember: when the model is wrong, the band lies. I'll keep the doubting on my side next round too.</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="doze" alt="" aria-hidden="true"><div><b class="name">Intern Sia</b><p>Table cleanup… done… (bows)</p></div></div>
+<div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">Intern Moa</b><p>Everyone worked hard! Would you like a cup of tea? Sia and X3 too!</p></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">Assistant Haru</b><p>Today's numbers are exactly the screen calculations. Check your understanding once more with the quiz.</p></div></div>
+</div>
+</div></section>

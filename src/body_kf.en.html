@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "en", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>Jittery radar — why does plain averaging lag?</h2></div>
+<p><span class="lvtag k">Kalman team</span><span class="lvtag g">Method: look at measurement noise · moving average</span><span class="lvtag">Everyday: weighing yourself three times</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">A factory thermometer shows 24.8, 25.3, 24.6, 25.9 degrees, one reading per second. What is the true temperature? And what if the temperature suddenly starts rising?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why start with this method (looking at measurement noise)</h4><ol>
+<li><b>The problem</b>: the radar numbers jitter up and down around the true position. This jitter is called <span class="jt" data-t="측정 잡음">measurement noise</span>.</li>
+<li><b>The first idea</b>: averaging the last few numbers reduces the jitter. This is a <span class="jt" data-t="이동 평균">moving average</span>.</li>
+<li><b>What's left over</b>: when the fly changes direction, the average drags in old numbers and lags. The more you collect, the more it lags.</li></ol>
+<p class="easy"><b>In numbers</b>: a fly moving one step at a time, 1, 2, 3, 4, 5, averaged over the last five readings gives 3. The true value is 5, so it trails by 2.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> z = x + v … so the radar number is the sum of two things?</p></div>
+<span class="school">In school math: mean and variance (statistics), the normal distribution</span>
+<table class="parts"><tr><td>x</td><td>The fruit fly's true position. We don't know it</td></tr>
+<tr><td>v</td><td>Radar noise. It jumps randomly up and down each time. Its average is 0</td></tr>
+<tr><td>z</td><td>What the radar reports = true value + noise</td></tr>
+<tr><td>R</td><td>Variance of the noise v. How widely the noise spreads</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b></p><p>If the true position is x = 5 and noise +0.8, −1.1, +0.4 is added, the radar shows 5.8, 3.9, 5.4.</p><p>Average of the three numbers = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03.</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> So averaging is best when it stays still, but it lags when it moves!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>If you weigh yourself three times and average, the result is reliable. But if you average every weight recorded over a month, the 2 kg you lost recently barely shows.</p><p class="lim">Limit of this example: body weight changes slowly, but the fruit fly can change direction within a second.</p></div>
+<div><span class="tag nn">In estimation theory</span><p>Instead of taking the measurement z at face value, we treat the true state x as a "hidden value." Estimating the hidden value from jittery measurements is called <span class="jt" data-t="상태 추정">state estimation</span>.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Intern Sia<span class="team">Kalman team · radar reading</span></b><p>I'll read the radar numbers in order for you. The grey dots are the radar, and the red dot is the true fruit fly.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring</span></b><p>The more you average, the better! Let's go with a 15-number average. The bigger the number, the more reliable it is.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Scoring</span></b><p>Really? Look at where that average line is when I change direction. Turn the knob below.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Scene art in progress · sc_01</span></div><figcaption>The Kalman team in front of the radar screen: Sia reads the numbers, Haru writes them down, and X1 fiddles with the noise knob.</figcaption></figure>
+<div class="panel"><h3>Experiment ① Jittery radar — how many numbers should we average?</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="A graph drawing over time the fruit fly's true position on the rail, the radar dots, and the moving-average line"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="Bar distribution of radar error"></canvas><span>Distribution of radar error (bars) · difference from truth</span></div><div class="mfig"><canvas id="cv1b" aria-label="Average error bar comparison of radar and moving average"></canvas><span>Average error comparison (smaller is better)</span></div></div>
+<p class="hint">Red line = true position, grey dots = radar, green line = moving average. The screen keeps scrolling through 40 seconds of data.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Radar noise size (standard deviation)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">Number to average</label><span class="val" id="nw1o">5</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">Pause</button><button class="bt" id="tw1" aria-pressed="false">Turn on sharp fly turns</button></div>
+<div class="read">
+<div class="row3"><span>Radar average error</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>Moving average error</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>Lag when changing direction</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>Mission</strong> ① Find the count that makes the average error smallest. ② After turning on sharp turns, check the lag of the 15-number average.<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Secret X1<span class="team">Kalman team</span></b><p>(beep… beep beep)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">Intern Sia<span class="team">Translating X1's words</span></b><p>X1 wrote that "increasing the count reduces the jitter, but the lag grows during sharp turns." Confirmed.</p></div></div>
+<div class="aicheck"><h4>AI judgment corner — should we trust this report?</h4>
+<p>Position-analysis AI report: "Switching to a 15-number average <b>reduced jitter by 60%</b>. From now on, always use a 15-number average."</p>
+<div class="opts"><button class="bt" data-a="0">Trust it — the jitter dropped a lot</button><button class="bt" data-a="1">Verify it — also measure when changing direction</button></div>
+<p class="ans" aria-live="polite">Verifying is right. The jitter (variance) dropped, but in experiment ① with sharp turns on, the 15-number average lags far behind the true position. A figure that doesn't report both "jitter reduction" and "lag" tells only half the story.</p></div>
+<div class="explain"><h4>Explanation — jitter and lag trade off against each other</h4><ol>
+<li>Increasing the count lets the noise cancel out, so the jitter shrinks.</li>
+<li>But old numbers are mixed in with the same weight, so when the fly moves, the average falls behind.</li>
+<li>A moving average doesn't use "how jittery the radar is" or "how fast the fly moves." It only fixes the count.</li></ol>
+<p class="lim">Limit of this stage: it throws away information about how reliable the radar is and how the fly tends to move. → ② Blend only as much as you trust</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>When you get a report saying "averaging made it stable," also ask how many seconds it lags when things change. At first everyone only looks at the jitter. That's fine.</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>Blending two numbers — shift toward the more trustworthy one</h2></div>
+<p><span class="lvtag k">Kalman team</span><span class="lvtag g">Method: set weights by variance</span><span class="lvtag">Everyday: two clocks showing different times</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">Your navigation calculated "now at 20 m," but the GPS says "22 m." Which should you trust? If you trust both a little, how much of each?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why use this method (setting weights by variance)</h4><ol>
+<li><b>The problem</b>: you have two numbers in hand. One is computed (the prediction), and the other is from the radar (the measurement).</li>
+<li><b>Limit of the previous method</b>: the moving average gave every number the same weight. It didn't account for which one is more trustworthy.</li>
+<li><b>The fix</b>: give more weight to the side with smaller uncertainty (variance). If the two variances are equal, the blend lands exactly in the middle.</li></ol>
+<p class="easy"><b>In numbers</b>: a computed 20 (variance 4) and a radar 22 (variance 4) blend to 21; if the radar's variance is 1, the more precise one, the blend is 21.6.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Blended value = prediction + ratio × (radar − prediction) … how do you set the ratio?</p></div>
+<span class="school">In school math: internal division, ratios of fractions</span>
+<table class="parts"><tr><td>x̂⁻</td><td>Predicted value (the position from calculation). Here, 20</td></tr>
+<tr><td>P⁻</td><td>Variance of the prediction (how uncertain the calculation is). Here, 4</td></tr>
+<tr><td>z, R</td><td>Radar number 22 and its variance 4</td></tr>
+<tr><td>Ratio</td><td>P⁻ ÷ (P⁻ + R) — the share of my uncertainty in the total</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b></p><p>Ratio = 4 ÷ (4 + 4) = 0.5</p><p>Blended value = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>Variance after blending = (1 − 0.5) × 4 = <b>2</b> → half of the original 4</p><p>If the radar variance is 1: ratio = 4 ÷ 5 = 0.8, blended value = 20 + 0.8 × 2 = <b>21.6</b>, variance = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> The more accurate the radar, the closer the ratio gets to 1, and the blended variance ends up smaller than either one alone!</p></div>
+<p class="namebox">The name for this ratio is the <b><span class="jt" data-t="칼만 이득">Kalman gain</span> K</b>. The name was just attached at the end; what it does is the one division above.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>The wall clock says 3:10 and the phone says 3:12. The phone syncs over the network, so it's more reliable. So you settle on "close to 3:12" rather than "3:11."</p><p class="lim">Limit of this example: the clocks don't record how reliable they are as numbers, but the Kalman filter records it as a variance.</p></div>
+<div><span class="tag nn">In statistics</span><p>Multiplying two normal distributions gives another normal distribution: its center is the blended value above, and its variance is the variance after blending. It's Bayesian "prior × evidence → posterior" written with normal distributions.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Assistant Haru<span class="team">Kalman team leader</span></b><p>Move the two variance knobs below. You'll see, in bell-curve graphs, which way the blended value gets pulled.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring</span></b><p>The radar gives a number, so why blend? Just trust the radar 100% and be done!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Scoring</span></b><p>Then make the radar's variance large. Check whether trusting it 100% still looks good.</p></div></div>
+</div>
+<div class="panel"><h3>Experiment ② Blending two numbers — the Kalman gain as bell curves</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="A graph of three bell-curve distributions: prediction, radar, and blended value"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="A semicircle gauge showing the Kalman gain"></canvas><span>Kalman gain K gauge (0 = prediction only, 1 = radar only)</span></div><div class="mfig"><canvas id="cv2b" aria-label="Bars of the variances of prediction, radar, and blended value"></canvas><span>Variance comparison (smaller is more certain)</span></div></div>
+<p class="hint">Blue bell = prediction 20, grey bell = radar, green bell = blended value. The narrower the bell, the more certain.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">Variance of the prediction P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">Variance of the radar R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">Radar number z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>Kalman gain K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>Blended value x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>Variance after blending P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>Mission</strong> ① Make the blended value exactly 21.6 (z = 22). ② Try to get K below 0.2 — what kind of radar does that take?<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Assistant Haru</b><p>As the radar's variance grows, K moves toward 0; as the prediction's variance grows, K moves toward 1. And the variance after blending is always smaller than the smaller of the two.</p></div></div>
+<div class="explain"><h4>Explanation — move only as much as you trust</h4><ol>
+<li>Ratio K = P⁻ ÷ (P⁻ + R). The more uncertain the prediction (large P⁻), the more it moves toward the radar.</li>
+<li>Blended value = prediction + K × (radar − prediction). The part in parentheses is "how far the radar differs from the prediction."</li>
+<li>Variance after blending = (1 − K) × P⁻. One more piece of information came in, so it always shrinks.</li></ol>
+<p class="lim">Limit of this stage: we blended only once. The fly keeps moving, and the radar gives a new number every second. How do we make the next prediction? → ③ Repeating predict and update</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>K = 0.8 means "this time we trusted the radar 80%." The strength of this method is that one number keeps a record of the basis for the judgment.</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>Complete Kalman filter — predict, blend, predict again</h2></div>
+<p><span class="lvtag k">Kalman team presentation</span><span class="lvtag g">Method: repeat predict–update (recursive estimation)</span><span class="lvtag">Everyday: walking in a dark room by counting steps</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p class="situ">A car's navigation that enters a tunnel still moves the position on screen when GPS drops out. What does it calculate with? And what does it do when the car exits the tunnel?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Why use this method (repeating predict–update)</h4><ol>
+<li><b>The problem</b>: a new radar number arrives every second. Each time, we need a "predicted value to blend."</li>
+<li><b>Limit of the previous method</b>: ② took the prediction of 20 as a given. It didn't say where that prediction comes from.</li>
+<li><b>The fix</b>: from the last blended value, predict the next position with the model "the fly moves about 1 m per second" (predict), then blend when the radar arrives (update). Repeat this forever.</li></ol>
+<p class="easy"><b>In numbers</b>: last position 1.5 → predict 2.5 → blend with radar 3.2 to get 2.8 → predict 3.8 → … alternating the two steps.</p></div>
+<div class="mathbox"><h4>Haru, who finds formulas hard, asks on our behalf</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> That's five lines of formulas! Why do we add P⁻ = P + Q?</p></div>
+<span class="school">In school math: recurrence (sequences), linear functions</span>
+<table class="parts"><tr><td>Prediction ①</td><td>x̂⁻ = x̂ + 1 — add the 1 m the fly moved in one second to the last position</td></tr>
+<tr><td>Prediction ②</td><td>P⁻ = P + Q — the calculation can be wrong because of wind, so the uncertainty grows by Q</td></tr>
+<tr><td>Update ①</td><td>K = P⁻ ÷ (P⁻ + R) — the ratio from ②</td></tr>
+<tr><td>Update ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — the blended value</td></tr>
+<tr><td>Update ③</td><td>P = (1 − K) × P⁻ — the variance after blending</td></tr></table>
+<div class="calc"><p><b>Try it once with numbers</b> (start x̂ = 0, P = 3, Q = 1, R = 4)</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>F</th><th>Prediction x̂⁻</th><th>P⁻</th><th>K</th><th>Radar z</th><th>Blended value x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P falls 4 → 3 → 2.71 and K settles, 0.50 → 0.43 → 0.40. Keep running it and K stays near 0.39.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> The five lines were really "two additions and three blending lines from ②"!</p></div>
+<p class="namebox">The name for this whole repeating loop is the <b><span class="jt" data-t="칼만 필터">Kalman filter</span></b>. In the original diagram's formula x̂⁻ = Ax̂ + Bu, here we simplified to A = 1, Bu = 1 m, H = 1.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">In everyday terms</span><p>In a dark room, you walk counting "about 70 cm per step" (prediction); when your hand hits a wall, you correct your position right away (update). The more steps you take, the less sure you feel, and that is P⁻ = P + Q.</p><p class="lim">Limit of this example: people correct by feel, but the Kalman filter computes how much to correct with K.</p></div>
+<div><span class="tag nn">In control engineering</span><p>Exactly the five equations from the original figure. With several states (position and velocity), you use <span class="jt" data-t="행렬">matrices</span> instead of numbers and do the same calculation. When the noise is Gaussian and the model is linear, this method makes the error variance as small as possible.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Assistant Haru<span class="team">Kalman team presentation</span></b><p>Here is the Kalman team's output! In the loop diagram below, the light shows which step is being computed right now. Sia writes one row at a time in the table.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Scoring</span></b><p>Wouldn't it be safest to set both Q and R to 0? Zero uncertainty is best!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Fruit Fly Researcher<span class="team">Scoring</span></b><p>That knob is "where you write down what you don't know." Let's see what happens if you write a value smaller than the truth.</p></div></div>
+</div>
+<div class="panel"><h3>Experiment ③ Kalman team output — the predict–update loop, one step at a time</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="A time-series graph drawing the true position, the radar, the Kalman estimate, and the uncertainty band"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="A loop diagram where the prediction and update stages light up in turn"></canvas><span>The step being computed now (predict → update loop)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="A line graph where the Kalman gain K and variance P settle over time"></canvas><span>How K (pink) and P (orange) settle</span></div></div>
+<p class="hint">Red line = truth, gray dots = radar, blue line = Kalman estimate, blue band = estimate ± 2√P (roughly 95%).</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1's knob Q — how much the model may be wrong</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">X1's knob R — radar jitter (the value the team entered)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">Pause</button><button class="bt" id="st3">One step</button><button class="bt" id="rs3">From start</button><button class="bt" id="hand3">Hand-calculation conditions (Q 1, R 4)</button></div>
+<p class="note">The default (Q 0.15, R 2.25) differs from the hand-calculation table above (Q 1, R 4). If you press "Hand-calculation conditions", the K column in the table changes from 0.58 → 0.50, 0.43, 0.40, matching the hand calculation. The radar numbers are simulation values, so the x̂ column differs.</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>F</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>Radar error</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>Kalman estimate error</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>Fraction inside the band</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>Mission</strong> ① Bring the Kalman estimate error below 70% of the radar error. ② Set Q to 0 — what happens to the estimate? ③ Tune so the fraction inside the band is 90–98%.<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">Secret X1<span class="team">Kalman team</span></b><p>(beep! beep-beep… blink)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Intern Sia<span class="team">Translating X1's words</span></b><p>Let me report X1's findings in order. With Q set to 0, the estimate stubbornly trusts only the model and drifts away from the truth; the band is narrow, yet the truth lies outside it. It is recorded as "confidently wrong."</p></div></div>
+<div class="aicheck"><h4>AI judgment corner — can we trust this graph?</h4>
+<p>Estimation AI report: "The uncertainty band is very narrow, at ±0.1 m. <b>We guarantee position accuracy of ±0.1 m.</b>"</p>
+<div class="opts"><button class="bt" data-a="0">Trust it — the band is narrow, so it must be accurate</button><button class="bt" data-a="1">Verify it — first check the fraction of the truth that falls inside the band</button></div>
+<p class="ans" aria-live="polite">Verifying is the right move. P is the "self-assessed confidence" computed from the Q and R the team entered. In experiment ③, setting Q to 0 makes the band narrow but pushes the truth outside it. You must check with real records whether the fraction inside the band is around 95%.</p></div>
+<div class="explain"><h4>Explanation — the Kalman filter is a repeating process that computes confidence along with the estimate</h4><ol>
+<li>Predict: compute the next position from the model, and lower confidence by Q for the unknown part.</li>
+<li>Update: when a radar reading arrives, move by K and raise confidence.</li>
+<li>If Q or R is set smaller than the truth, the band narrows but is wrong. Set larger, the band widens and becomes sluggish. Matching them to real records is called tuning.</li></ol>
+<p class="lim">Limit of the Kalman team: they tracked position well, but did not move the cart. And the cart's pedal has a limit. → MPC team ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Doctor</b><p>End of the Kalman team presentation! To sum up, the Kalman filter passes along not just a number, but "the number and how much you trust it." If you've made it this far, you're past halfway. It's fine to take a break.</p></div></div>
+<details class="codebox"><summary>Python code from the Kalman team (you don't need to know it)</summary>
+<pre><code>x, P = 0.0, 3.0            # initial estimate and uncertainty
+for z in radar:             # each time a radar number arrives
+    x, P = x + 1.0, P + Q   # predict: move 1 m, uncertainty grows by Q
+    K = P / (P + R)         # ratio = Kalman gain
+    x = x + K * (z - x)     # update: move K toward the radar
+    P = (1 - K) * P         # uncertainty after blending</code></pre>
+<p class="hint">Line by line: set the initial values → each time a number arrives → two prediction lines → three update lines. It follows the same order as the hand-calculation table above.</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>

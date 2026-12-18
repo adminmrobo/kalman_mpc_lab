@@ -1,0 +1,227 @@
+<!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "body_kf.html", "en": "body_kf.en.html", "zh": "body_kf.zh.html", "ja": "body_kf.ja.html", "uz": "body_kf.uz.html", "ru": "body_kf.ru.html", "vi": "body_kf.vi.html"}, "cur": "vi", "auto": true, "key": "kalman_mpc_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<!-- ① -->
+<section class="level" id="lv1"><div class="wrap">
+<div class="lvhead"><div class="hexno">1</div><h2>Radar rung — sao chỉ lấy trung bình thì lại chậm?</h2></div>
+<p><span class="lvtag k">Nhóm Kalman</span><span class="lvtag g">Cách: nhìn nhiễu đo · trung bình trượt</span><span class="lvtag">Đời thường: cân ba lần</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Nhiệt kế nhà máy hiển thị 24.8, 25.3, 24.6, 25.9 độ mỗi giây. Nhiệt độ thật là bao nhiêu? Và nếu nhiệt độ bắt đầu tăng đột ngột thì sao?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao bắt đầu bằng cách này (nhìn nhiễu đo)</h4><ol>
+<li><b>Tình huống vấn đề</b>: Số liệu radar dao động lên xuống quanh vị trí thật. Sự dao động này được gọi là <span class="jt" data-t="측정 잡음">nhiễu đo</span>.</li>
+<li><b>Phương pháp nghĩ đến đầu tiên</b>: Lấy trung bình vài số gần nhất sẽ làm giảm dao động. Đây là <span class="jt" data-t="이동 평균">trung bình trượt</span>.</li>
+<li><b>Vấn đề còn lại</b>: khi ruồi đổi hướng, trung bình kéo theo số cũ nên chậm. Gom càng nhiều thì càng chậm.</li></ol>
+<p class="easy"><b>Bằng số</b>: một con ruồi đi từng bước 1, 2, 3, 4, 5, trung bình 5 số gần nhất cho 3. Thực tế là 5 nhưng bị chậm 2.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> z = x + v … số radar là tổng của hai thứ à?</p></div>
+<span class="school">Toán học phổ thông: trung bình và phương sai (thống kê), phân phối chuẩn</span>
+<table class="parts"><tr><td>x</td><td>Vị trí thật của ruồi. Chúng ta không biết</td></tr>
+<tr><td>v</td><td>Nhiễu radar. Mỗi lần giật ±ngẫu nhiên. Trung bình là 0</td></tr>
+<tr><td>z</td><td>Số radar cho biết = thật + nhiễu</td></tr>
+<tr><td>R</td><td>Phương sai của nhiễu v. Mức độ nhiễu lan ra</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b></p><p>Vị trí thật x = 5 cộng nhiễu +0.8, −1.1, +0.4 thì radar cho 5.8, 3.9, 5.4.</p><p>Trung bình ba số = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03.</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Đứng yên thì trung bình là nhất, di chuyển thì trung bình bị trễ!</p></div>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Cân ba lần lấy trung bình thì đáng tin. Nhưng nếu lấy trung bình cả tháng cân nặng, thì 2 kg vừa giảm gần đây sẽ không thấy đâu.</p><p class="lim">Giới hạn của ví dụ này: cân nặng đổi chậm, còn ruồi giấm đổi hướng chỉ trong 1 giây.</p></div>
+<div><span class="tag nn">Trong lý thuyết ước lượng</span><p>Thay vì tin tuyệt đối vào giá trị đo z, ta coi trạng thái thật x là một "giá trị ẩn". Việc suy ra giá trị ẩn từ phép đo dao động được gọi là <span class="jt" data-t="상태 추정">ước lượng trạng thái</span>.</p></div></div>
+<div class="talk">
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Sia<span class="team">Nhóm Kalman · đọc radar</span></b><p>Tôi sẽ đọc số radar theo thứ tự. Chấm xám là radar, chấm đỏ là ruồi thật.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm</span></b><p>Lấy trung bình càng nhiều càng tốt! Ta chọn 15 số. Số càng lớn càng đáng tin.</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Chấm điểm</span></b><p>Thật không? Khi tôi đổi hướng, xem đường trung bình ở đâu. Thử vặn núm dưới đây đi.</p></div></div>
+</div>
+<figure class="scene" data-img="sc_01"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="explain" alt="" aria-hidden="true"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><img data-who="x1" data-mood="hint" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" alt="" aria-hidden="true"></div><span class="chip">Hình cảnh đang chuẩn bị · sc_01</span></div><figcaption>Nhóm Kalman trước màn hình radar — Sia đọc số, Haru ghi lại, X1 nghịch núm nhiễu.</figcaption></figure>
+<div class="panel"><h3>Thí nghiệm ① Radar rung — nên lấy trung bình bao nhiêu số?</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv1" aria-label="Biểu đồ vẽ theo thời gian: vị trí thật của ruồi trên đường ray, điểm radar và đường trung bình trượt"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv1h" aria-label="Phân bố sai số radar (cột)"></canvas><span>Phân bố sai số radar (cột) · chênh lệch với thật</span></div><div class="mfig"><canvas id="cv1b" aria-label="So sánh sai số trung bình của radar và trung bình trượt"></canvas><span>So sánh sai số trung bình (càng nhỏ càng tốt)</span></div></div>
+<p class="hint">Đường đỏ = vị trí thật, chấm xám = radar, đường xanh lá = trung bình trượt. Màn hình chạy liên tục 40 giây.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="sg1"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Độ lớn nhiễu radar (độ lệch chuẩn)</label><span class="val" id="sg1o">1.0 m</span></div><input type="range" id="sg1" min="2" max="30" value="10"></div>
+<div><div class="glabel"><label for="nw1">Số lượng lấy trung bình</label><span class="val" id="nw1o">5 số</span></div><input type="range" id="nw1" min="1" max="15" value="5"></div>
+<div class="bts"><button class="bt" id="pl1" aria-pressed="true">Dừng</button><button class="bt" id="tw1" aria-pressed="false">Bật ruồi xoay gấp</button></div>
+<div class="read">
+<div class="row3"><span>Sai số trung bình radar</span><div class="bar"><i id="b1a"></i></div><span id="n1a">-</span></div>
+<div class="row3"><span>Sai số trung bình trượt</span><div class="bar m"><i id="b1b"></i></div><span id="n1b">-</span></div>
+<div class="row3"><span>Trễ khi đổi hướng</span><div class="bar a"><i id="b1c"></i></div><span id="n1c">-</span></div>
+</div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① Tìm số lượng làm sai số trung bình nhỏ nhất. ② Bật xoay gấp rồi xem độ trễ của trung bình 15 số.<div class="mlist" id="ms1"></div><p class="insight" id="msg1" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">X1 chưa tiết lộ<span class="team">Nhóm Kalman</span></b><p>(bíp… bíp bíp)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Sia<span class="team">Dịch lời X1</span></b><p>X1 viết rằng "tăng số lượng thì rung giảm, nhưng khi xoay gấp thì trễ tăng". Đã kiểm tra.</p></div></div>
+<div class="aicheck"><h4>Góc phán đoán AI — có nên tin báo cáo này không?</h4>
+<p>Báo cáo AI định vị: "Khi đổi sang trung bình 15 số, <b>độ rung giảm 60%</b>. Từ nay hãy luôn dùng trung bình 15 số."</p>
+<div class="opts"><button class="bt" data-a="0">Tin — vì độ rung giảm nhiều</button><button class="bt" data-a="1">Kiểm tra — đo cả lúc đổi hướng</button></div>
+<p class="ans" aria-live="polite">Nên kiểm tra. Độ rung (phương sai) đã giảm, nhưng trong thí nghiệm ① khi bật xoay gấp, trung bình 15 số bị trễ xa hơn vị trí thật. Con số chỉ báo "giảm rung" mà không báo "trễ" là nói một nửa sự thật.</p></div>
+<div class="explain"><h4>Giải thích — độ rung và độ trễ đánh đổi nhau</h4><ol>
+<li>Tăng số lượng thì nhiễu bù trừ nhau, nên rung giảm.</li>
+<li>Nhưng số cũ được trộn với trọng số bằng số mới, nên khi ruồi di chuyển, trung bình bị trễ.</li>
+<li>Trung bình trượt không dùng "radar rung đến mức nào" hay "ruồi di chuyển nhanh đến mức nào". Nó chỉ chọn số lượng.</li></ol>
+<p class="lim">Giới hạn của bước này: nó bỏ qua thông tin về độ đáng tin của radar và cách ruồi di chuyển. → ② Trộn đúng mức đáng tin</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>Trong công việc, khi nghe "lấy trung bình thì ổn định hơn", hãy hỏi thêm: khi có thay đổi thì chậm bao nhiêu giây. Lúc đầu ai cũng chỉ nhìn độ rung. Không sao đâu.</p></div></div>
+<div class="quiz" data-quiz="lv1"></div>
+</div></section>
+
+<!-- ② -->
+<section class="level" id="lv2"><div class="wrap">
+<div class="lvhead"><div class="hexno">2</div><h2>Trộn hai số — dịch về phía đáng tin hơn</h2></div>
+<p><span class="lvtag k">Nhóm Kalman</span><span class="lvtag g">Cách: chọn trọng số bằng phương sai</span><span class="lvtag">Đời thường: hai đồng hồ chỉ hai giờ khác nhau</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Định vị xe báo "đang ở mốc 20 m", còn GPS báo "22 m". Nên tin bên nào? Nếu tin cả hai một chút thì tin mỗi bên bao nhiêu?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao dùng cách này (chọn trọng số bằng phương sai)</h4><ol>
+<li><b>Tình huống</b>: có hai số trong tay. Một là số dự đoán (tính toán), một là số radar (đo).</li>
+<li><b>Giới hạn của cách trước</b>: trung bình trượt cho mọi số cùng trọng số. Nó không dùng cái nào đáng tin hơn.</li>
+<li><b>Giải pháp</b>: bên nào có độ không chắc (phương sai) nhỏ hơn thì được trọng số lớn hơn. Nếu hai phương sai bằng nhau thì đúng giữa.</li></ol>
+<p class="easy"><b>Bằng số</b>: dự đoán 20 (phương sai 4) và radar 22 (phương sai 4) ra 21; nếu radar có phương sai 1 (chính xác hơn) thì trộn ra 21.6.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Số trộn = dự đoán + tỉ lệ × (radar − dự đoán)… Tỉ lệ thì định thế nào?</p></div>
+<span class="school">Toán học phổ thông: điểm chia trong, tỉ số phân số</span>
+<table class="parts"><tr><td>x̂⁻</td><td>Giá trị dự đoán (vị trí tính được). Ở đây là 20</td></tr>
+<tr><td>P⁻</td><td>Phương sai của dự đoán (tính toán không chắc đến mức nào). Ở đây là 4</td></tr>
+<tr><td>z, R</td><td>Số radar 22 và phương sai của nó 4</td></tr>
+<tr><td>Tỉ lệ</td><td>P⁻ ÷ (P⁻ + R) — phần độ không chắc của mình trong tổng</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b></p><p>Tỉ lệ = 4 ÷ (4 + 4) = 0.5</p><p>Số trộn = 20 + 0.5 × (22 − 20) = <b>21</b></p><p>Phương sai sau khi trộn = (1 − 0.5) × 4 = <b>2</b> → bằng một nửa ban đầu 4</p><p>Nếu phương sai radar là 1: tỉ lệ = 4 ÷ 5 = 0.8, số trộn = 20 + 0.8 × 2 = <b>21.6</b>, phương sai = 0.2 × 4 = 0.8</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Radar càng chính xác thì tỉ lệ càng gần 1, và phương sai sau khi trộn nhỏ hơn cả hai bên!</p></div>
+<p class="namebox">Cái tên gắn cho tỉ lệ này là <b><span class="jt" data-t="칼만 이득">hệ số Kalman</span> K</b>. Tên chỉ được đặt ở cuối; việc nó làm chỉ là phép chia ở trên.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Đồng hồ treo tường chỉ 3:10, điện thoại chỉ 3:12. Điện thoại đồng bộ qua mạng nên đáng tin hơn. Vậy ta chọn 'gần 3:12' thay vì 3:11.</p><p class="lim">Giới hạn của ví dụ này: đồng hồ không ghi bằng số mức đáng tin, còn bộ lọc Kalman thì ghi bằng phương sai.</p></div>
+<div><span class="tag nn">Trong thống kê</span><p>Nhân hai phân phối chuẩn lại được phân phối chuẩn, tâm của nó là số trộn ở trên, phương sai là phương sai sau khi trộn. Đây là 'tiên nghiệm × bằng chứng → hậu nghiệm' của thống kê Bayes được viết bằng phân phối chuẩn.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru<span class="team">Trưởng nhóm Kalman</span></b><p>Dưới đây, hãy kéo hai núm phương sai. Số trộn bị kéo về phía nào được thể hiện bằng đồ thị hình chuông.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm</span></b><p>Radar đã cho số rồi, sao còn phải trộn? Cứ tin 100% radar là xong chứ!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Chấm điểm</span></b><p>Vậy hãy tăng phương sai radar lên. Lúc đó tin 100% radar có còn tốt không?</p></div></div>
+</div>
+<div class="panel"><h3>Thí nghiệm ② Trộn hai số — hệ số Kalman qua hình chuông</h3>
+<div class="pgrid"><div><div class="fig"><canvas id="cv2" aria-label="Đồ thị ba phân phối hình chuông: dự đoán, radar và số trộn"></canvas></div>
+<div class="minis"><div class="mfig"><canvas id="cv2g" aria-label="Đồng hồ nửa vòng tròn thể hiện hệ số Kalman"></canvas><span>Đồng hồ hệ số Kalman K (0 = chỉ dự đoán, 1 = chỉ radar)</span></div><div class="mfig"><canvas id="cv2b" aria-label="Cột phương sai của dự đoán, radar và số trộn"></canvas><span>So sánh phương sai (càng nhỏ càng chắc)</span></div></div>
+<p class="hint">Chuông xanh = dự đoán 20, chuông xám = radar, chuông xanh lá = số trộn. Chuông càng hẹp càng chắc chắn.</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="p2">Phương sai dự đoán P⁻</label><span class="val" id="p2o">4.0</span></div><input type="range" id="p2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="r2">Phương sai radar R</label><span class="val" id="r2o">4.0</span></div><input type="range" id="r2" min="2" max="80" value="40"></div>
+<div><div class="glabel"><label for="z2">Số radar z</label><span class="val" id="z2o">22.0</span></div><input type="range" id="z2" min="140" max="260" value="220"></div>
+<div class="read">
+<div class="row3"><span>Hệ số Kalman K</span><div class="bar"><i id="b2k"></i></div><span id="n2k">0.50</span></div>
+<div class="row3"><span>Số trộn x̂</span><div class="bar m"><i id="b2x"></i></div><span id="n2x">21.0</span></div>
+<div class="row3"><span>Phương sai sau khi trộn P</span><div class="bar a"><i id="b2p"></i></div><span id="n2p">2.0</span></div>
+</div>
+<div class="calcline" id="cl2" aria-live="polite"></div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① Làm cho số trộn đúng 21.6 (z = 22). ② Làm cho K dưới 0.2 — khi radar như thế nào?<div class="mlist" id="ms2"></div><p class="insight" id="msg2" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru</b><p>Khi phương sai radar tăng, K tiến về 0; khi phương sai dự đoán tăng, K tiến về 1. Và phương sai sau khi trộn luôn nhỏ hơn cái nhỏ hơn trong hai cái.</p></div></div>
+<div class="explain"><h4>Giải thích — chỉ dịch chuyển đúng mức đáng tin</h4><ol>
+<li>Hệ số K = P⁻ ÷ (P⁻ + R). Dự đoán càng không chắc (P⁻ lớn) thì càng dịch về phía radar nhiều.</li>
+<li>Số trộn = dự đoán + K × (radar − dự đoán). Phần trong ngoặc là "radar khác dự đoán bao nhiêu".</li>
+<li>Phương sai sau trộn = (1 − K) × P⁻. Có thêm thông tin nên luôn giảm.</li></ol>
+<p class="lim">Giới hạn của bước này: mới trộn một lần. Ruồi tiếp tục di chuyển và radar cho số mới mỗi giây. Dự đoán tiếp theo làm thế nào? → ③ Lặp dự đoán và cập nhật</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>K = 0.8 nghĩa là "lần này tin radar 80%". Sức mạnh của cách này là một con số giữ lại căn cứ phán đoán.</p></div></div>
+<div class="quiz" data-quiz="lv2"></div>
+</div></section>
+
+<!-- ③ -->
+<section class="level" id="lv3"><div class="wrap">
+<div class="lvhead"><div class="hexno">3</div><h2>Hoàn thiện bộ lọc Kalman — dự đoán, trộn, rồi lại dự đoán</h2></div>
+<p><span class="lvtag k">Trình bày nhóm Kalman</span><span class="lvtag g">Cách: lặp dự đoán–cập nhật (ước lượng đệ quy)</span><span class="lvtag">Đời thường: bước đi đếm bước trong phòng tối</span></p>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p class="situ">Định vị của xe vào hầm vẫn chỉ vị trí khi GPS bị mất. Nó tính bằng gì? Và khi ra khỏi hầm thì làm gì?</p></div></div>
+<div class="duo">
+<div class="why"><h4>Vì sao dùng cách này (lặp dự đoán–cập nhật)</h4><ol>
+<li><b>Tình huống</b>: mỗi giây có số radar mới. Mỗi lần đều cần "giá trị dự đoán để trộn".</li>
+<li><b>Giới hạn của cách trước</b>: ② nhận dự đoán 20 như số cho sẵn. Chưa quy định dự đoán lấy từ đâu.</li>
+<li><b>Giải pháp</b>: từ số đã trộn lần trước, dùng mô hình "ruồi đi khoảng 1 m mỗi giây" để tính vị trí tiếp theo (dự đoán); khi radar đến thì trộn (cập nhật). Lặp lại liên tục.</li></ol>
+<p class="easy"><b>Bằng số</b>: vị trí trước 1.5 → dự đoán 2.5 → trộn với radar 3.2 thành 2.8 → dự đoán 3.8 → … xen kẽ hai thao tác.</p></div>
+<div class="mathbox"><h4>Trợ lý Haru, người không thích công thức, sẽ hỏi thay</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Có năm dòng công thức! Tại sao P⁻ = P + Q lại là cộng?</p></div>
+<span class="school">Toán học phổ thông: công thức truy hồi (dãy số), hàm bậc nhất</span>
+<table class="parts"><tr><td>Dự đoán ①</td><td>x̂⁻ = x̂ + 1 — cộng quãng đường 1 m đi trong 1 giây vào vị trí cũ</td></tr>
+<tr><td>Dự đoán ②</td><td>P⁻ = P + Q — tính toán có thể sai vì gió, nên độ không chắc tăng thêm Q</td></tr>
+<tr><td>Cập nhật ①</td><td>K = P⁻ ÷ (P⁻ + R) — tỉ lệ của ②</td></tr>
+<tr><td>Cập nhật ②</td><td>x̂ = x̂⁻ + K × (z − x̂⁻) — số trộn</td></tr>
+<tr><td>Cập nhật ③</td><td>P = (1 − K) × P⁻ — phương sai sau khi trộn</td></tr></table>
+<div class="calc"><p><b>Thử một lần bằng số</b> (ban đầu x̂ = 0, P = 3, Q = 1, R = 4)</p>
+<div class="tw"><table class="tb hand"><thead><tr><th>G</th><th>Dự đoán x̂⁻</th><th>P⁻</th><th>K</th><th>Radar z</th><th>Số trộn x̂</th><th>P</th></tr></thead><tbody>
+<tr><td>1</td><td>0 + 1 = 1.0</td><td>3 + 1 = 4.0</td><td>4 ÷ 8 = 0.50</td><td>2.0</td><td>1 + 0.5 × 1.0 = 1.50</td><td>0.5 × 4 = 2.00</td></tr>
+<tr><td>2</td><td>1.5 + 1 = 2.5</td><td>2 + 1 = 3.0</td><td>3 ÷ 7 = 0.43</td><td>3.2</td><td>2.5 + 0.43 × 0.7 = 2.80</td><td>0.57 × 3 = 1.71</td></tr>
+<tr><td>3</td><td>2.8 + 1 = 3.8</td><td>1.71 + 1 = 2.71</td><td>2.71 ÷ 6.71 = 0.40</td><td>3.5</td><td>3.8 − 0.40 × 0.3 = 3.68</td><td>0.60 × 2.71 = 1.62</td></tr>
+</tbody></table></div>
+<p>P giảm 4 → 3 → 2.71, K cũng dần ổn định 0.50 → 0.43 → 0.40. Chạy tiếp thì K dừng ở khoảng 0.39.</p></div>
+<div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> Năm dòng này thực ra là "cộng hai lần, cộng ba dòng trộn ở ②"!</p></div>
+<p class="namebox">Tên gọi cho cả vòng lặp này là <b><span class="jt" data-t="칼만 필터">bộ lọc Kalman</span></b>. Trong công thức x̂⁻ = Ax̂ + Bu của hình gốc, ở đây ta coi đơn giản A = 1, Bu = 1 m, H = 1.</p>
+</div></div>
+<div class="pair"><div><span class="tag fly">Đời thường</span><p>Trong căn phòng tối, bạn đếm bước với "khoảng 70 cm mỗi bước" (dự đoán), rồi khi tay chạm tường thì chỉnh lại vị trí ngay (cập nhật). Càng đi nhiều bước bạn càng thiếu tự tin: đó là P⁻ = P + Q.</p><p class="lim">Hạn chế của ví dụ này: người ta chỉnh sửa theo cảm giác, còn bộ lọc Kalman tính ra mức chỉnh sửa bằng K.</p></div>
+<div><span class="tag nn">Trong kỹ thuật điều khiển</span><p>Đây đúng là năm công thức của hình gốc. Khi có nhiều trạng thái (vị trí và vận tốc), ta dùng <span class="jt" data-t="행렬">ma trận</span> thay cho số để làm cùng phép tính. Nếu nhiễu có phân phối chuẩn và mô hình tuyến tính, phương pháp này cho phương sai sai số nhỏ nhất.</p></div></div>
+<div class="talk">
+<div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" alt="" aria-hidden="true"><div><b class="name">Trợ lý Haru<span class="team">Trình bày của nhóm Kalman</span></b><p>Đây là kết quả của nhóm Kalman! Ở vòng hình bên dưới, dòng đang được tính sẽ sáng lên. Sia ghi từng dòng vào bảng.</p></div></div>
+<div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">AbaBot<span class="team">Chấm điểm</span></b><p>Đặt Q và R đều bằng 0 thì chẳng phải chắc chắn nhất sao? Không chắc chắn càng bằng 0 càng tốt!</p></div></div>
+<div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">Nhà nghiên cứu Ruồi giấm<span class="team">Chấm điểm</span></b><p>Cái núm đó là "chỗ ghi những gì mình không biết". Hãy xem điều gì xảy ra khi bạn ghi nhỏ hơn thực tế.</p></div></div>
+</div>
+<div class="panel"><h3>Thí nghiệm ③ Kết quả nhóm Kalman — vòng dự đoán–cập nhật từng bước</h3>
+<div class="pgrid"><div><div class="fig tall"><canvas id="cv3" aria-label="Biểu đồ chuỗi thời gian vẽ vị trí thật, radar, ước lượng Kalman và dải bất định"></canvas></div>
+<div class="minis"><div class="mfig loop"><canvas id="cv3l" aria-label="Vòng hình trong đó bước dự đoán và bước cập nhật sáng lần lượt"></canvas><span>Dòng đang tính (vòng dự đoán → cập nhật)</span></div><div class="mfig loop"><canvas id="cv3k" aria-label="Biểu đồ đường cho thấy hệ số Kalman K và phương sai P ổn định dần theo thời gian"></canvas><span>K (hồng) và P (cam) ổn định dần</span></div></div>
+<p class="hint">Đường đỏ = thật, chấm xám = radar, đường xanh = ước lượng Kalman, dải xanh = ước lượng ± 2√P (khoảng 95%).</p></div>
+<div class="ctrl">
+<div><div class="glabel"><label for="q3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Núm Q của X1 — mức độ mô hình có thể sai</label><span class="val" id="q3o">0.15</span></div><input type="range" id="q3" min="0" max="40" value="6"></div>
+<div><div class="glabel"><label for="r3"><img class="mini" data-who="x1" data-mood="hint" alt="" aria-hidden="true">Núm R của X1 — độ rung của radar (giá trị nhóm đặt)</label><span class="val" id="r3o">2.25</span></div><input type="range" id="r3" min="1" max="60" value="15"></div>
+<div class="bts"><button class="bt" id="pl3" aria-pressed="true">Dừng</button><button class="bt" id="st3">Một bước</button><button class="bt" id="rs3">Từ đầu</button><button class="bt" id="hand3">Điều kiện tính tay (Q 1, R 4)</button></div>
+<p class="note">Giá trị mặc định (Q 0.15, R 2.25) khác với bảng tính tay ở trên (Q 1, R 4). Nhấn "Điều kiện tính tay" thì cột K trong bảng sẽ thành 0.58 → 0.50, 0.43, 0.40, khớp với tính tay. Các số radar là giá trị mô phỏng nên cột x̂ sẽ khác.</p>
+<div class="tw"><table class="tb live" id="tb3"><thead><tr><th>G</th><th>x̂⁻</th><th>K</th><th>z</th><th>x̂</th></tr></thead><tbody></tbody></table></div>
+<div class="read">
+<div class="row3"><span>Sai số radar</span><div class="bar"><i id="b3a"></i></div><span id="n3a">-</span></div>
+<div class="row3"><span>Sai số ước lượng Kalman</span><div class="bar m"><i id="b3b"></i></div><span id="n3b">-</span></div>
+<div class="row3"><span>Tỉ lệ nằm trong dải</span><div class="bar a"><i id="b3c"></i></div><span id="n3c">-</span></div>
+</div>
+<div class="mission"><strong>Nhiệm vụ</strong> ① Đưa sai số ước lượng Kalman xuống dưới 70% sai số radar. ② Đặt Q = 0 — ước lượng thay đổi thế nào? ③ Chỉnh sao cho tỉ lệ nằm trong dải đạt 90~98%.<div class="mlist" id="ms3"></div><p class="insight" id="msg3" aria-live="polite"></p></div>
+</div></div></div>
+<div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">X1 chưa tiết lộ<span class="team">Nhóm Kalman</span></b><p>(bíp! bíp bíp… lấp lánh)</p></div></div>
+<div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">Thực tập sinh Sia<span class="team">Dịch lời X1</span></b><p>Tôi báo cáo theo thứ tự từ X1 nhé. Khi Q = 0, ước lượng cứng đầu chỉ tin vào mô hình và lệch xa khỏi giá trị thật; dải thì hẹp nhưng giá trị thật lại nằm ngoài dải. Ghi chú nói là "sai một cách tự tin".</p></div></div>
+<div class="aicheck"><h4>Góc phán đoán AI — Có nên tin biểu đồ này không?</h4>
+<p>Báo cáo AI ước lượng: "Dải bất định hẹp, chỉ ±0.1 m. <b>Đảm bảo độ chính xác vị trí ±0.1 m</b>."</p>
+<div class="opts"><button class="bt" data-a="0">Tin — dải hẹp nên chính xác</button><button class="bt" data-a="1">Kiểm tra — xem trước tỉ lệ giá trị thật nằm trong dải</button></div>
+<p class="ans" aria-live="polite">Nên kiểm tra. P là "độ tự tin do chính chúng ta tự gán", tính từ Q·R mà nhóm đặt. Ở thí nghiệm ③, khi Q = 0 dải thu hẹp nhưng giá trị thật lọt ra ngoài. Phải kiểm tra bằng dữ liệu thật xem tỉ lệ nằm trong dải có quanh mức 95% không.</p></div>
+<div class="explain"><h4>Giải thích — bộ lọc Kalman là "lặp lại đồng thời tính cả độ tự tin"</h4><ol>
+<li>Dự đoán: tính vị trí tiếp theo bằng mô hình, và giảm độ tự tin đi lượng Q của phần chưa biết.</li>
+<li>Cập nhật: khi radar gửi số đến, dịch chuyển đi K và tăng độ tự tin lên.</li>
+<li>Đặt Q·R nhỏ hơn thực tế thì dải hẹp nhưng sai. Đặt lớn thì dải rộng và phản ứng chậm. Việc chỉnh cho khớp dữ liệu thật gọi là tinh chỉnh (tuning).</li></ol>
+<p class="lim">Hạn chế của nhóm Kalman: đã đoán vị trí tốt nhưng không làm gì để đẩy xe. Và pedal của xe cũng có giới hạn. → Nhóm MPC ④</p></div>
+<div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p>Kết thúc trình bày của nhóm Kalman! Tóm lại, bộ lọc Kalman không chỉ đưa ra một con số mà còn đưa "con số và mức tin vào con số đó" đi cùng nhau. Đến đây là bạn đã đi được hơn nửa rồi. Nghỉ một chút cũng được.</p></div></div>
+<details class="codebox"><summary>Xem bằng mã Python của nhóm Kalman (không biết cũng không sao)</summary>
+<pre><code>x, P = 0.0, 3.0            # ước lượng ban đầu và độ bất định
+for z in radar:             # mỗi khi có số radar
+    x, P = x + 1.0, P + Q   # dự đoán: đi 1 m, độ bất định tăng thêm Q
+    K = P / (P + R)         # tỉ lệ = hệ số Kalman
+    x = x + K * (z - x)     # cập nhật: dịch về phía radar một lượng K
+    P = (1 - K) * P         # độ bất định sau khi trộn</code></pre>
+<p class="hint">Từng dòng: đặt giá trị ban đầu → mỗi khi có số → hai dòng dự đoán → ba dòng cập nhật. Đúng thứ tự như bảng tính tay ở trên.</p></details>
+<div class="quiz" data-quiz="lv3"></div>
+</div></section>
