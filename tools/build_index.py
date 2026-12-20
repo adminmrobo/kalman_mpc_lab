@@ -51,6 +51,7 @@ head = f"""<!DOCTYPE html><html lang="ko"><head>
 <title>{TITLE}</title>
 <meta name="description" content="흔들리는 레이더로 초파리를 쫓는 연구실 팀 프로젝트: 칼만 팀은 칼만 필터로 '지금 어디?', MPC 팀은 모델 예측 제어로 '다음은 어디로?'. 애니메이션 시뮬레이터 6개와 대시보드로 직접 돌려 봅니다.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="ahnboat:skill" content="ai-lab-extend 1.3">
 <meta property="og:title" content="주판봇의 초파리 추적 대작전 ③ 칼만 필터와 MPC">
 <meta property="og:description" content="지금은 어디, 다음은 어디로? 두 팀이 만든 칼만 필터와 모델 예측 제어를 직접 돌려 보세요.">
 <meta property="og:type" content="article">

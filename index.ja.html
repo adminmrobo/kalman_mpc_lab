@@ -41,6 +41,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <title>ショウジョウバエ追跡大作戦 ③ — 今どこか、次はどこへ</title>
 <meta name="description" content="揺れるレーダーでショウジョウバエを追う研究室のチームプロジェクト：カルマンチームはカルマンフィルタで「今どこ？」、MPCチームはモデル予測制御で「次はどこへ？」。アニメーションのシミュレーター6つとダッシュボードで実際に動かしてみます。">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="ahnboat:skill" content="ai-lab-extend 1.3">
 <meta property="og:title" content="ショウジョウバエ追跡大作戦 ③ カルマンフィルタとMPC">
 <meta property="og:description" content="今どこか、次はどこへ？ 二つのチームが作ったカルマンフィルタとモデル予測制御を、実際に動かしてみてください。">
 <meta property="og:type" content="article">
@@ -854,14 +855,16 @@ for z in radar:             # レーダーの数字が来るたびに
     # 次の周回で新しいstateから最初から計算し直す</code></pre>
 <p class="hint">solve_plan の中では、④の費用の地図をN次元に広げた問題を解きます。このページは「下り坂をすこしずつ進み、柵の外に出たら縁に押し戻す(射影勾配法)」で解いています。</p></details>
 <div class="panel" id="mpc-compare">
-<style>#mpc-compare .fig{aspect-ratio:16/10}@media(max-width:600px){#mpc-compare .fig{aspect-ratio:3/4}}#mpc-compare .glabel{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}#mpc-compare input[type=range]{width:100%}#mpc-compare .mc-sl{margin:10px 0 0}#mpc-compare .mc-sl[hidden]{display:none}#mpc-compare .mc-tabs{margin:10px 0}</style>
+<style>#mpc-compare .fig{aspect-ratio:16/10}@media(min-width:1000px){#mpc-compare .fig{aspect-ratio:2/1}}@media(max-width:600px){#mpc-compare .fig{aspect-ratio:3/4}}#mpc-compare .glabel{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}#mpc-compare input[type=range]{width:100%}#mpc-compare .mc-sl{margin:10px 0 0}#mpc-compare .mc-sl[hidden]{display:none}#mpc-compare .mc-tabs{margin:12px 0}#mpc-compare .mc-talk{display:flex;flex-direction:column;gap:12px;margin:12px 0}#mpc-compare .mc-talk[hidden]{display:none}#mpc-compare .mc-res>div{border-color:var(--c-asst,#7a3fd6)}</style>
 <h3 id="mcT"></h3>
-<p class="hint" id="mcI"></p>
+<div class="dialog lvtalk mc-talk"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">モアのチームが別の研究室のMPCの図（@eeanimation）を一枚持ってきました。測る → 予測 → 柵の中でいちばん安い計画 → 最初の一手だけ → くり返し、順番はこのページの④・⑤と同じです。でも三か所が違います。同じ台車（0 m 出発、目標 3 m、重み 0.5）でひとつずつ動かしてみましょう。</p></div></div></div>
 <div class="bts mc-tabs" role="group" id="mcTabs"><button class="bt" type="button" data-k="1" aria-pressed="true"></button><button class="bt" type="button" data-k="2" aria-pressed="false"></button><button class="bt" type="button" data-k="3" aria-pressed="false"></button></div>
+<div class="dialog lvtalk mc-talk mc-k" data-k="1"><div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">MPCチーム発表</span></b><p>あの図は費用に、ペダルの大きさではなくペダルを<b>変えた量</b>を入れます。同じ強さで踏み続ければ罰点は 0 です。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>どっちでも目標 3 m に着けば同じ！選ぶ計画も同じはずだ。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>本当？右のペダルの棒を見て。下の台車は 1 → 1 でそのまま踏んでる。選んだ計画が変わったよ。</p></div></div></div><div class="dialog lvtalk mc-talk mc-k" data-k="2" hidden><div class="say" data-who="x3"><img class="who" data-who="x3" data-mood="hint" alt="" aria-hidden="true"><div><b class="name">未公開X3<span class="team">MPCチーム・柵</span></b><p>わたしの柵はこれまでペダルだけでした。図では<b>位置</b>にも柵を立てます。停止線 3 m です。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>上の (1.76, −0.35) は費用 3.18、下は 3.21。安い上が正解！</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>2秒後の位置を見て。上は停止線を越えてる。安くても柵の外なら選べないよ。</p></div></div></div><div class="dialog lvtalk mc-talk mc-k" data-k="3" hidden><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>8秒先まで位置を計算するとき、ペダル8個を毎回すべて新しく選ぶ必要があるでしょうか。選ぶ数が多いほど計算に時間がかかります。</p></div></div><div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="report" alt="" aria-hidden="true"><div><b class="name">インターンのモア<span class="team">MPCチーム発表</span></b><p>スライダーで<b>ペダルを選ぶ歩数 N_c</b> を変えてみてください。そのあとの歩は、最後に選んだ値をそのまま踏みます。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true"><div><b class="name">アバボット<span class="team">採点</span></b><p>8個ぜんぶ選ぶのがいちばんいい！一つでも減らしたら損だ。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員<span class="team">採点</span></b><p>じゃあ 1、2、5、8 の順に置いて、費用を比べてみて。</p></div></div></div>
 <div class="fig"><canvas id="mcCv" role="img"></canvas></div>
 <div class="mc-sl" id="mcSlW" hidden><div class="glabel"><label for="mcSl" id="mcSlL"></label><span class="val" id="mcSlO">2</span></div><input type="range" id="mcSl" min="1" max="8" value="2"></div>
 <div class="bts" style="margin-top:10px"><button class="bt" type="button" id="mcRe"></button></div>
-<p class="insight" id="mcMsg" aria-live="polite"></p>
+<div class="say mc-res" data-who="asst"><img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true"><div><b class="name">助手ハル<span class="team">数字発表</span></b><p id="mcMsg" aria-live="polite"></p></div></div>
+<div class="dialog lvtalk mc-talk"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true"><div><b class="name">博士</b><p>まとめると、図のMPCは ① ペダルを変えた量を節約し、② 位置にも柵を立て、③ 選ぶ数を減らせます。工場でいえば ① はバルブを頻繁に切り替えないこと、② は温度の上限を守ること、③ は計算時間を減らすことです。どちらが正しいというより、現場で何を節約したいかで選びます。アバボットのように「費用がいちばん小さい」という結果が出たら、まず柵の中かを確かめてください。</p></div></div></div>
 <p class="hint" id="mcSym"></p>
 <script>
 (function(){
@@ -887,8 +890,8 @@ var NC=[[0.1217],[1.0,-0.1842],[1.0,-0.1225,-0.209],[1.0,0.2514,-0.8501,-0.1175]
 function plan8(n){var c=NC[n-1].slice();while(c.length<8)c.push(c[c.length-1]);return c}
 function J8(u){var r=run(u),j=0,i;for(i=1;i<=8;i++)j+=(r.x[i]-3)*(r.x[i]-3)+0.3*r.v[i]*r.v[i]+0.5*u[i-1]*u[i-1];return j}
 var st={tab:1,nc:2,t0:0,prog:1,raf:0};
-$('mcT').textContent=s.T;$('mcI').textContent=s.I;$('mcRe').textContent=s.re;$('mcSlL').textContent=s.sl;$('mcSym').textContent=s.sym;$('mcCv').setAttribute('aria-label',s.aria);
-var tb=$('mcTabs').querySelectorAll('button');tb.forEach(function(b,i){b.textContent=s.tabs[i];b.addEventListener('click',function(){st.tab=+b.dataset.k;tb.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});$('mcSlW').hidden=st.tab!==3;play()})});
+$('mcT').textContent=s.T;$('mcRe').textContent=s.re;$('mcSlL').textContent=s.sl;$('mcSym').textContent=s.sym;$('mcCv').setAttribute('aria-label',s.aria);
+var tb=$('mcTabs').querySelectorAll('button');tb.forEach(function(b,i){b.textContent=s.tabs[i];b.addEventListener('click',function(){st.tab=+b.dataset.k;tb.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});$('mcSlW').hidden=st.tab!==3;root.querySelectorAll('.mc-k').forEach(function(d){d.hidden=+d.dataset.k!==st.tab});play()})});
 $('mcRe').addEventListener('click',play);
 $('mcSl').addEventListener('input',function(){st.nc=+this.value;$('mcSlO').textContent=st.nc;play()});
 function txt(c,t,x,y,col,sz,al,wt){c.font=(wt||600)+' '+sz+'px '+FONT;c.textAlign=al||'left';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=3;c.strokeStyle='#fff';c.strokeText(t,x,y);c.fillStyle=col||C.ink;c.fillText(t,x,y)}
@@ -931,7 +934,7 @@ function chart(c,W,H){var u=plan8(st.nc),r=run(u),l=40,rgt=W-12,t=14,b=H*0.58,X=
  var lx=l,ly=b+16;c.fillStyle=C.purple;c.fillRect(lx,ly-5,10,10);c.font='600 11px '+FONT;txt(c,s.chosen+' ('+st.nc+')',lx+14,ly,C.purple,11,'left',600);var w1=c.measureText(s.chosen+' ('+st.nc+')').width;c.fillStyle='rgba(138,150,163,.45)';c.fillRect(lx+28+w1,ly-5,10,10);txt(c,s.held,lx+42+w1,ly,C.muted,11,'left',600);
 }
 function draw(){var cv=$('mcCv'),rc=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,W=Math.max(1,rc.width),H=Math.max(1,rc.height);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);if(st.tab===3)chart(c,W,H);else lanes(c,W,H)}
-function message(){var m=$('mcMsg');if(st.tab===1)m.textContent=s.msg1;else if(st.tab===2)m.textContent=s.msg2;else{var j=J8(plan8(st.nc));m.textContent=s.msg3.replace('{n}',st.nc).replace('{c}',f2(j))+(st.nc>=5&&st.nc<8?s.msg3ok:'');m.className='insight'+(st.nc>=5?' ok':'')}if(st.tab!==3)m.className='insight'}
+function message(){var m=$('mcMsg');if(st.tab===1)m.textContent=s.msg1;else if(st.tab===2)m.textContent=s.msg2;else{var j=J8(plan8(st.nc));m.textContent=s.msg3.replace('{n}',st.nc).replace('{c}',f2(j))+(st.nc>=5&&st.nc<8?s.msg3ok:'');}}
 function tick(now){var dur=st.tab===3?900:2600;st.prog=Math.min(1,(now-st.t0)/dur);draw();if(st.prog<1)st.raf=requestAnimationFrame(tick);else st.raf=0}
 function play(){message();cancelAnimationFrame(st.raf);if(reduce){st.prog=1;draw();return}st.t0=performance.now();st.prog=0;st.raf=requestAnimationFrame(tick)}
 st.prog=1;draw();message();
