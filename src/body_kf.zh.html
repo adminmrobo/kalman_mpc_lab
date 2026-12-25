@@ -54,7 +54,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tr><td>v</td><td>雷达噪声。每次都会以 +、− 跳动。平均为 0</td></tr>
 <tr><td>z</td><td>雷达告诉我们的数字 = 真实 + 噪声</td></tr>
 <tr><td>R</td><td>噪声 v 的方差。噪声散布的程度</td></tr></table>
-<div class="calc"><p><b>用数字试一次</b></p><p>若真实位置 x = 5 加上噪声 +0.8、−1.1、+0.4，雷达会显示 5.8、3.9、5.4。</p><p>三个数字的平均 = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03。</p><p>하나만 보면 최대 1.1 빗나가지만, 평균은 0.03만 빗나갑니다. 단, 초파리가 가만히 있을 때만입니다.</p></div>
+<div class="calc"><p><b>用数字试一次</b></p><p>若真实位置 x = 5 加上噪声 +0.8、−1.1、+0.4，雷达会显示 5.8、3.9、5.4。</p><p>三个数字的平均 = (5.8 + 3.9 + 5.4) ÷ 3 = 15.1 ÷ 3 ≈ 5.03。</p><p>只看一个读数时最多偏差 1.1，而平均后只偏差 0.03。但这只在果蝇静止时成立。</p></div>
 <div class="ask" style="margin-top:10px"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p><b style="color:var(--c-asst)">Haru</b> 如果静止，平均最好；一动起来，平均就变慢了呢！</p></div>
 </div></div>
 <div class="pair"><div><span class="tag fly">用日常来比喻</span><p>把体重秤称三次取平均，是可以相信的。但如果把一个月的体重全部平均，最近减掉的 2 公斤就看不出来了。</p><p class="lim">这个例子的限制：体重变化很慢，但果蝇一秒内就能改变方向。</p></div>
@@ -102,7 +102,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">导航计算“现在在 20 米处”，GPS 却说“22 米”。该相信哪一个？如果两个都稍微相信，各该相信多少？</p></div></div>
 <div class="duo">
 <div class="why"><h4>为什么用这个方法（用方差决定权重）</h4><ol>
-<li><b>문제 상황</b>: 손에 숫자가 둘 있습니다. 계산으로 얻은 숫자(예측)와 레이더 숫자(측정)입니다.</li>
+<li><b>问题情境</b>：手上有两个数字。一个是计算得到的数字（预测），另一个是雷达读数（测量）。</li>
 <li><b>之前方法的限制</b>：移动平均给所有数字同样的权重，没有区分哪一个更可靠。</li>
 <li><b>解法</b>：不确定性（方差）越小的一方，给予越大的权重。两个方差相同时，正好在正中间。</li></ol>
 <p class="easy"><b>用数字说</b>：计算值 20（方差 4）与雷达值 22（方差 4）混合得 21；若雷达方差为 1 更准，则混合为 21.6。</p></div>
@@ -157,7 +157,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p class="situ">进入隧道的汽车导航即使 GPS 中断，仍能移动显示位置。它是用什么计算的？出了隧道又做什么？</p></div></div>
 <div class="duo">
 <div class="why"><h4>为什么用这个方法（预测–更新循环）</h4><ol>
-<li><b>문제 상황</b>: 1초마다 새 레이더 숫자가 옵니다. 그때마다 "섞을 예측값"이 필요합니다.</li>
+<li><b>问题情境</b>：每秒都会来一个新的雷达读数。每次都需要一个用来混合的"预测值"。</li>
 <li><b>之前方法的限制</b>：② 把预测 20 当作已给定的数字。但没有决定这个预测从哪里来。</li>
 <li><b>解法</b>：用上一次的混合值和“果蝇每秒大约前进 1 米”的模型，算出下一个位置（预测）；雷达来了就混合（更新）。这样不断重复。</li></ol>
 <p class="easy"><b>用数字说</b>：上一位置 1.5 → 预测 2.5 → 与雷达 3.2 混合得 2.8 → 预测 3.8 → …… 两个动作交替进行。</p></div>
